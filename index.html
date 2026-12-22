@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nötfritt</title>
+<meta name="claude:search" content="En svensk guide för den som är allergisk mot jordnötter och nötter: sökbar lista över restauranger, kaféer och hotell med nötfria rutiner, fakta om jordnötsallergi och vad man gör vid en svår reaktion, restips med fraser på flera språk och ett veckobrev. Gul och vit sida med en illustrerad överstruken jordnöt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#17110a);
+ --ink:light-dark(#24170c,#f6ead8);
+ --soft:light-dark(#6b5a48,#c9b79f);
+ --sun:light-dark(#f4b740,#3d2b12);
+ --sunink:light-dark(#24170c,#ffe2a6);
+ --pale:light-dark(#fff4dc,#231a0f);
+ --line:light-dark(#ecdcc0,#3a2c1b);
+ --red:light-dark(#d62b22,#ff6a5c);
+ --card:light-dark(#ffffff,#1f170d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0 0 .4em;font-weight:800}
+h1{font-size:clamp(36px,5.4vw,56px)}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:20px;line-height:1.25}
+p{margin:0 0 1em;max-width:68ch}
+a{color:inherit}
+img,svg{max-width:100%}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lead{font-size:19px;color:var(--soft);max-width:60ch}
+.small{font-size:14px;color:var(--soft)}
+
+/* nav */
+header{position:sticky;top:0;z-index:5;background:var(--sun);color:var(--sunink);border-bottom:1px solid rgb(0 0 0/.08)}
+header .in{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:21px;text-decoration:none;flex:none}
+nav{display:flex;gap:4px;overflow-x:auto;margin-left:auto}
+nav a{flex:none;text-decoration:none;font-weight:600;padding:10px 12px;border-radius:999px}
+nav a:hover,nav a:focus-visible{background:rgb(255 255 255/.45)}
+:root[data-theme=dark] nav a:hover{background:rgb(255 255 255/.08)}
+
+/* hero */
+.hero{background:var(--sun);color:var(--sunink);padding-top:clamp(24px,4vw,56px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero p{font-size:19px;max-width:44ch}
+.search{display:flex;gap:8px;margin-top:22px;max-width:520px}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:11px 14px;min-height:48px;width:100%}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button,.btn{font:inherit;font-weight:800;font-size:16px;border:0;border-radius:12px;padding:12px 20px;min-height:48px;background:var(--ink);color:var(--bg);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.hero .search input{border-color:transparent}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-weight:600}
+.facts span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);margin-right:8px;vertical-align:1px}
+.art{width:100%;height:auto;display:block}
+@media(max-width:760px){.hero .in{grid-template-columns:1fr}.art{max-width:380px;margin:0 auto}}
+
+/* places */
+#platser{background:var(--bg)}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:20px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
+.chip{background:var(--pale);color:var(--ink);font-weight:600;min-height:44px;padding:8px 16px;border:2px solid transparent}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:18px 0 26px}
+.lv{border-radius:14px;padding:14px 16px;background:var(--pale)}
+.lv b{display:flex;align-items:center;gap:8px}
+.lv p{margin:4px 0 0;font-size:15px;color:var(--soft)}
+.dot{width:14px;height:14px;border-radius:50%;flex:none;display:inline-block}
+.d3{background:#1f9d55}.d2{background:#f4b740;border:2px solid #b07a10}.d1{background:#fff;border:3px solid #b07a10}
+.count{font-weight:600;margin:0 0 12px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.card .top{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--soft);font-weight:600}
+.card h3{margin:2px 0 0}
+.card p{margin:0;font-size:15.5px}
+.lvl{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tags span{font-size:13px;background:var(--pale);border-radius:999px;padding:3px 10px}
+.empty{padding:28px;border:2px dashed var(--line);border-radius:16px;text-align:center}
+.note{display:inline-block;background:var(--pale);border-radius:8px;padding:4px 10px;font-size:14px;font-weight:600}
+
+/* split sections */
+.pale{background:var(--pale)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(20px,3vw,40px);margin-top:24px}
+.box{background:var(--card);border-radius:16px;padding:22px}
+ul.clean{margin:0;padding-left:1.1em}
+ul.clean li{margin:.3em 0}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:10px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border-radius:14px;padding:14px}
+.steps li::before{content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:20px;display:grid;place-items:center}
+.emerg{background:var(--red);color:#fff;border-radius:18px;padding:22px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:18px}
+.emerg b{font-size:48px;line-height:1}
+.hidden{display:flex;flex-wrap:wrap;gap:8px}
+.hidden span{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:600}
+
+/* travel */
+.phr{display:grid;gap:10px}
+.ph{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start}
+.ph b{display:block;font-size:14px;color:var(--soft)}
+.ph p{margin:2px 0 0;font-size:15.5px}
+.ph button{min-height:44px;padding:8px 14px;font-size:14px;background:var(--pale);color:var(--ink)}
+.check{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.check label{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:12px;padding:12px 14px;cursor:pointer}
+.check input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px;accent-color:var(--red)}
+
+/* newsletter */
+.nl{background:var(--ink);color:var(--bg)}
+.nl .lead{color:inherit;opacity:.85}
+.nl .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+@media(max-width:760px){.nl .in{grid-template-columns:1fr}}
+.nl form{display:grid;gap:10px;margin-top:16px}
+.nl input{background:var(--bg);border-color:transparent}
+.nl button{background:var(--sun);color:var(--sunink)}
+.issue{border-top:1px solid rgb(127 127 127/.35);padding:14px 0}
+.issue time{font-size:14px;opacity:.75}
+.issue h3{margin:2px 0 4px}
+.issue p{margin:0;opacity:.85;font-size:15.5px}
+.ok{font-weight:700;color:var(--sun)}
+:root[data-theme=dark] .nl button,.nl .ok{color:#f4b740}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .nl button{color:#f4b740}}
+
+/* tip form */
+.tip form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:16px}
+.tip textarea{grid-column:1/-1;min-height:96px}
+.tip .row{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+
+footer{background:var(--sun);color:var(--sunink)}
+footer .in{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between}
+footer p{margin:0;font-size:15px}
+</style>
+</head>
+<body>
+
+<header><div class="in">
+ <a class="logo" href="#top" aria-label="Nötfritt, till början">
+  <svg width="30" height="30" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="44" fill="#fff" stroke="#d62b22" stroke-width="9"/><path d="M0-26C14-26 18-15 15-7 12-2 12 2 15 7 18 15 14 26 0 26-14 26-18 15-15 7-12 2-12-2-15-7-18-15-14-26 0-26Z" fill="#c98a2b" transform="rotate(35)"/><path d="M-31-31 31 31" stroke="#d62b22" stroke-width="9"/></svg>
+  Nötfritt
+ </a>
+ <nav class="scroll" aria-label="Avsnitt">
+  <a href="#platser">Platser</a><a href="#allergi">Om allergin</a><a href="#resor">Restips</a><a href="#nyhetsbrev">Veckobrev</a>
+ </nav>
+</div></header>
+
+<section class="hero band" id="top"><div class="in">
+ <div>
+  <h1>Ät, bo och res tryggt med nötallergi</h1>
+  <p>Restauranger, kaféer och hotell i Sverige som tar jordnöts- och nötallergi på allvar. Med tydliga nivåer, så att du vet vad du kan förvänta dig innan du går dit.</p>
+  <form class="search" id="heroSearch" role="search">
+   <input id="q" type="search" placeholder="Sök stad eller ställe, t.ex. Göteborg" aria-label="Sök stad eller ställe">
+   <button type="submit">Sök</button>
+  </form>
+  <div class="facts"><span>Tre tydliga nivåer</span><span>Fakta om jordnötsallergi</span><span>Veckobrev varje torsdag</span></div>
+ </div>
+ <svg class="art" viewBox="0 0 440 400" role="img" aria-label="En jordnöt överstruken av en röd ring, med en resväska och en kartnål bakom">
+  <defs>
+   <clipPath id="nut"><path id="nutp" d="M0-118C58-118 80-74 66-37 56-12 56 12 66 37 80 74 58 118 0 118-58 118-80 74-66 37-56 12-56-12-66-37-80-74-58-118 0-118Z"/></clipPath>
+   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3d1"/><stop offset="1" stop-color="#ffe09a"/></linearGradient>
+  </defs>
+  <circle cx="230" cy="200" r="178" fill="url(#sky)" opacity=".7"/>
+  <!-- suitcase -->
+  <g transform="translate(40 210)">
+   <ellipse cx="70" cy="150" rx="78" ry="10" fill="#000" opacity=".12"/>
+   <rect x="40" y="-16" width="60" height="30" rx="12" fill="none" stroke="#5b3a1a" stroke-width="10"/>
+   <rect x="0" y="0" width="140" height="146" rx="18" fill="#2f6fb3"/>
+   <rect x="96" y="0" width="44" height="146" rx="18" fill="#245a93"/>
+   <rect x="28" y="0" width="12" height="146" fill="#1b4677"/><rect x="100" y="0" width="12" height="146" fill="#1b4677"/>
+   <rect x="0" y="0" width="140" height="10" rx="5" fill="#5f9be0" opacity=".7"/>
+   <rect x="52" y="50" width="38" height="46" rx="5" fill="#fff"/><path d="M60 64h22M60 74h22M60 84h14" stroke="#2f6fb3" stroke-width="4"/>
+  </g>
+  <!-- pin -->
+  <g transform="translate(360 70)">
+   <ellipse cx="0" cy="118" rx="26" ry="6" fill="#000" opacity=".12"/>
+   <path d="M0 115C-8 90-44 62-44 26A44 44 0 0 1 44 26C44 62 8 90 0 115Z" fill="#d62b22"/>
+   <path d="M0 115C2 90 30 62 30 26 30 0 16-14 0-18 24-16 44 2 44 26 44 62 8 90 0 115Z" fill="#a81d16"/>
+   <circle cx="0" cy="26" r="16" fill="#fff"/>
+  </g>
+  <!-- peanut -->
+  <g transform="translate(238 196) rotate(32)">
+   <ellipse cx="18" cy="16" rx="78" ry="122" fill="#000" opacity=".12" transform="rotate(-32)"/>
+   <use href="#nutp" fill="#d9a04c"/>
+   <g clip-path="url(#nut)">
+    <path d="M30-130C80-100 80 100 30 130H120V-130Z" fill="#b8802f"/>
+    <path d="M-40-110C-50-60-50-20-36 0" stroke="#f2c77a" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <g fill="#a56d22" opacity=".55">
+     <circle cx="-20" cy="-80" r="5"/><circle cx="14" cy="-92" r="5"/><circle cx="-6" cy="-58" r="5"/><circle cx="26" cy="-62" r="5"/><circle cx="-30" cy="-40" r="4"/>
+     <circle cx="-22" cy="60" r="5"/><circle cx="12" cy="48" r="5"/><circle cx="-4" cy="84" r="5"/><circle cx="28" cy="78" r="5"/><circle cx="-34" cy="96" r="4"/>
+    </g>
+    <path d="M-60 0H60" stroke="#a56d22" stroke-width="5" opacity=".5"/>
+   </g>
+  </g>
+  <!-- no sign -->
+  <circle cx="238" cy="196" r="150" fill="none" stroke="#d62b22" stroke-width="26"/>
+  <path d="M132 90 344 302" stroke="#d62b22" stroke-width="26" stroke-linecap="round"/>
+  <path d="M120 120A150 150 0 0 1 200 52" stroke="#ff8a80" stroke-width="7" fill="none" stroke-linecap="round" opacity=".8"/>
+ </svg>
+</div></section>
+
+<section class="band" id="platser"><div class="in">
+ <h2>Hitta ett ställe</h2>
+ <p class="lead">Varje ställe har en nivå. Den säger hur nötter hanteras i köket, inte bara om en rätt saknar nötter. Fråga alltid personalen själv innan du beställer.</p>
+ <div class="levels">
+  <div class="lv"><b><i class="dot d3"></i>Nötfritt kök</b><p>Inga jordnötter eller nötter tas in. Leverantörer kontrolleras.</p></div>
+  <div class="lv"><b><i class="dot d2"></i>Nötfria rutiner</b><p>Nötter finns i huset, men det finns separata redskap, ytor och rutiner.</p></div>
+  <div class="lv"><b><i class="dot d1"></i>Allergimedvetet</b><p>Utbildad personal och ingredienslistor. Risk för spår finns.</p></div>
+ </div>
+ <div class="filters">
+  <select id="stad" aria-label="Stad"><option value="">Alla städer</option></select>
+  <select id="niva" aria-label="Nivå">
+   <option value="">Alla nivåer</option>
+   <option value="3">Endast nötfritt kök</option>
+   <option value="2">Nötfria rutiner eller bättre</option>
+  </select>
+ </div>
+ <div class="chips" id="typer" role="group" aria-label="Typ av ställe"></div>
+ <p class="count" id="count" aria-live="polite"></p>
+ <div id="list"></div>
+ <p class="small" style="margin-top:14px"><span class="note">Exempeldata</span> Ställena ovan är påhittade och visar hur listan fungerar. Riktiga ställen läggs in när de har granskats.</p>
+</div></section>
+
+<section class="band pale tip" id="tipsa"><div class="in">
+ <h2>Tipsa om ett ställe</h2>
+ <p class="lead">Känner du till en restaurang, ett kafé eller hotell som är bra på nötallergi? Berätta, så kontaktar vi stället och frågar om deras rutiner innan det läggs upp.</p>
+ <form id="tipForm">
+  <input id="tName" required placeholder="Ställets namn" aria-label="Ställets namn">
+  <input id="tCity" required placeholder="Stad" aria-label="Stad">
+  <select id="tType" aria-label="Typ"><option>Restaurang</option><option>Kafé</option><option>Hotell</option><option>Bageri</option><option>Glassbar</option><option>Annat</option></select>
+  <textarea id="tWhy" placeholder="Vad gör de bra? Har du själv ätit där?" aria-label="Vad gör de bra"></textarea>
+  <div class="row"><button type="submit">Skicka tips</button><span id="tipMsg" role="status"></span></div>
+ </form>
+</div></section>
+
+<section class="band" id="allergi"><div class="in">
+ <h2>Om jordnöts- och nötallergi</h2>
+ <p class="lead">Jordnöt är egentligen en baljväxt, släkt med ärtor och bönor. Nötter som mandel, hasselnöt och cashew växer på träd. Många som är allergiska mot den ena reagerar också på någon av de andra, men inte alla. Din läkare kan avgöra vad just du behöver undvika.</p>
+ <div class="cols">
+  <div>
+   <h3>Vanliga symtom</h3>
+   <ul class="clean">
+    <li>Klåda och svullnad i mun, läppar eller svalg</li>
+    <li>Nässelutslag, rodnad eller klåda på huden</li>
+    <li>Magont, illamående, kräkningar</li>
+    <li>Heshet, hosta, pip i bröstet eller svårt att andas</li>
+    <li>Yrsel, blekhet, oro eller känsla av att något är allvarligt fel</li>
+   </ul>
+   <p class="small" style="margin-top:12px">Reaktionen kommer oftast inom minuter till en timme. Symtom från flera organ samtidigt, eller påverkad andning eller cirkulation, kan vara anafylaxi.</p>
+  </div>
+  <div>
+   <h3>Vid svår reaktion</h3>
+   <ol class="steps">
+    <li><div><b>Ta adrenalinpennan</b> i lårets utsida, även genom kläderna.</div></li>
+    <li><div><b>Ring 112</b> och säg att det är anafylaxi.</div></li>
+    <li><div><b>Ligg ned med benen högt.</b> Sitt upp om det är svårt att andas. Res dig inte hastigt.</div></li>
+    <li><div><b>Ta en andra dos</b> efter 5–15 minuter om det inte blir bättre, om din plan säger så.</div></li>
+   </ol>
+  </div>
+ </div>
+ <div class="emerg"><b>112</b><span>Gäller i Sverige och i hela EU. Åk alltid till sjukhus efter att adrenalin har getts, även om det känns bättre.</span></div>
+ <p class="small" style="margin-top:12px">Följ alltid din egen behandlingsplan. Sidan ersätter inte råd från läkare eller 1177.</p>
+
+ <div class="cols">
+  <div>
+   <h3>Där nötter gömmer sig</h3>
+   <div class="hidden">
+    <span>Mandelmassa i semlor och lussebullar</span><span>Marsipan</span><span>Nougat och gianduja</span><span>Pralin och krokant</span><span>Pesto</span><span>Satay och jordnötssås</span><span>Mole</span><span>Baklava</span><span>Granola och müsli</span><span>Vegetariska biffar</span><span>Kallpressad jordnötsolja</span><span>Glass och strössel</span><span>Lupinmjöl</span>
+   </div>
+   <p class="small" style="margin-top:12px">Lupin är en baljväxt som en del jordnötsallergiker också reagerar på. Kokos och muskot räknas inte som nötter.</p>
+  </div>
+  <div>
+   <h3>Läsa etiketter</h3>
+   <p>Jordnötter och nötter hör till de 14 allergener som enligt EU-regler måste framhävas i ingrediensförteckningen, till exempel i fetstil. På restaurang ska personalen kunna svara på vilka allergener en rätt innehåller.</p>
+   <p>Texten ”kan innehålla spår av” är däremot frivillig. Saknas den betyder det inte att varan är fri från spår. Fråga tillverkaren om du är osäker.</p>
+  </div>
+ </div>
+ <p class="small" style="margin-top:20px">Mer att läsa: <a href="https://www.1177.se">1177.se</a> om födoämnesallergi, <a href="https://www.astmaoallergiforbundet.se">Astma- och Allergiförbundet</a> och <a href="https://www.livsmedelsverket.se">Livsmedelsverket</a> om märkning.</p>
+</div></section>
+
+<section class="band pale" id="resor"><div class="in">
+ <h2>Restips</h2>
+ <p class="lead">En resa går att planera så att allergin tar mindre plats. Bocka av listan inför avresa; den sparas i din webbläsare.</p>
+ <div class="cols">
+  <div>
+   <h3>Packlista och förberedelser</h3>
+   <ul class="check" id="checks"></ul>
+  </div>
+  <div>
+   <h3>Säg det på språket</h3>
+   <p class="small">Visa för personalen eller kopiera till ett allergikort.</p>
+   <div class="phr" id="phrases"></div>
+  </div>
+ </div>
+ <div class="cols">
+  <div class="box"><h3>Flyg</h3><p>Reglerna skiljer sig mellan bolag. Kontakta bolaget i förväg, be att få boarda tidigt för att torka av sätet och bordet, och ta med egen mat. Adrenalinpennan ska ligga i handbagaget, aldrig i incheckat bagage.</p></div>
+  <div class="box"><h3>Hotell</h3><p>Mejla innan du bokar och fråga om frukostbuffén: står nötter och müsli framme, och finns separata tänger? Ett rum med kylskåp eller pentry gör det lättare att laga egen mat.</p></div>
+  <div class="box"><h3>Kyla och värme</h3><p>Adrenalinpennan tål inte minusgrader eller stark hetta. Bär den innanför jackan i backen och i en kylväska på stranden, aldrig i en het bil.</p></div>
+ </div>
+</div></section>
+
+<section class="band nl" id="nyhetsbrev"><div class="in">
+ <div>
+  <h2>Veckobrevet</h2>
+  <p class="lead">Varje torsdag: nya granskade ställen, ett recept utan nötter och ett tips från någon som lever med allergin. Kort och gratis.</p>
+  <form id="nlForm">
+   <input id="nlMail" type="email" required placeholder="din@epost.se" aria-label="E-postadress" autocomplete="email">
+   <button type="submit">Prenumerera</button>
+   <span id="nlMsg" role="status"></span>
+  </form>
+ </div>
+ <div>
+  <h3>Senaste breven</h3>
+  <div id="issues"></div>
+ </div>
+</div></section>
+
+<footer class="band"><div class="in">
+ <p><b>Nötfritt</b><br>En guide för dig som är allergisk mot jordnötter och nötter.</p>
+ <p>Uppgifterna kommer från ställena själva och kan ändras.<br>Fråga alltid på plats innan du äter.</p>
+</div></footer>
+
+<script src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
