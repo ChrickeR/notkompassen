@@ -80,6 +80,12 @@ button,.btn{font:inherit;font-weight:800;font-size:16px;border:0;border-radius:1
 .lvl{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .tags span{font-size:13px;background:var(--pale);border-radius:999px;padding:3px 10px}
+.src{font-size:14px;color:var(--soft);margin-top:auto;padding-top:6px}
+.src a{color:var(--soft)}
+.old{color:var(--red);font-weight:600}
+.tog{display:flex;align-items:center;gap:10px;font-weight:600;min-height:48px;cursor:pointer}
+.tog input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--red)}
+.visitor{border-style:dashed}
 .empty{padding:28px;border:2px dashed var(--line);border-radius:16px;text-align:center}
 .note{display:inline-block;background:var(--pale);border-radius:8px;padding:4px 10px;font-size:14px;font-weight:600}
 
@@ -153,7 +159,7 @@ footer p{margin:0;font-size:15px}
    <input id="q" type="search" placeholder="Sök stad eller ställe, t.ex. Göteborg" aria-label="Sök stad eller ställe">
    <button type="submit">Sök</button>
   </form>
-  <div class="facts"><span>Tre tydliga nivåer</span><span>Fakta om jordnötsallergi</span><span>Veckobrev varje torsdag</span></div>
+  <div class="facts"><span id="antal">Ställen i hela Sverige</span><span>Fakta om jordnötsallergi</span><span>Veckobrev varje torsdag</span></div>
  </div>
  <svg class="art" viewBox="0 0 440 400" role="img" aria-label="En jordnöt överstruken av en röd ring, med en resväska och en kartnål bakom">
   <defs>
@@ -201,35 +207,42 @@ footer p{margin:0;font-size:15px}
 
 <section class="band" id="platser"><div class="in">
  <h2>Hitta ett ställe</h2>
- <p class="lead">Varje ställe har en nivå. Den säger hur nötter hanteras i köket, inte bara om en rätt saknar nötter. Fråga alltid personalen själv innan du beställer.</p>
+ <p class="lead">Ställena kommer från allergiföreningars listor, ställenas egna sidor och tips från besökare. Varje kort visar vad källan sa och vilket år. Rutiner, ägare och menyer ändras, så ring alltid innan du går.</p>
  <div class="levels">
-  <div class="lv"><b><i class="dot d3"></i>Nötfritt kök</b><p>Inga jordnötter eller nötter tas in. Leverantörer kontrolleras.</p></div>
-  <div class="lv"><b><i class="dot d2"></i>Nötfria rutiner</b><p>Nötter finns i huset, men det finns separata redskap, ytor och rutiner.</p></div>
-  <div class="lv"><b><i class="dot d1"></i>Allergimedvetet</b><p>Utbildad personal och ingredienslistor. Risk för spår finns.</p></div>
+  <div class="lv"><b><i class="dot d3"></i>Nötfritt</b><p>Källan säger att inga nötter eller jordnötter serveras.</p></div>
+  <div class="lv"><b><i class="dot d2"></i>Nötfri meny</b><p>Maten kan göras utan nötter, eller nötter plockas bort på begäran. Nötter kan finnas i huset.</p></div>
+  <div class="lv"><b><i class="dot d1"></i>Hjälpsamma</b><p>Tydlig allergiinformation eller kunnig personal, men nötter förekommer.</p></div>
  </div>
  <div class="filters">
-  <select id="stad" aria-label="Stad"><option value="">Alla städer</option></select>
+  <select id="stad" aria-label="Stad"><option value="">Alla orter</option></select>
   <select id="niva" aria-label="Nivå">
    <option value="">Alla nivåer</option>
-   <option value="3">Endast nötfritt kök</option>
-   <option value="2">Nötfria rutiner eller bättre</option>
+   <option value="3">Bara nötfritt</option>
+   <option value="2">Nötfri meny eller bättre</option>
   </select>
+  <label class="tog"><input type="checkbox" id="nya"> Bara uppgifter från 2020 och senare</label>
  </div>
  <div class="chips" id="typer" role="group" aria-label="Typ av ställe"></div>
  <p class="count" id="count" aria-live="polite"></p>
  <div id="list"></div>
- <p class="small" style="margin-top:14px"><span class="note">Exempeldata</span> Ställena ovan är påhittade och visar hur listan fungerar. Riktiga ställen läggs in när de har granskats.</p>
+ <p class="small" style="margin-top:14px">De flesta uppgifterna kommer från Nötallergikernas vänners Nötlistan, som samlade besökares rapporter 2013–2017 och inte längre uppdateras. Vi har bara tagit med ställen som beskrevs positivt.</p>
 </div></section>
 
 <section class="band pale tip" id="tipsa"><div class="in">
- <h2>Tipsa om ett ställe</h2>
- <p class="lead">Känner du till en restaurang, ett kafé eller hotell som är bra på nötallergi? Berätta, så kontaktar vi stället och frågar om deras rutiner innan det läggs upp.</p>
+ <h2>Lägg till ett ställe</h2>
+ <p class="lead">Har du ätit, bott eller varit någonstans som var bra på nötallergi? Lägg in det här. Det syns direkt i listan, märkt som tips från besökare.</p>
  <form id="tipForm">
-  <input id="tName" required placeholder="Ställets namn" aria-label="Ställets namn">
-  <input id="tCity" required placeholder="Stad" aria-label="Stad">
-  <select id="tType" aria-label="Typ"><option>Restaurang</option><option>Kafé</option><option>Hotell</option><option>Bageri</option><option>Glassbar</option><option>Annat</option></select>
-  <textarea id="tWhy" placeholder="Vad gör de bra? Har du själv ätit där?" aria-label="Vad gör de bra"></textarea>
-  <div class="row"><button type="submit">Skicka tips</button><span id="tipMsg" role="status"></span></div>
+  <input id="tName" required maxlength="80" placeholder="Ställets namn" aria-label="Ställets namn">
+  <input id="tCity" required maxlength="40" placeholder="Ort" aria-label="Ort">
+  <select id="tType" aria-label="Typ"><option>Restaurang</option><option>Kafé &amp; bageri</option><option>Hotell</option><option>Nöje &amp; kultur</option></select>
+  <select id="tLvl" aria-label="Nivå">
+   <option value="3">Nötfritt: inga nötter serveras</option>
+   <option value="2" selected>Nötfri meny eller plockar bort nötter</option>
+   <option value="1">Hjälpsamma, men nötter finns</option>
+  </select>
+  <input id="tUrl" type="url" maxlength="200" placeholder="Webbadress (valfritt)" aria-label="Webbadress">
+  <textarea id="tWhy" required maxlength="400" placeholder="Vad gjorde de? Till exempel: plockade bort nötterna från frukosten när vi frågade." aria-label="Vad gjorde de"></textarea>
+  <div class="row"><button type="submit" id="tBtn">Lägg till</button><span id="tipMsg" role="status"></span></div>
  </form>
 </div></section>
 
@@ -320,6 +333,7 @@ footer p{margin:0;font-size:15px}
  <p>Uppgifterna kommer från ställena själva och kan ändras.<br>Fråga alltid på plats innan du äter.</p>
 </div></footer>
 
+<script src="data.js"></script>
 <script src="app.js"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>

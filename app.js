@@ -1,27 +1,12 @@
 {
-// Exempeldata: påhittade ställen som visar hur listan fungerar.
-// niva: 3 = nötfritt kök, 2 = nötfria rutiner, 1 = allergimedvetet
-const platser = [
-  {n:'Kafé Hasselfri', typ:'Kafé', stad:'Stockholm', niva:3, t:'Bakar allt på plats utan nötter och mandel, även kardemummabullar och kladdkaka.', tag:['Bakverk','Glutenfritt finns']},
-  {n:'Bistro Lugnet', typ:'Restaurang', stad:'Stockholm', niva:2, t:'Separat bänk och egna redskap för allergibeställningar. Kocken kommer gärna ut och pratar.', tag:['Middag','Vegetariskt']},
-  {n:'Hotell Skeppsbron Sju', typ:'Hotell', stad:'Stockholm', niva:2, t:'Nötfri frukostbuffé på begäran och egen bricka från köket. Kylskåp på alla rum.', tag:['Frukost','Kylskåp']},
-  {n:'Glassbaren Vinga', typ:'Glassbar', stad:'Göteborg', niva:3, t:'Gör egen glass i ett kök där varken nötter eller jordnötter förekommer. Strösslet är kontrollerat.', tag:['Sommaröppet']},
-  {n:'Trattoria Majorna', typ:'Restaurang', stad:'Göteborg', niva:1, t:'Pesto görs utan nötter, men desserterna innehåller pistasch. Fråga om dagens.', tag:['Pizza','Pasta']},
-  {n:'Hotell Kvarnberget', typ:'Hotell', stad:'Göteborg', niva:2, t:'Allergiansvarig i köket och märkta skyltar vid varje rätt på frukosten.', tag:['Frukost','Familj']},
-  {n:'Brödboden Möllan', typ:'Bageri', stad:'Malmö', niva:3, t:'Nötfritt bageri sedan starten. Semlor med egen fyllning utan mandelmassa i februari.', tag:['Bakverk','Semlor']},
-  {n:'Saluhallens Soppkök', typ:'Restaurang', stad:'Malmö', niva:2, t:'Fyra soppor varje dag med allergener tydligt uppskrivna. Inga nötter i köket på vardagar.', tag:['Lunch']},
-  {n:'Gästis vid Domkyrkan', typ:'Hotell', stad:'Uppsala', niva:1, t:'Ingredienslistor till all mat. Kan ställa fram en egen frukosttallrik om man säger till kvällen innan.', tag:['Frukost']},
-  {n:'Ågatans Lunchkök', typ:'Restaurang', stad:'Uppsala', niva:3, t:'Husmanskost utan nötter, jordnötter och sesam. Populärt bland skolklasser.', tag:['Lunch','Husman']},
-  {n:'Fjällstugan Åreskutan', typ:'Hotell', stad:'Åre', niva:2, t:'Köket lagar allergimåltider i en egen del. Personalen har gått kurs i anafylaxi.', tag:['Skidresa','Halvpension']},
-  {n:'Ringmurens Kafé', typ:'Kafé', stad:'Visby', niva:1, t:'Saffranspannkaka med salmbärssylt men mandel på toppen, som kan tas bort. Spår kan finnas.', tag:['Sommaröppet']},
-  {n:'Lundagård Deli', typ:'Kafé', stad:'Lund', niva:2, t:'Smörgåsar görs på en egen yta. Granolan förvaras i ett separat skåp.', tag:['Lunch','Fika']},
-  {n:'Strandhotellet Norrby', typ:'Hotell', stad:'Umeå', niva:3, t:'Hela hotellet har nötfri policy, även minibaren.', tag:['Familj','Konferens']},
-  {n:'Pho Nordost', typ:'Restaurang', stad:'Umeå', niva:1, t:'Kan laga flera rätter utan jordnötter men jordnötsolja används i köket. Bara för lindrigt allergiska.', tag:['Asiatiskt']},
-];
+// Ställena ligger i data.js; besökarnas tips hämtas från databasen (samlingen "tips").
+const K = window.KALLOR, T = ['typ','stad','n','niva','t','ar','k'];
+const platser = window.PLATSER.map(r => Object.fromEntries(T.map((k, i) => [k, r[i]])));
+let besok = [];
 
 const issues = [
   {d:'2026-12-17', h:'Julbordet: så frågar du rätt', t:'Sju frågor att ställa innan du bokar julbord, och varför knäcken ofta är den farligaste rätten.'},
-  {d:'2026-12-10', h:'Lussebullar utan mandelmassa', t:'Vårt recept med vaniljfyllning, plus tre nya nötfria bagerier i Malmö.'},
+  {d:'2026-12-10', h:'Lussebullar utan mandelmassa', t:'Vårt recept med vaniljfyllning, och hur du hittar nötfria semlor inför februari.'},
   {d:'2026-12-03', h:'Skidresa med adrenalinpenna', t:'Hur du håller pennan varm i backen och vad du ska fråga fjällhotellet.'},
 ];
 
@@ -44,7 +29,8 @@ const phrases = [
   ['Italienska','Ho una grave allergia alle arachidi e alla frutta a guscio. Anche piccole tracce possono essere pericolose per la mia vita. Questo piatto contiene frutta a guscio, arachidi o olio di arachidi?'],
 ];
 
-const niv = {3:['d3','Nötfritt kök'], 2:['d2','Nötfria rutiner'], 1:['d1','Allergimedvetet']};
+const niv = {3:['d3','Nötfritt'], 2:['d2','Nötfri meny'], 1:['d1','Hjälpsamma']};
+const nu = new Date().getFullYear();
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $ = id => document.getElementById(id);
 const store = {
@@ -52,49 +38,101 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
 };
 
-// Filter
-const typer = ['Alla', ...new Set(platser.map(p => p.typ))];
+// Lista och filter
+const typer = ['Alla', 'Restaurang', 'Kafé & bageri', 'Hotell', 'Nöje & kultur'];
 let typ = 'Alla';
-$('stad').innerHTML += [...new Set(platser.map(p => p.stad))].sort((a,b)=>a.localeCompare(b,'sv'))
-  .map(s => `<option>${esc(s)}</option>`).join('');
+const alla = () => [...platser, ...besok];
+
+const drawOrter = () => {
+  const v = $('stad').value;
+  $('stad').innerHTML = '<option value="">Alla orter</option>' + [...new Set(alla().map(p => p.stad))]
+    .sort((a, b) => a.localeCompare(b, 'sv')).map(s => `<option>${esc(s)}</option>`).join('');
+  $('stad').value = v;
+};
 const drawChips = () => {
   $('typer').innerHTML = typer.map(t => `<button type="button" class="chip" aria-pressed="${t===typ}" data-t="${esc(t)}">${esc(t)}</button>`).join('');
 };
 
 const matches = () => {
-  const q = $('q').value.trim().toLowerCase(), s = $('stad').value, n = +$('niva').value || 0;
-  return platser.filter(p =>
-    (!q || [p.n, p.stad, p.typ, p.t, ...p.tag].join(' ').toLowerCase().includes(q)) &&
-    (!s || p.stad === s) && (typ === 'Alla' || p.typ === typ) && p.niva >= n
-  ).sort((a, b) => b.niva - a.niva || a.stad.localeCompare(b.stad, 'sv'));
+  const q = $('q').value.trim().toLowerCase(), s = $('stad').value, n = +$('niva').value || 0, ny = $('nya').checked;
+  return alla().filter(p =>
+    (!q || [p.n, p.stad, p.typ, p.t].join(' ').toLowerCase().includes(q)) &&
+    (!s || p.stad === s) && (typ === 'Alla' || p.typ === typ) && p.niva >= n && (!ny || (p.ar || 0) >= 2020)
+  ).sort((a, b) => b.niva - a.niva || (b.ar || 0) - (a.ar || 0) || a.stad.localeCompare(b.stad, 'sv'));
+};
+
+const safeUrl = u => /^https:\/\//.test(u || '') ? u : '';
+const kalla = p => {
+  if (p.besok) {
+    const u = safeUrl(p.url);
+    return `Tips från besökare ${p.ar}, inte kontrollerat${u ? ` · <a href="${esc(u)}" rel="noopener">webbplats</a>` : ''}`;
+  }
+  const [namn, url] = K[p.k];
+  const ar = !p.ar ? '<span class="old">Årtal saknas</span>'
+    : nu - p.ar >= 5 ? `<span class="old">Uppgift från ${p.ar}</span>` : `Uppgift från ${p.ar}`;
+  return `${ar} · <a href="${esc(url)}" rel="noopener">${esc(namn)}</a>`;
 };
 
 const draw = () => {
   const r = matches();
   $('count').textContent = r.length === 1 ? '1 ställe' : `${r.length} ställen`;
   $('list').innerHTML = r.length ? r.map(p => `
-    <article class="card">
+    <article class="card${p.besok ? ' visitor' : ''}">
       <div class="top"><span>${esc(p.typ)}</span><span>${esc(p.stad)}</span></div>
       <h3>${esc(p.n)}</h3>
       <div class="lvl"><i class="dot ${niv[p.niva][0]}"></i>${niv[p.niva][1]}</div>
       <p>${esc(p.t)}</p>
-      <div class="tags">${p.tag.map(t => `<span>${esc(t)}</span>`).join('')}</div>
+      <div class="src">${kalla(p)}</div>
     </article>`).join('')
-    : `<div class="empty"><b>Inga ställen matchar ännu.</b><br>Känner du till något? <a href="#tipsa">Tipsa oss</a>.</div>`;
+    : `<div class="empty"><b>Inga ställen matchar.</b><br>Känner du till något? <a href="#tipsa">Lägg till det</a>.</div>`;
 };
 
 $('typer').addEventListener('click', e => {
   const b = e.target.closest('[data-t]'); if (!b) return;
   typ = b.dataset.t; drawChips(); draw();
 });
-['q','stad','niva'].forEach(id => $(id).addEventListener('input', draw));
+['q','stad','niva','nya'].forEach(id => $(id).addEventListener('input', draw));
 $('heroSearch').addEventListener('submit', e => {
   e.preventDefault(); draw();
   $('platser').scrollIntoView();
 });
-addEventListener('claude:export', e => e.detail.setRows('#list', platser.map(p => ({
-  Namn: p.n, Typ: p.typ, Stad: p.stad, 'Nivå': niv[p.niva][1], Beskrivning: p.t, Taggar: p.tag.join(', ')
+addEventListener('claude:export', e => e.detail.setRows('#list', alla().map(p => ({
+  Namn: p.n, Typ: p.typ, Ort: p.stad, 'Nivå': niv[p.niva][1], Beskrivning: p.t, 'År': p.ar || '',
+  'Källa': p.besok ? 'Tips från besökare' : K[p.k][0], 'Länk': p.besok ? safeUrl(p.url) : K[p.k][1],
 }))));
+$('antal').textContent = `${platser.length} ställen i Sverige`;
+
+// Besökarnas tips
+let db = null;
+const clean = (v, max) => String(v ?? '').trim().slice(0, max);
+const fromDoc = d => {
+  const x = d.data();
+  return { besok: true, n: clean(x.n, 80), stad: clean(x.stad, 40), typ: typer.includes(x.typ) && x.typ !== 'Alla' ? x.typ : 'Restaurang',
+    niva: [1,2,3].includes(x.niva) ? x.niva : 1, t: clean(x.t, 400), url: clean(x.url, 200), ar: +x.ar || nu };
+};
+(async () => {
+  try { db = await window.claude?.use?.('db'); } catch { db = null; }
+  if (!db) { $('tipMsg').textContent = 'Logga in för att lägga till ställen.'; return; }
+  db.collection('tips').onSnapshot(snap => {
+    besok = snap.docs.map(fromDoc).filter(p => p.n && p.stad);
+    drawOrter(); draw();
+  }, () => {});
+})();
+$('tipForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!db) { $('tipMsg').textContent = 'Det går inte att spara just nu. Logga in och försök igen.'; return; }
+  const doc = { n: clean($('tName').value, 80), stad: clean($('tCity').value, 40), typ: $('tType').value,
+    niva: +$('tLvl').value, t: clean($('tWhy').value, 400), url: clean($('tUrl').value, 200), ar: nu, skapad: Date.now() };
+  $('tBtn').disabled = true;
+  try {
+    await db.doc('tips/' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7)).set(doc);
+    $('tipMsg').textContent = `Tack! ${doc.n} ligger nu i listan.`;
+    e.target.reset();
+  } catch {
+    $('tipMsg').textContent = 'Det gick inte att spara. Du kanske saknar behörighet att lägga till.';
+  }
+  $('tBtn').disabled = false;
+});
 
 // Checklista
 const done = store.get('nf-checks', []);
@@ -124,11 +162,6 @@ $('nlForm').addEventListener('submit', e => {
   $('nlMsg').textContent = 'Tack! Utskicken är inte igång än, så adressen sparas inte ännu.';
   e.target.reset();
 });
-$('tipForm').addEventListener('submit', e => {
-  e.preventDefault();
-  $('tipMsg').textContent = `Tack för tipset om ${$('tName').value}! Inskickning kopplas på snart; tipset sparas inte ännu.`;
-  e.target.reset();
-});
 
-drawChips(); draw();
+drawOrter(); drawChips(); draw();
 }
