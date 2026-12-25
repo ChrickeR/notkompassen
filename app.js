@@ -173,7 +173,85 @@ const uSync = () => {
 const drawWho = () => {
   $('who').innerHTML = window.UPPROP[lang].map(([k], i) => `<button type="button" aria-pressed="${i === vem}" data-w="${i}">${esc(k)}</button>`).join('');
 };
-const uSet = () => { $('uTxt').value = uText(); drawWho(); uSync(); };
+const uSet = () => { $('uTxt').value = uText(); drawWho(); uSync(); bSet(); };
+
+// Bilder att dela: ritas i webbläsaren, inget skickas härifrån
+const notbild = new Image(); notbild.src = 'jordnot.webp';
+const rader = (c, text, bredd) => text.split('\n').flatMap(stycke => {
+  const ut = []; let r = '';
+  for (const o of stycke.split(' ')) { const p = r ? r + ' ' + o : o; if (r && c.measureText(p).width > bredd) { ut.push(r); r = o; } else r = p; }
+  return [...ut, r];
+});
+const ritaBild = async (duk, h, text, svar) => {
+  await Promise.all([notbild.decode().catch(() => {}), document.fonts.load('700 80px "Familjen Grotesk"', text), document.fonts.load('500 40px "Familjen Grotesk"', text)].map(p => p.catch(() => {})));
+  duk.width = 1080; duk.height = h;
+  const c = duk.getContext('2d'), F = '"Familjen Grotesk",system-ui,sans-serif', topp = h > 1200 ? 250 : 90, botten = h > 1200 ? 300 : 100;
+  const g = c.createRadialGradient(900, h * .3, 0, 900, h * .3, h * 1.1);
+  g.addColorStop(0, '#f7d38a'); g.addColorStop(.5, '#fbecc9'); g.addColorStop(1, '#fdf6e6');
+  c.fillStyle = g; c.fillRect(0, 0, 1080, h);
+  const s = h > 1200 ? 420 : 250, nx = 1080 - s - 80, ny = h - botten - s * .86;
+  if (notbild.naturalWidth) { c.filter = 'grayscale(.75)'; c.globalAlpha = .5; c.drawImage(notbild, nx, ny, s, s * .86); c.globalAlpha = 1; c.filter = 'none'; }
+  c.strokeStyle = '#d8321f'; c.lineWidth = s * .078; c.lineCap = 'round';
+  c.beginPath(); c.moveTo(nx + s * .22, ny + s * .12); c.lineTo(nx + s * .79, ny + s * .74); c.moveTo(nx + s * .8, ny + s * .11); c.lineTo(nx + s * .21, ny + s * .75); c.stroke();
+  c.fillStyle = '#1f1a14'; c.textBaseline = 'top';
+  let y = topp;
+  const plats = ny - topp - 40;
+  if (svar) { c.font = '700 34px ' + F; c.fillStyle = '#c22a1c'; c.fillText(L('MYT', 'MYTH'), 80, y); y += 58; c.fillStyle = '#1f1a14'; }
+  for (let px = h > 1200 ? 124 : 104; ; px -= 4) {
+    const lilla = Math.max(32, Math.round(px * .44));
+    c.font = `700 ${px}px ${F}`; const a = rader(c, text, 920);
+    c.font = `500 ${lilla}px ${F}`; const b = svar ? rader(c, svar, 920) : [];
+    const hojd = a.length * px * 1.06 + (svar ? 58 + 34 + b.length * lilla * 1.32 : 0);
+    c.font = `700 ${px}px ${F}`; const bredast = Math.max(...a.map(r => c.measureText(r).width));
+    if (px > 36 && (hojd > plats || bredast > 920)) continue;
+    for (const r of a) { c.fillText(r, 80, y); y += px * 1.06; }
+    if (svar) { y += 34; c.font = `500 ${lilla}px ${F}`; for (const r of b) { c.fillText(r, 80, y); y += lilla * 1.32; } }
+    break;
+  }
+  const by = h - botten - 32;
+  c.fillStyle = '#1f1a14'; c.beginPath(); c.arc(104, by, 24, 0, 7); c.fill();
+  c.fillStyle = '#f2b844'; c.beginPath(); c.moveTo(104, by - 17); c.lineTo(110, by); c.lineTo(104, by + 17); c.lineTo(98, by); c.fill();
+  c.fillStyle = '#1f1a14'; c.textBaseline = 'middle'; c.font = '600 34px ' + F; c.fillText('notkompassen.troi.se', 144, by + 2);
+};
+const laddaNer = (duk, namn) => duk.toBlob(async b => {
+  spara('Laddade ner bild');
+  const fil = new File([b], namn + '.png', { type: 'image/png' });
+  if (matchMedia('(pointer:coarse)').matches && navigator.canShare?.({ files: [fil] })) {
+    try { await navigator.share({ files: [fil] }); return; } catch (e) { if (e.name === 'AbortError') return; }
+  }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = fil.name;
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 9000);
+}, 'image/png');
+let bHojd = 1080;
+const bRita = () => ritaBild($('bDuk'), bHojd, $('bTxt').value.trim());
+const bSet = () => { $('bTxt').value = window.BILD[lang][vem]; bRita(); };
+$('bTxt').addEventListener('input', bRita);
+$('bFormat').addEventListener('click', e => {
+  const b = e.target.closest('[data-h]'); if (!b) return;
+  bHojd = +b.dataset.h; [...$('bFormat').children].forEach(x => x.setAttribute('aria-pressed', x === b)); bRita();
+});
+$('bNed').addEventListener('click', async () => { await bRita(); laddaNer($('bDuk'), 'notkompassen'); });
+$('myter').addEventListener('click', async e => {
+  const k = e.target.closest('[data-myt]')?.closest('.myt'); if (!k) return;
+  const duk = document.createElement('canvas');
+  await ritaBild(duk, 1080, k.querySelector('h3').textContent, k.querySelector('p').textContent);
+  laddaNer(duk, 'notkompassen-myt');
+});
+
+// Blad att skriva ut: ett i taget
+const visaBlad = id => {
+  document.querySelectorAll('.ark').forEach(a => { a.hidden = a.id !== id; });
+  [...$('bladval').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.b === id));
+};
+$('bladval').addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (b) visaBlad(b.dataset.b); });
+document.querySelector('.skrivut').addEventListener('click', () => spara('Skrev ut blad'));
+
+$('dela').addEventListener('click', async () => {
+  const url = 'https://notkompassen.troi.se/' + L('anhorig/', '#anhorig');
+  if (matchMedia('(pointer:coarse)').matches && navigator.share) { try { await navigator.share({ url }); } catch {} return; }
+  $('dela').textContent = await copy(url) ? L('Länken är kopierad', 'Link copied') : url;
+  setTimeout(() => { $('dela').textContent = 'Skicka sidan till någon'; tr(); }, 2500);
+});
 $('who').addEventListener('click', e => { const b = e.target.closest('[data-w]'); if (b) { vem = +b.dataset.w; uSet(); } });
 $('uTxt').addEventListener('input', uSync);
 $('uReset').addEventListener('click', uSet);
@@ -209,7 +287,7 @@ const setLang = l => {
   document.querySelector('[data-l="Svenska"]').hidden = l === 'sv';
   document.querySelector('[data-l="Engelska"]').hidden = l === 'en';
   $('tipKlar').hidden = true;
-  if (orord) uSet(); else { drawWho(); uSync(); }
+  if (orord) uSet(); else { drawWho(); uSync(); bRita(); }
   $('uMsg').textContent = 'Texten kopieras när du väljer ett nätverk. Klistra in den om fältet är tomt.';
   drawOrter(); drawChips(); stats(); draw();
 };
@@ -226,6 +304,7 @@ const meny = open => {
 const visaSida = start => {
   const id = location.hash.slice(1), mal = id ? $(id) : null, p = mal?.closest('.page') || sidor[0];
   sidor.forEach(x => { x.hidden = x !== p; });
+  if (mal?.matches('.ark')) visaBlad(id);
   document.querySelectorAll('nav a').forEach(a => a.getAttribute('href') === '#' + p.id
     ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   meny(false); titel(); scrollTo(0, 0);
@@ -243,13 +322,35 @@ document.querySelector('footer').addEventListener('click', e => {
 $('menu').addEventListener('click', () => meny(!$('nav').classList.contains('open')));
 addEventListener('keydown', e => { if (e.key === 'Escape') meny(false); });
 
-// Julrutan: visas 1 december till och med 1 januari, tills besökaren stänger den
-const nu = new Date(), julAr = nu.getMonth() === 0 ? nu.getFullYear() - 1 : nu.getFullYear();
-const jultid = nu.getMonth() === 11 || (nu.getMonth() === 0 && nu.getDate() === 1);
-const stangJul = () => { $('julpop').hidden = true; store.set('jul', julAr); };
-$('julpop').hidden = !jultid || store.get('jul', 0) === julAr || location.hash === '#jul';
-$('julx').addEventListener('click', stangJul);
-$('julpop').querySelector('a').addEventListener('click', stangJul);
+// Säsongsrutan: visas under sin period tills besökaren stänger den. Perioderna styr också "Just nu" i Nötåret.
+const DAG = 864e5, idag = new Date(); idag.setHours(12, 0, 0, 0);
+const paskdag = y => { // Påskdagen enligt den gregorianska kalendern
+  const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = (19 * a + b + 15 - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3)) % 30,
+    e = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - d - c % 4) % 7, m = Math.floor((a + 11 * d + 22 * e) / 451), n = d + e - 7 * m + 114;
+  return new Date(y, Math.floor(n / 31) - 1, n % 31 + 1, 12);
+};
+const fran = (d, n) => new Date(+d + n * DAG);
+const sasonger = y => [
+  ['semla', fran(paskdag(y), -61), fran(paskdag(y), -47), 'Se upp med semlan', 'Semlor fylls oftast med mandelmassa. Fråga om det finns en utan mandel.', '#arshjul'],
+  ['pask', fran(paskdag(y), -14), fran(paskdag(y), 1), 'Kika i påskägget', 'Praliner, nougat och marsipan ligger ofta blandat. Läs på varje bit innan någon smakar.', '#pask'],
+  ['student', new Date(y, 4, 20), new Date(y, 5, 15, 23), 'Dags för mottagning', 'Buffé, tårta och många kockar. Be värden spara förpackningarna.', '#student'],
+  ['skolstart', new Date(y, 7, 8), new Date(y, 7, 31, 23), 'Ny termin, nya pennor?', 'Kolla datumet på pennorna och lämna ett nytt blad till skolan.', '#blad'],
+  ['halloween', new Date(y, 9, 17), new Date(y, 9, 31, 23), 'Bus, godis och nötter', 'Töm påsen på bordet och läs på varje bit innan någon smakar.', '#halloween'],
+  ['jul', new Date(y, 11, 1), new Date(y + 1, 0, 1, 23), 'Se upp i godisskålen', 'Knäck, ischoklad, lussebullar och glögg kan innehålla mandel, nötter eller jordnötter. Fråga innan du smakar.', '#jul'],
+].map(s => [s[0] + y, ...s]);
+const nu = [...sasonger(idag.getFullYear() - 1), ...sasonger(idag.getFullYear())].find(s => idag >= s[2] && idag <= s[3]);
+const stangda = store.get('sasong', []);
+if (store.get('jul', 0)) stangda.push('jul' + store.get('jul', 0)); // stängd innan rutan gällde alla säsonger
+const stang = () => { $('julpop').hidden = true; store.set('sasong', [...new Set([...stangda, nu[0]])]); };
+if (nu) {
+  const pop = $('julpop'), a = pop.querySelector('a');
+  pop.querySelector('h2').textContent = nu[4]; pop.querySelector('p').textContent = nu[5];
+  a.href = nu[6]; a.textContent = nu[1] === 'jul' ? 'Läs julråden' : 'Läs mer';
+  $('julx').addEventListener('click', stang); a.addEventListener('click', stang);
+  const ruta = document.querySelector(`[data-s="${nu[1]}"]`);
+  ruta.classList.add('nu'); ruta.insertAdjacentHTML('afterbegin', '<span class="pill p2">Just nu</span> ');
+  pop.hidden = stangda.includes(nu[0]) || location.hash === nu[6];
+}
 
 $('lang').dataset.raw = '';
 $('lang').addEventListener('click', () => { setLang(lang === 'en' ? 'sv' : 'en'); titel(); });

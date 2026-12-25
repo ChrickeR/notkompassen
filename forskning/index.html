@@ -238,6 +238,30 @@ footer .small{grid-column:1/-1;max-width:none}
 #julpop .btn{display:inline-block;background:var(--ink);color:var(--bg);border-radius:999px;padding:12px 22px;font-weight:600;text-decoration:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 #tType,#tNut,#tWhen,#tUrl,#tipKlar,#tNot{grid-column:1/-1}#tNot{margin:0}#tipKlar{padding:8px 0}#tipKlar p{margin:0 0 14px}
+.js+.js{margin-top:0}
+.citat h3{font-size:24px}
+.myt{min-height:320px}.myt button{margin-top:12px;align-self:flex-start;min-height:44px;padding:8px 18px;font-size:15.5px;background:var(--bg);color:var(--ink)}
+.ar>div{scroll-margin-top:110px;flex-basis:min(100%,260px)}.ar h3{margin-top:18px;font-size:26px}.ar .nu{background:var(--tint)}.ar .nu .pill{background:var(--bg)}
+#uppropet .bild{margin-top:clamp(48px,6vw,88px);align-items:center}
+.bild label{display:block;font-weight:600;margin:22px 0 8px}.bild .who{margin:14px 0}
+#bDuk{display:block;width:100%;height:auto;max-height:640px;object-fit:contain;border-radius:20px}
+/* blad: ser ut som papper även i mörkt läge */
+.ark{scroll-margin-top:100px;color-scheme:light;color:var(--ink);background:#fff;border:1px solid #ddd6ca;border-radius:12px;max-width:820px;margin:28px 0 0;padding:clamp(20px,4vw,44px);font-size:15.5px;line-height:1.4}
+.arkhd{position:static;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;margin-bottom:16px}.arkhd h2{font-size:clamp(30px,4.4vw,42px)}.arkhd p{margin:6px 0 0;color:var(--soft)}
+.ark h3{font-size:19px;margin:0 0 6px}.ark p{margin:0 0 .7em}.ark li{margin:.28em 0}
+.arkfalt{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;margin-bottom:16px}.arkfalt .bred{grid-column:1/-1}
+.falt span{display:block;font-size:14px;color:var(--soft)}.falt input{background:none;border:0;border-bottom:1.5px solid #1f1a14;border-radius:0;min-height:34px;padding:2px 0;font-weight:600}
+.medfoto{grid-template-columns:120px 1fr 1fr}.foto{grid-row:span 3;border:1.5px dashed #a79d8d;border-radius:10px;display:grid;place-items:center;color:var(--soft);min-height:140px}
+.arkakut{background:#fde9e4;border-radius:16px;padding:16px 20px;margin:0 0 16px}.arkakut h3{color:#c22a1c;font-size:22px}
+.arkspalt{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px;margin-bottom:14px}.varn{margin-top:8px!important;font-weight:600}
+.arksteg{list-style:none;counter-reset:s;padding:0;margin:0 0 16px}.arksteg li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;border-top:1px solid #e3ded5;padding:8px 0;margin:0}.arksteg li::before{content:counter(s);font-size:22px;font-weight:600;line-height:1.05}
+.arkfot{display:flex;align-items:center;gap:10px;border-top:1px solid #e3ded5;padding-top:12px;font-size:12.5px;line-height:1.3;color:var(--soft)}.arkfot svg{flex:none}.arkfot span[data-raw]{flex:none;font-weight:600;color:var(--ink)}
+.dekaler{display:grid;grid-template-columns:1fr 1fr;gap:16px}.dekal{border:3px solid #1f1a14;border-radius:26px;background:#fbecc9;padding:18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.dekal b{font-size:clamp(22px,4vw,32px);line-height:1.02;letter-spacing:-.03em;font-weight:700}.dekal svg{width:62%;border-radius:8px}.dekal small{font-size:12px;line-height:1.3}
+@media screen and (max-width:620px){.arkfalt,.arkspalt,.medfoto{grid-template-columns:1fr}.foto{display:none}.dekaler{grid-template-columns:1fr}.arkfot{flex-wrap:wrap}}
+@page{size:A4;margin:11mm}
+@media print{:root{color-scheme:light}body{display:block;min-height:0;font-size:12pt;background:#fff}body>header,footer,#julpop,.js,.skrivut{display:none!important}
+ .page{padding:0}#blad>.in>:not(.ark){display:none}.ark{border:0;padding:0;margin:0;max-width:none;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}.ark:not(:has(~.ark:not([hidden]))){break-after:auto}.ark[hidden]{display:none!important}.ark:not(.arkdekal){zoom:1.14}.arkhd p{max-width:none}.dekaltips{display:none}.dekal b{font-size:32pt}.dekal span{font-size:15pt}.dekal svg{width:72%}.dekal small{font-size:10pt}.dekal{break-inside:avoid;height:128mm;justify-content:center}}
 </style>
 </head>
 <body>
@@ -275,8 +299,8 @@ footer .small{grid-column:1/-1;max-width:none}
 </main>
 <footer><div class="in">
  <div><a class="logo" href="/"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="var(--sun)"/><path d="M20 6 25 20 20 34 15 20Z" fill="#1f1a14"/><path d="M20 6 25 20H15Z" fill="#fff"/></svg><span>Nötkompassen</span></a><p>En guide för dig som är allergisk mot jordnötter och nötter.</p></div>
- <nav aria-label="Sidfot"><a href="/platser/">Platser</a><a href="/#tipsa">Lägg till ställe</a><a href="/uppropet/">Nötuppropet</a></nav>
- <nav aria-label="Sidfot"><a href="/akut/">Akut</a><a href="/allergi/">Om allergin</a><a href="/forskning/">Forskning</a><a href="/resor/">Restips</a><a href="/appar/">Appar och webbsidor</a><a href="/#integritet">Integritet</a></nav>
+ <nav aria-label="Sidfot"><a href="/platser/">Platser</a><a href="/#tipsa">Lägg till ställe</a><a href="/uppropet/">Nötuppropet</a><a href="/anhorig/">För vänner och familj</a><a href="/blad/">Blad att skriva ut</a></nav>
+ <nav aria-label="Sidfot"><a href="/akut/">Akut</a><a href="/allergi/">Om allergin</a><a href="/myter/">Myt eller fakta?</a><a href="/arshjul/">Nötåret</a><a href="/forskning/">Forskning</a><a href="/resor/">Restips</a><a href="/appar/">Appar och webbsidor</a><a href="/#integritet">Integritet</a></nav>
  <p class="small">Uppgifterna kommer från ställena själva och från gäster, och kan ändras. Fråga alltid på plats innan du äter.</p>
 </div></footer>
 <script>const m=document.getElementById('menu'),n=document.getElementById('nav');m.onclick=()=>m.setAttribute('aria-expanded',n.classList.toggle('open'))</script>

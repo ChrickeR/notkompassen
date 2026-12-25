@@ -269,3 +269,8 @@ Thank you to everyone who does. You make the whole evening!
 https://notkompassen.troi.se
 #nutallergy #foodallergy`],
 ]};
+// Text på bilden till varje inlägg, i samma ordning som inläggen ovan.
+window.BILD = {
+sv: ['Jag har läst fler innehållsförteckningar än romaner.', '”Kan jag äta den här?” Bästa svaret är ja.', 'Min nya talang: snacks som alla kan äta.', 'Ledig tjänst: Snacksansvarig', 'Bruksanvisning till din vän med nötallergi: fråga, kolla, krama.', '”Du har så fina ögon. Vad åt du till lunch?”', 'Nycklar. Mobil. Två adrenalinpennor.', 'Fredagsfika: en thriller i tre akter.', 'Årets enklaste nyårslöfte: Jag frågar innan jag bjuder.', '”Jag kollade, den är nötfri.”'],
+en: ['I’ve read more ingredient lists than novels.', '“Can I eat this one?” The best answer is yes.', 'My new talent: snacks everyone can eat.', 'Job opening: Head of Snacks', 'User manual for your friend with a nut allergy: ask, check, hug.', '“You have beautiful eyes. What did you have for lunch?”', 'Keys. Phone. Two adrenaline pens.', 'Friday cake: a thriller in three acts.', 'The easiest New Year’s resolution: I ask before I serve.', '“I checked, it’s nut-free.”'],
+};

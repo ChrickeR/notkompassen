@@ -17,6 +17,10 @@ const sidor = {
   appar: ['Appar för dig med nötallergi', 'Appar och webbsidor som skannar varor, översätter allergikort och hjälper dig att hitta säkra ställen.'],
   jul: ['Nötallergi i jul och nyår: det här ska du se upp med', 'Knäck, ischoklad, lussebullar, glögg och nyårsbuffén. Så undviker du nötter, mandel och jordnötter i jul.'],
   uppropet: ['Nötuppropet: inlägg om nötallergi att dela', 'Varma, roliga och allvarliga texter om nötallergi att dela på LinkedIn, Facebook och Instagram.'],
+  anhorig: ['Känner du någon med nötallergi? Så hjälper du till', 'Till vänner, familj och kollegor: vad du kan fråga, säga och göra, och hur du hjälper till vid en allergisk reaktion.'],
+  myter: ['Nötallergi: myt eller fakta?', 'Räcker det att plocka bort nötterna? Är lukten farlig? Åtta vanliga myter om nötallergi och vad källorna säger.'],
+  blad: ['Nötallergi: blad att skriva ut till förskola, restaurang och jobb', 'Gratis A4-blad om nötallergi för förskola och skola, restaurang, kalas, barnvakt och jobbet, samt en dekal med QR-kod.'],
+  arshjul: ['Nötåret: nötfällor månad för månad', 'Semlor, påskägg, studentbuffé, glass, skolstart, halloween och jul. Det här kan du som har nötallergi se upp med under året.'],
 };
 const NIVA = { 3: 'Nötfritt', 2: 'Nötfri meny', 1: 'Hjälpsamma' };
 const lista = () => {
@@ -48,6 +52,11 @@ for (const [id, [titel, text]] of Object.entries(sidor)) {
   if (id === 'resor') s = s.replace('<ul class="check" id="checks"></ul>', `<ul class="clean">${checks.map(c => `<li>${esc(c)}</li>`).join('')}</ul>`)
     .replace('<div class="phr" id="phrases"></div>', phrases.map(([l, t]) => `<p><b>${l}</b><br>${esc(t)}</p>`).join(''))
     .replace(' Bocka av listan inför avresa; den sparas i din webbläsare.', '');
+  if (id === 'uppropet') s = s.replace('Välj, ändra och dela', 'Välj, ändra och dela, med bild');
+  if (id === 'blad') s = s.replace(/<article class="ark([^"]*)" id="(\w+)" hidden>/g, '<article class="ark$1" id="$2">')
+    .replace(/<p><button type="button" class="skrivut"[\s\S]*?<\/p>\s*<p class="small">[\s\S]*?<\/p>/, '<p><a class="btn" href="/#blad">Välj ett blad och skriv ut</a></p>');
+  // Det som kräver app.js (klassen js) finns bara i själva appen
+  s = s.replace(/<(p|span|button|div) [^>]*class="(?:[^"]* )?js"[\s\S]*?<\/\1>/g, '');
   const ld = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'WebPage', name: titel, url, description: text, inLanguage: 'sv', isPartOf: { '@type': 'WebSite', name: 'Nötkompassen', url: BAS } },
     { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Nötkompassen', item: BAS }, { '@type': 'ListItem', position: 2, name: titel, item: url }] }] };
