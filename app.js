@@ -1,11 +1,12 @@
 {
 // Ställena ligger i data.js; besökarnas tips hämtas från databasen (samlingen "tips").
-const K = window.KALLOR, T = ['typ','stad','n','niva','t','ar','k'];
-const platser = window.PLATSER.map(r => Object.fromEntries(T.map((k, i) => [k, r[i]])));
+const K = window.KALLOR, T = ['typ','stad','n','niva','t','nar','k'];
+const platser = window.PLATSER.map(r => Object.fromEntries(T.map((k, i) => [k, r[i]])))
+  .map(p => ({ ...p, ar: +(String(p.nar).match(/\d{4}/) || [0])[0] }));
 let besok = [];
 
 const issues = [
-  {d:'2026-12-17', h:'Julbordet: så frågar du rätt', t:'Sju frågor att ställa innan du bokar julbord, och varför knäcken ofta är den farligaste rätten.'},
+  {d:'2026-12-17', h:'Julbordet: så frågar du rätt', t:'Sju frågor att ställa innan du bokar julbord, och varför du alltid ska fråga om knäcken.'},
   {d:'2026-12-10', h:'Lussebullar utan mandelmassa', t:'Vårt recept med vaniljfyllning, och hur du hittar nötfria semlor inför februari.'},
   {d:'2026-12-03', h:'Skidresa med adrenalinpenna', t:'Hur du håller pennan varm i backen och vad du ska fråga fjällhotellet.'},
 ];
@@ -22,6 +23,7 @@ const checks = [
 ];
 
 const phrases = [
+  ['Svenska','Jag har svår allergi mot jordnötter och nötter. Även små spår kan vara livsfarliga. Innehåller rätten nötter, jordnötter eller nötolja?'],
   ['Engelska','I have a severe allergy to peanuts and tree nuts. Even small traces can be life-threatening. Does this dish contain nuts, peanuts or nut oil?'],
   ['Tyska','Ich habe eine schwere Allergie gegen Erdnüsse und Nüsse. Schon kleinste Spuren können lebensgefährlich sein. Enthält dieses Gericht Nüsse, Erdnüsse oder Nussöl?'],
   ['Franska','J\u2019ai une allergie grave aux arachides et aux fruits à coque. Même des traces peuvent mettre ma vie en danger. Ce plat contient-il des noix, des cacahuètes ou de l\u2019huile de noix\u00a0?'],
@@ -29,7 +31,7 @@ const phrases = [
   ['Italienska','Ho una grave allergia alle arachidi e alla frutta a guscio. Anche piccole tracce possono essere pericolose per la mia vita. Questo piatto contiene frutta a guscio, arachidi o olio di arachidi?'],
 ];
 
-const niv = {3:['d3','Nötfritt'], 2:['d2','Nötfri meny'], 1:['d1','Hjälpsamma']};
+const niv = {3:['p3','Nötfritt'], 2:['p2','Nötfri meny'], 1:['p1','Hjälpsamma']};
 const nu = new Date().getFullYear();
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $ = id => document.getElementById(id);
@@ -38,15 +40,41 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
 };
 
+// Språk: sidan ritas på svenska och översätts sedan text för text med en.js
+const EN = window.EN, saved = store.get('nf-lang', 'sv');
+let lang = saved === 'en' ? 'en' : 'sv';
+const L = (sv, en) => lang === 'en' ? en : sv;
+const sv = new WeakMap();
+const swap = (key, name, now, set) => {
+  const m = sv.get(key) || {}, o = m[name];
+  const src = o && (now === o || now === EN[o]) ? o : now;
+  sv.set(key, { ...m, [name]: src });
+  const out = lang === 'en' && Object.hasOwn(EN, src) ? EN[src] : src;
+  if (out !== now) set(out);
+};
+const tr = () => {
+  document.documentElement.lang = lang;
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (w.nextNode()) {
+    const n = w.currentNode, now = n.nodeValue.trim().replace(/\s+/g, ' ');
+    if (!now || /^(SCRIPT|STYLE)$/.test(n.parentNode.tagName) || n.parentNode.closest('[data-raw]')) continue;
+    swap(n, 't', now, v => { n.nodeValue = n.nodeValue.match(/^\s*/)[0] + v + n.nodeValue.match(/\s*$/)[0]; });
+  }
+  document.querySelectorAll('[placeholder],[aria-label]').forEach(e => ['placeholder', 'aria-label'].forEach(a =>
+    e.hasAttribute(a) && swap(e, a, e.getAttribute(a), v => e.setAttribute(a, v))));
+};
+
 // Lista och filter
 const typer = ['Alla', 'Restaurang', 'Kafé & bageri', 'Hotell', 'Nöje & kultur'];
 let typ = 'Alla';
-const alla = () => [...platser, ...besok];
+const alla = () => $('bes').checked ? [...platser, ...besok] : platser;
+const SIDA = 24;
+let visa = SIDA;
 
 const drawOrter = () => {
   const v = $('stad').value;
   $('stad').innerHTML = '<option value="">Alla orter</option>' + [...new Set(alla().map(p => p.stad))]
-    .sort((a, b) => a.localeCompare(b, 'sv')).map(s => `<option>${esc(s)}</option>`).join('');
+    .sort((a, b) => a.localeCompare(b, 'sv')).map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
   $('stad').value = v;
 };
 const drawChips = () => {
@@ -54,10 +82,10 @@ const drawChips = () => {
 };
 
 const matches = () => {
-  const q = $('q').value.trim().toLowerCase(), s = $('stad').value, n = +$('niva').value || 0, ny = $('nya').checked;
+  const q = $('q').value.trim().toLowerCase(), s = $('stad').value, n = +$('niva').value || 0;
   return alla().filter(p =>
-    (!q || [p.n, p.stad, p.typ, p.t].join(' ').toLowerCase().includes(q)) &&
-    (!s || p.stad === s) && (typ === 'Alla' || p.typ === typ) && p.niva >= n && (!ny || (p.ar || 0) >= 2020)
+    (!q || [p.n, p.stad, p.typ, p.t, EN[p.stad], EN[p.typ], EN[p.t]].join(' ').toLowerCase().includes(q)) &&
+    (!s || p.stad === s) && (typ === 'Alla' || p.typ === typ) && p.niva >= n
   ).sort((a, b) => b.niva - a.niva || (b.ar || 0) - (a.ar || 0) || a.stad.localeCompare(b.stad, 'sv'));
 };
 
@@ -65,42 +93,44 @@ const safeUrl = u => /^https:\/\//.test(u || '') ? u : '';
 const kalla = p => {
   if (p.besok) {
     const u = safeUrl(p.url);
-    return `Tips från besökare ${p.ar}, inte kontrollerat${u ? ` · <a href="${esc(u)}" rel="noopener">webbplats</a>` : ''}`;
+    return `${L('Tips från besökare', 'Visitor’s tip')} ${p.ar}, ${L('inte kontrollerat', 'not verified')}${u ? ` · <a href="${esc(u)}" rel="noopener">webbplats</a>` : ''}`;
   }
   const [namn, url] = K[p.k];
-  const ar = !p.ar ? '<span class="old">Årtal saknas</span>'
-    : nu - p.ar >= 5 ? `<span class="old">Uppgift från ${p.ar}</span>` : `Uppgift från ${p.ar}`;
-  return `${ar} · <a href="${esc(url)}" rel="noopener">${esc(namn)}</a>`;
+  return `${L('Uppgift från', 'Information from')} ${esc(L(p.nar, p.nar.replace('dec', 'Dec')))} · <a href="${esc(url)}" rel="noopener">${esc(namn)}</a>`;
 };
 
 const draw = () => {
   const r = matches();
-  $('count').textContent = r.length === 1 ? '1 ställe' : `${r.length} ställen`;
-  $('list').innerHTML = r.length ? r.map(p => `
+  $('count').textContent = `${r.length} ${r.length === 1 ? L('ställe', 'place') : L('ställen', 'places')}`;
+  $('more').hidden = r.length <= visa;
+  $('more').textContent = `${L('Visa', 'Show')} ${Math.min(SIDA, r.length - visa)} ${L('till', 'more')}`;
+  $('list').innerHTML = r.length ? r.slice(0, visa).map(p => `
     <article class="card${p.besok ? ' visitor' : ''}">
-      <div class="top"><span>${esc(p.typ)}</span><span>${esc(p.stad)}</span></div>
-      <h3>${esc(p.n)}</h3>
-      <div class="lvl"><i class="dot ${niv[p.niva][0]}"></i>${niv[p.niva][1]}</div>
-      <p>${esc(p.t)}</p>
+      <div class="top"><span class="pill ${niv[p.niva][0]}">${niv[p.niva][1]}</span><span>${esc(p.stad)}</span></div>
+      <h3 data-raw>${esc(p.n)}</h3>
+      <span class="small">${esc(p.typ)}</span>
+      <p${p.besok ? ' data-raw' : ''}>${esc(p.t)}</p>
       <div class="src">${kalla(p)}</div>
     </article>`).join('')
-    : `<div class="empty"><b>Inga ställen matchar.</b><br>Känner du till något? <a href="#tipsa">Lägg till det</a>.</div>`;
+    : `<div class="empty"><b>Inga ställen matchar.</b><br>Känner du till något? <a href="#tipsa">Lägg till det</a></div>`;
+  tr();
 };
 
 $('typer').addEventListener('click', e => {
   const b = e.target.closest('[data-t]'); if (!b) return;
-  typ = b.dataset.t; drawChips(); draw();
+  typ = b.dataset.t; visa = SIDA; drawChips(); draw();
 });
-['q','stad','niva','nya'].forEach(id => $(id).addEventListener('input', draw));
+['q','stad','niva','bes'].forEach(id => $(id).addEventListener('input', () => { visa = SIDA; draw(); }));
+$('more').addEventListener('click', () => { visa += SIDA; draw(); });
 $('heroSearch').addEventListener('submit', e => {
   e.preventDefault(); draw();
   $('platser').scrollIntoView();
 });
 addEventListener('claude:export', e => e.detail.setRows('#list', alla().map(p => ({
-  Namn: p.n, Typ: p.typ, Ort: p.stad, 'Nivå': niv[p.niva][1], Beskrivning: p.t, 'År': p.ar || '',
+  Namn: p.n, Typ: p.typ, Ort: p.stad, 'Nivå': niv[p.niva][1], Beskrivning: p.t, 'Uppgift från': p.nar || p.ar || '',
   'Källa': p.besok ? 'Tips från besökare' : K[p.k][0], 'Länk': p.besok ? safeUrl(p.url) : K[p.k][1],
 }))));
-$('antal').textContent = `${platser.length} ställen i Sverige`;
+
 
 // Besökarnas tips
 let db = null;
@@ -112,24 +142,24 @@ const fromDoc = d => {
 };
 (async () => {
   try { db = await window.claude?.use?.('db'); } catch { db = null; }
-  if (!db) { $('tipMsg').textContent = 'Logga in för att lägga till ställen.'; return; }
+  if (!db) { $('tipMsg').textContent = L('Logga in för att lägga till ställen.', 'Sign in to add places.'); return; }
   db.collection('tips').onSnapshot(snap => {
     besok = snap.docs.map(fromDoc).filter(p => p.n && p.stad);
-    drawOrter(); draw();
+    drawOrter(); stats(); draw();
   }, () => {});
 })();
 $('tipForm').addEventListener('submit', async e => {
   e.preventDefault();
-  if (!db) { $('tipMsg').textContent = 'Det går inte att spara just nu. Logga in och försök igen.'; return; }
+  if (!db) { $('tipMsg').textContent = L('Det går inte att spara just nu. Logga in och försök igen.', 'Saving isn’t possible right now. Sign in and try again.'); return; }
   const doc = { n: clean($('tName').value, 80), stad: clean($('tCity').value, 40), typ: $('tType').value,
     niva: +$('tLvl').value, t: clean($('tWhy').value, 400), url: clean($('tUrl').value, 200), ar: nu, skapad: Date.now() };
   $('tBtn').disabled = true;
   try {
     await db.doc('tips/' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7)).set(doc);
-    $('tipMsg').textContent = `Tack! ${doc.n} ligger nu i listan.`;
+    $('tipMsg').textContent = L(`Tack! ${doc.n} ligger nu i listan.`, `Thank you! ${doc.n} is now in the list.`);
     e.target.reset();
   } catch {
-    $('tipMsg').textContent = 'Det gick inte att spara. Du kanske saknar behörighet att lägga till.';
+    $('tipMsg').textContent = L('Det gick inte att spara. Du kanske saknar behörighet att lägga till.', 'It couldn’t be saved. You may not have permission to add places.');
   }
   $('tBtn').disabled = false;
 });
@@ -143,25 +173,44 @@ $('checks').addEventListener('change', () => {
 
 // Fraser
 $('phrases').innerHTML = phrases.map(([l, t], i) => `
-  <div class="ph"><div><b>${esc(l)}</b><p id="p${i}">${esc(t)}</p></div>
+  <div class="ph" data-l="${esc(l)}"><div><b>${esc(l)}</b><p id="p${i}" data-raw>${esc(t)}</p></div>
   <button type="button" data-i="${i}">Kopiera</button></div>`).join('');
 $('phrases').addEventListener('click', async e => {
   const b = e.target.closest('[data-i]'); if (!b) return;
-  try { await navigator.clipboard.writeText(phrases[b.dataset.i][1]); b.textContent = 'Kopierad'; }
-  catch { b.textContent = 'Markera texten'; }
-  setTimeout(() => b.textContent = 'Kopiera', 1800);
+  try { await navigator.clipboard.writeText(phrases[b.dataset.i][1]); b.textContent = L('Kopierad', 'Copied'); }
+  catch { b.textContent = L('Markera texten', 'Select the text'); }
+  setTimeout(() => { b.textContent = 'Kopiera'; tr(); }, 1800);
 });
 
 // Veckobrev
-const fmt = d => { const [y,m,da] = d.split('-').map(Number); return new Date(y, m-1, da).toLocaleDateString('sv-SE', {day:'numeric', month:'long', year:'numeric'}); };
-$('issues').innerHTML = issues.map(i => `<div class="issue"><time datetime="${i.d}">Torsdag ${fmt(i.d)}</time><h3>${esc(i.h)}</h3><p>${esc(i.t)}</p></div>`).join('')
-  + '<p class="small" style="color:inherit;opacity:.7;margin-top:10px">Exempel på hur breven ser ut.</p>';
+const fmt = d => { const [y,m,da] = d.split('-').map(Number); return new Date(y, m-1, da).toLocaleDateString(L('sv-SE', 'en-GB'), {weekday:'long', day:'numeric', month:'long', year:'numeric'}); };
+const drawIssues = () => { $('issues').innerHTML = issues.map(i => `<div class="issue"><time datetime="${i.d}">${fmt(i.d)}</time><h3>${esc(i.h)}</h3><p>${esc(i.t)}</p></div>`).join('')
+  + '<p class="small" style="color:inherit;opacity:.7;margin-top:10px">Exempel på hur breven ser ut.</p>'; };
 $('nlForm').addEventListener('submit', e => {
   e.preventDefault();
   $('nlMsg').className = 'ok';
-  $('nlMsg').textContent = 'Tack! Utskicken är inte igång än, så adressen sparas inte ännu.';
+  $('nlMsg').textContent = L('Tack! Utskicken är inte igång än, så adressen sparas inte ännu.', 'Thank you! The newsletter hasn’t started yet, so your address isn’t saved.');
   e.target.reset();
 });
 
-drawOrter(); drawChips(); draw();
+const stats = () => {
+  const a = [...platser, ...besok];
+  $('sAntal').textContent = a.length;
+  $('sOrter').textContent = new Set(a.map(p => p.stad).filter(o => o !== 'Hela Sverige')).size;
+  $('sFria').textContent = a.filter(p => p.niva === 3).length;
+};
+const setLang = l => {
+  lang = l;
+  store.set('nf-lang', l);
+  $('lang').textContent = L('English', 'Svenska');
+  $('lang').lang = L('en', 'sv');
+  document.querySelector('[data-l="Svenska"]').hidden = l === 'sv';
+  document.querySelector('[data-l="Engelska"]').hidden = l === 'en';
+  if (!db || $('tipMsg').textContent) $('tipMsg').textContent = '';
+  $('nlMsg').textContent = '';
+  drawOrter(); drawChips(); drawIssues(); stats(); draw();
+};
+$('lang').dataset.raw = '';
+$('lang').addEventListener('click', () => setLang(lang === 'en' ? 'sv' : 'en'));
+setLang(lang);
 }
