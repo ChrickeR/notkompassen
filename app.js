@@ -84,7 +84,7 @@ const matches = () => {
 
 const kalla = p => {
   const [namn, url, gast] = K[p.k];
-  return `${gast ? `${L('Gästen är allergisk mot', 'The guest is allergic to')} ${esc(L(gast, EN[gast]))}.<br>` : ''}${L('Uppgift från', 'Information from')} ${esc(L(p.nar, p.nar.replace('dec', 'Dec').replace('aug', 'Aug').replace('jan', 'Jan')))} · <a href="${esc(url)}" rel="noopener">${esc(namn)}</a>`;
+  return `${gast ? `${L('Gästen är allergisk mot', 'The guest is allergic to')} ${esc(L(gast, EN[gast]))}.<br>` : ''}${L('Uppgift från', 'Information from')} ${esc(L(p.nar, p.nar.replace('dec', 'Dec').replace('aug', 'Aug').replace('jan', 'Jan').replace('apr', 'Apr')))} · <a href="${esc(url)}" rel="noopener">${esc(namn)}</a>`;
 };
 
 const kort = p => `
@@ -223,16 +223,25 @@ const meny = open => {
   $('menu').setAttribute('aria-expanded', open);
 };
 const visaSida = start => {
-  const id = location.hash.slice(1), p = sidor.find(x => x.id === id) || sidor[0];
+  const id = location.hash.slice(1), mal = id ? $(id) : null, p = mal?.closest('.page') || sidor[0];
   sidor.forEach(x => { x.hidden = x !== p; });
   document.querySelectorAll('nav a').forEach(a => a.getAttribute('href') === '#' + p.id
     ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   meny(false); titel(); scrollTo(0, 0);
+  if (mal && mal !== p) { mal.scrollIntoView(); return; }
   if (start !== true) { const h = p.querySelector('h1'); h.tabIndex = -1; h.focus({ preventScroll: true }); }
 };
 addEventListener('hashchange', visaSida);
 $('menu').addEventListener('click', () => meny(!$('nav').classList.contains('open')));
 addEventListener('keydown', e => { if (e.key === 'Escape') meny(false); });
+
+// Julrutan: visas 1 december till och med 1 januari, tills besökaren stänger den
+const nu = new Date(), julAr = nu.getMonth() === 0 ? nu.getFullYear() - 1 : nu.getFullYear();
+const jultid = nu.getMonth() === 11 || (nu.getMonth() === 0 && nu.getDate() === 1);
+const stangJul = () => { $('julpop').hidden = true; store.set('jul', julAr); };
+$('julpop').hidden = !jultid || store.get('jul', 0) === julAr || location.hash === '#jul';
+$('julx').addEventListener('click', stangJul);
+$('julpop').querySelector('a').addEventListener('click', stangJul);
 
 $('lang').dataset.raw = '';
 $('lang').addEventListener('click', () => { setLang(lang === 'en' ? 'sv' : 'en'); titel(); });

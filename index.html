@@ -197,6 +197,18 @@ footer nav{display:flex;flex-direction:column;align-items:flex-start}
 footer nav a{padding:8px 0;text-decoration:none}footer nav a:hover{text-decoration:underline}
 footer .small{grid-column:1/-1;max-width:none}
 @media(max-width:640px){footer .in{grid-template-columns:1fr 1fr}footer .in>div{grid-column:1/-1}}
+.sek{margin:clamp(56px,7vw,96px) 0 12px}.tatt{margin-top:28px;gap:14px}.hopp{margin:14px 0 0;font-weight:600}
+.med,.kors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:28px}
+.med>div,.kors>div{background:var(--alt);border-radius:var(--r);padding:24px}.med .m1{background:var(--rose)}
+.med h3,.kors h3{margin:0}.med b{display:block;font-size:26px;line-height:1.1;letter-spacing:-.03em;margin:26px 0 8px}.med .m1 b{color:var(--red)}
+.sek{scroll-margin-top:110px}.med{grid-template-columns:repeat(4,minmax(0,1fr))}.kors{display:flex;flex-wrap:wrap}.kors>div{flex:1 1 min(100%,290px)}
+.tatt{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:1080px){.med{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:860px){.tatt{grid-template-columns:1fr}}@media(max-width:560px){.med{grid-template-columns:1fr}}
+.kors b{display:block;margin:10px 0 0;font-weight:600}.med p,.kors p{margin:8px 0 0;font-size:16.5px;line-height:1.46}
+.num{margin:0;padding-left:1.3em}.num li{margin:.45em 0}
+#julpop{position:fixed;z-index:40;right:18px;bottom:18px;width:min(370px,calc(100vw - 36px));background:var(--tint);border-radius:var(--r);padding:24px;box-shadow:0 24px 60px -18px rgb(0 0 0/.5)}
+#julpop[hidden]{display:none}#julpop h2{font-size:26px;margin:0 44px 8px 0}#julpop p{margin:0 0 16px;font-size:16.5px;line-height:1.45}
+#julx{position:absolute;top:12px;right:12px;width:44px;height:44px;min-height:0;padding:0;font-size:26px;line-height:1;background:transparent;color:var(--ink)}
+#julpop .btn{display:inline-block;background:var(--ink);color:var(--bg);border-radius:999px;padding:12px 22px;font-weight:600;text-decoration:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 #tType,#tNut,#tWhen,#tUrl,#tipKlar,#tNot{grid-column:1/-1}#tNot{margin:0}#tipKlar{padding:8px 0}#tipKlar p{margin:0 0 14px}
 </style>
@@ -324,6 +336,7 @@ footer .small{grid-column:1/-1;max-width:none}
     <li><div><b>Ligg ned med benen högt.</b> Sitt upp om det är svårt att andas. Res dig inte hastigt.</div></li>
     <li><div><b>Ta en andra dos</b> efter 5–15 minuter om det inte blir bättre, om din plan säger så.</div></li>
    </ol></div>
+ <p class="hopp"><a href="#jul">Julens nötfällor</a></p>
  <p class="small" style="margin-top:12px">Följ alltid din egen behandlingsplan. Sidan ersätter inte råd från läkare eller 1177.</p>
  <div class="cols">
   <div>
@@ -350,6 +363,32 @@ footer .small{grid-column:1/-1;max-width:none}
    <p>Texten ”kan innehålla spår av” är däremot frivillig. Saknas den betyder det inte att varan är fri från spår. Fråga tillverkaren om du är osäker.</p>
   </div>
  </div>
+ <h2 class="sek" id="mediciner">Pennan först, tabletterna sedan</h2>
+ <p class="lead">Vid en allergisk reaktion släpper kroppen ut histamin och flera andra ämnen. Tabletter mot histamin räcker därför inte vid en svår reaktion. Hellre en spruta för mycket än att vänta för länge.</p>
+ <div class="med"><div class="m m1"><h3>Adrenalin</h3><span class="small" data-raw>EpiPen, Jext, Emerade</span><b>Inom 5 minuter</b><p>Den enda medicinen som snabbt häver en svår reaktion. Ta den först, alltid. Effekten är kortvarig, så besvären kan komma tillbaka.</p></div><div class="m"><h3>Luftrörsvidgande</h3><span class="small">Astmaspray</span><b>Direkt efter pennan</b><p>Tas om du får astmabesvär i samband med reaktionen. Ersätter inte adrenalin.</p></div><div class="m"><h3>Antihistamin</h3><span class="small">Till exempel desloratadin</span><b>30–45 minuter</b><p>Blockerar histaminet och lindrar klåda, nässelutslag och rinnande näsa. Hjälper inte mot andnöd eller blodtrycksfall.</p></div><div class="m"><h3>Kortison</h3><span class="small">Till exempel Betapred</span><b>Upp till 2 timmar</b><p>Verkar för långsamt för att häva en svår reaktion. Vårdprogrammet från 2024 rekommenderar det inte längre rutinmässigt, utan främst till den som har astma och får astmabesvär. Tabletterna löses i lite vatten eller tuggas.</p></div></div>
+ <div class="cols">
+  <div><h3>Lindrig reaktion</h3><p>Bara klåda i munnen eller några utslag: ta antihistamin enligt din plan, sluta äta, vila och stanna hos någon. Ha pennan framme, för en reaktion kan förvärras snabbt.</p></div>
+  <div><h3>Svår reaktion</h3><p>Svårt att andas, heshet, svimningskänsla, eller besvär från flera delar av kroppen: ta pennan direkt och ring 112. Vänta inte på att tabletterna ska verka.</p></div>
+  <div><h3>Hur många tabletter?</h3><p>Det ska stå i din skriftliga behandlingsplan, eftersom dosen beror på ålder och sjukdomar. Har du ingen plan, be din läkare om en. Ta inte tabletter om du har svårt att svälja eller andas.</p></div>
+ </div>
+ <h2 class="sek">Så tar du adrenalinpennan</h2>
+ <div class="cols tatt">
+  <div class="box"><h3 data-raw>EpiPen</h3><ol class="num"><li>Dra av den blå hylsan rakt upp.</li><li>Håll den orange änden cirka 10 cm från lårets utsida.</li><li>Stöt pennan rakt mot låret tills det klickar. Det går genom kläder.</li><li>Håll kvar i 3 sekunder.</li><li>Ta bort pennan, massera i 10 sekunder och ring 112.</li></ol></div>
+  <div class="box"><h3 data-raw>Jext</h3><ol class="num"><li>Dra av den gula hatten.</li><li>Sätt den svarta spetsen mot lårets utsida.</li><li>Tryck hårt tills det klickar. Det går genom kläder.</li><li>Håll kvar och räkna långsamt till 10.</li><li>Ta bort pennan, massera i 10 sekunder och ring 112.</li></ol></div>
+  <div class="box"><h3>Förvara den rätt</h3><ul class="clean"><li>Ha alltid två pennor med dig.</li><li>Högst 25 grader, och den får inte frysa.</li><li>Vätskan ska vara klar och färglös.</li><li>Lägg in utgångsdatumet i kalendern.</li><li>Öva med övningspenna, även familj och vänner.</li></ul></div>
+ </div>
+ <p class="small" style="margin-top:14px">Har du Emerade eller en annan penna, följ bipacksedeln. Stegen skiljer sig mellan märkena.</p>
+ <h2 class="sek" id="korsallergi">Vanliga korsallergier</h2>
+ <p class="lead">Kroppen kan reagera på något som liknar det du är allergisk mot. Alla får det inte, så uteslut inte mat på egen hand utan att prata med vården.</p>
+ <div class="kors"><div><h3>Jordnöt</h3><b>Lupin, soja, ärtor, bönor, linser och kikärter</b><p>Alla är baljväxter. Lupin och soja kan ge svåra reaktioner. Lupinmjöl finns i bröd, våfflor, pasta och vegofärs, ärtprotein i vegetariska produkter.</p></div><div><h3>Cashew</h3><b>Pistage, rosépeppar och mango</b><p>Samma växtfamilj. Cashew, pistage och rosépeppar kan ge allvarligare besvär än korsallergi mot pollen.</p></div><div><h3>Valnöt</h3><b>Pekannöt</b><p>Nära släkt.</p></div><div><h3>Mandel</h3><b>Aprikoskärnor</b><p>Nära släkt, och kan ge allvarligare besvär. Aprikoskärnor används i persipan, som liknar marsipan.</p></div><div><h3>Björkpollen</h3><b>Hasselnöt, mandel, valnöt, jordnöt, äpple, persika, körsbär och morot</b><p>Ger oftast bara klåda i mun och svalg. Har du reagerat kraftigare kan det vara en egen nötallergi, så låt vården utreda det.</p></div></div>
+ <p class="small" style="margin-top:14px"><span>Källor:</span> <a href="https://www.sffa.se/wp-content/uploads/2024/10/2024-10-04-SFFA-Nationell-vardprogram-anafylaxi.pdf" rel="noopener">Nationellt vårdprogram för anafylaxi 2024</a>, <a href="https://www.1177.se/sjukdomar--besvar/allergier-och-overkanslighet/Notallergi-och-jordnotsallergi/" rel="noopener">1177 om nötallergi</a>, <a href="https://fass.se/health/product/19961025000025/pl" rel="noopener">EpiPens bipacksedel</a>, <a href="https://fass.se/health/product/20091103000022/pl" rel="noopener">Jexts bipacksedel</a>, <a href="https://fass.se/health/product/19631127000024/pl" rel="noopener">Betapreds bipacksedel</a>, <a href="https://www.livsmedelsverket.se/matvanor-halsa--miljo/sjukdomar-allergier-och-halsa/allergi-och-overkanslighet/notter-och-froer/" rel="noopener">Livsmedelsverket om nötter</a> <span>och</span> <a href="https://www.livsmedelsverket.se/matvanor-halsa--miljo/sjukdomar-allergier-och-halsa/allergi-och-overkanslighet/baljvaxter-jordnotter/" rel="noopener">baljväxter</a>. <span>Kontrollerat december 2026.</span></p>
+</div></section>
+
+<section class="page band" id="jul" hidden><div class="in">
+ <h1>Julens nötfällor</h1>
+ <p class="lead">Jul och nyår är säsong för nötter, mandel och hemgjort godis utan innehållsförteckning. Det här är bra att se upp med.</p>
+ <div class="kors"><div><h3>Godisskålen</h3><p>Knäck, ischoklad, nougat, marsipan, praliner och bränd mandel. Hemgjort godis har sällan någon innehållsförteckning, så fråga den som gjort det.</p></div><div><h3>Bullar och kakor</h3><p>Lussebullar och vetekransar kan ha mandelmassa eller hackade nötter. Jordnötter kan ersätta mandel på köpta bakverk.</p></div><div><h3>Julbordet</h3><p>Risgrynsgröt med mandel, sallader med valnötter, ostbricka med nötter och bröd med hela nötter. Ta mat först, innan skedarna blandats.</p></div><div><h3>Glögg och dryck</h3><p>Glögg serveras ofta med skållad mandel i samma skål som russinen. Be om russin ur ett nytt paket.</p></div><div><h3>Nyårsafton</h3><p>Skålar med blandade nötter, chips i samma skål och nötter i desserten. Säg till värden i god tid. En kyss vid tolvslaget kan också föra över nötter.</p></div><div><h3>Pennan i vinterkylan</h3><p>Bär två pennor innanför jackan, för de får inte frysa. Berätta för någon på festen var de finns.</p></div></div>
+ <p style="margin-top:28px"><a class="more" href="#mediciner">Så tar du pennan och tabletterna</a></p>
 </div></section>
 
 <section class="page band" id="forskning" hidden><div class="in">
@@ -420,6 +459,13 @@ footer .small{grid-column:1/-1;max-width:none}
 
 </main>
 
+<aside id="julpop" aria-label="Julråd" hidden>
+ <button type="button" id="julx" aria-label="Stäng">×</button>
+ <h2>Se upp i godisskålen</h2>
+ <p>Knäck, ischoklad, lussebullar och glögg kan innehålla mandel, nötter eller jordnötter. Fråga innan du smakar.</p>
+ <a class="btn" href="#jul">Läs julråden</a>
+</aside>
+
 <footer><div class="in">
  <div><a class="logo" href="#hem"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="var(--sun)"/><path d="M20 6 25 20 20 34 15 20Z" fill="#1f1a14"/><path d="M20 6 25 20H15Z" fill="#fff"/></svg><span>Nötkompassen</span></a><p>En guide för dig som är allergisk mot jordnötter och nötter.</p></div>
  <nav aria-label="Sidfot"><a href="#platser">Platser</a><a href="#tipsa">Lägg till ställe</a><a href="#uppropet">Nötuppropet</a></nav>
@@ -427,10 +473,10 @@ footer .small{grid-column:1/-1;max-width:none}
  <p class="small">Uppgifterna kommer från ställena själva och från gäster, och kan ändras. Fråga alltid på plats innan du äter.</p>
 </div></footer>
 
-<script src="data.js?v=afa16c0f"></script>
-<script src="en.js?v=d0f34ad3"></script>
+<script src="data.js?v=1b755ea7"></script>
+<script src="en.js?v=90fd2826"></script>
 <script src="upprop.js?v=5ce0c4f1"></script>
-<script src="app.js?v=d80aba12"></script>
+<script src="app.js?v=390fb8b4"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
