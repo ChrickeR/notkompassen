@@ -60,7 +60,7 @@ const tr = () => {
     if (!now || /^(SCRIPT|STYLE)$/.test(n.parentNode.tagName) || n.parentNode.closest('[data-raw]')) continue;
     swap(n, 't', now, v => { n.nodeValue = n.nodeValue.match(/^\s*/)[0] + v + n.nodeValue.match(/\s*$/)[0]; });
   }
-  document.querySelectorAll('[placeholder],[aria-label]').forEach(e => ['placeholder', 'aria-label'].forEach(a =>
+  document.querySelectorAll('[placeholder],[aria-label],img[alt]').forEach(e => ['placeholder', 'aria-label', 'alt'].forEach(a =>
     e.hasAttribute(a) && swap(e, a, e.getAttribute(a), v => e.setAttribute(a, v))));
 };
 
@@ -99,20 +99,23 @@ const kalla = p => {
   return `${L('Uppgift från', 'Information from')} ${esc(L(p.nar, p.nar.replace('dec', 'Dec')))} · <a href="${esc(url)}" rel="noopener">${esc(namn)}</a>`;
 };
 
-const draw = () => {
-  const r = matches();
-  $('count').textContent = `${r.length} ${r.length === 1 ? L('ställe', 'place') : L('ställen', 'places')}`;
-  $('more').hidden = r.length <= visa;
-  $('more').textContent = `${L('Visa', 'Show')} ${Math.min(SIDA, r.length - visa)} ${L('till', 'more')}`;
-  $('list').innerHTML = r.length ? r.slice(0, visa).map(p => `
+const kort = p => `
     <article class="card${p.besok ? ' visitor' : ''}">
       <div class="top"><span class="pill ${niv[p.niva][0]}">${niv[p.niva][1]}</span><span>${esc(p.stad)}</span></div>
       <h3 data-raw>${esc(p.n)}</h3>
       <span class="small">${esc(p.typ)}</span>
       <p${p.besok ? ' data-raw' : ''}>${esc(p.t)}</p>
       <div class="src">${kalla(p)}</div>
-    </article>`).join('')
+    </article>`;
+
+const draw = () => {
+  const r = matches();
+  $('count').textContent = `${r.length} ${r.length === 1 ? L('ställe', 'place') : L('ställen', 'places')}`;
+  $('more').hidden = r.length <= visa;
+  $('more').textContent = `${L('Visa', 'Show')} ${Math.min(SIDA, r.length - visa)} ${L('till', 'more')}`;
+  $('list').innerHTML = r.length ? r.slice(0, visa).map(kort).join('')
     : `<div class="empty"><b>Inga ställen matchar.</b><br>Känner du till något? <a href="#tipsa">Lägg till det</a></div>`;
+  $('top3').innerHTML = [...platser].sort((a, b) => b.niva - a.niva).slice(0, 3).map(kort).join('');
   tr();
 };
 
@@ -123,8 +126,9 @@ $('typer').addEventListener('click', e => {
 ['q','stad','niva','bes'].forEach(id => $(id).addEventListener('input', () => { visa = SIDA; draw(); }));
 $('more').addEventListener('click', () => { visa += SIDA; draw(); });
 $('heroSearch').addEventListener('submit', e => {
-  e.preventDefault(); draw();
-  $('platser').scrollIntoView();
+  e.preventDefault();
+  $('q').value = $('hq').value; $('stad').value = ''; $('niva').value = ''; typ = 'Alla'; visa = SIDA;
+  drawChips(); draw(); location.hash = 'platser';
 });
 addEventListener('claude:export', e => e.detail.setRows('#list', alla().map(p => ({
   Namn: p.n, Typ: p.typ, Ort: p.stad, 'Nivå': niv[p.niva][1], Beskrivning: p.t, 'Uppgift från': p.nar || p.ar || '',
@@ -171,14 +175,47 @@ $('checks').addEventListener('change', () => {
   store.set('nf-checks', checks.map((_, i) => i).filter(i => $('c'+i).checked));
 });
 
+// Kopiera: navigator.clipboard saknas på http-adresser i nätverket, därför reserven
+const copy = async text => {
+  try { await navigator.clipboard.writeText(text); return true; } catch {}
+  const a = document.createElement('textarea');
+  a.value = text; a.style.cssText = 'position:fixed;opacity:0';
+  document.body.append(a); a.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch {}
+  a.remove(); return ok;
+};
+
+// Nötuppropet
+let vem = 0;
+const uText = () => window.UPPROP[lang][vem][1];
+const uSync = () => {
+  const t = $('uTxt').value, n = [...t].length;
+  $('uCnt').textContent = `${n} ${L('tecken', 'characters')}${n > 280 ? L(', för långt för X', ', too long for X') : ''}`;
+  $('sLi').href = 'https://www.linkedin.com/feed/?shareActive=true&text=' + encodeURIComponent(t);
+  $('sX').href = 'https://x.com/intent/post?text=' + encodeURIComponent(t);
+};
+const drawWho = () => {
+  $('who').innerHTML = window.UPPROP[lang].map(([k], i) => `<button type="button" aria-pressed="${i === vem}" data-w="${i}">${esc(k)}</button>`).join('');
+};
+const uSet = () => { $('uTxt').value = uText(); drawWho(); uSync(); };
+$('who').addEventListener('click', e => { const b = e.target.closest('[data-w]'); if (b) { vem = +b.dataset.w; uSet(); } });
+$('uTxt').addEventListener('input', uSync);
+$('uReset').addEventListener('click', uSet);
+const uCopy = async () => {
+  const ok = await copy($('uTxt').value);
+  $('uMsg').textContent = ok ? L('Kopierat! Klistra in texten i ditt inlägg.', 'Copied! Paste the text into your post.')
+    : L('Det gick inte att kopiera. Markera texten och kopiera själv.', 'Couldn’t copy. Select the text and copy it yourself.');
+};
+$('uCopy').addEventListener('click', uCopy);
+['sLi', 'sFb', 'sIg', 'sX'].forEach(id => $(id).addEventListener('click', uCopy));
+
 // Fraser
 $('phrases').innerHTML = phrases.map(([l, t], i) => `
   <div class="ph" data-l="${esc(l)}"><div><b>${esc(l)}</b><p id="p${i}" data-raw>${esc(t)}</p></div>
   <button type="button" data-i="${i}">Kopiera</button></div>`).join('');
 $('phrases').addEventListener('click', async e => {
   const b = e.target.closest('[data-i]'); if (!b) return;
-  try { await navigator.clipboard.writeText(phrases[b.dataset.i][1]); b.textContent = L('Kopierad', 'Copied'); }
-  catch { b.textContent = L('Markera texten', 'Select the text'); }
+  b.textContent = await copy(phrases[b.dataset.i][1]) ? L('Kopierad', 'Copied') : L('Markera texten', 'Select the text');
   setTimeout(() => { b.textContent = 'Kopiera'; tr(); }, 1800);
 });
 
@@ -196,10 +233,10 @@ $('nlForm').addEventListener('submit', e => {
 const stats = () => {
   const a = [...platser, ...besok];
   $('sAntal').textContent = a.length;
-  $('sOrter').textContent = new Set(a.map(p => p.stad).filter(o => o !== 'Hela Sverige')).size;
   $('sFria').textContent = a.filter(p => p.niva === 3).length;
 };
 const setLang = l => {
+  const orord = !$('uTxt').value || $('uTxt').value === uText();
   lang = l;
   store.set('nf-lang', l);
   $('lang').textContent = L('English', 'Svenska');
@@ -208,9 +245,34 @@ const setLang = l => {
   document.querySelector('[data-l="Engelska"]').hidden = l === 'en';
   if (!db || $('tipMsg').textContent) $('tipMsg').textContent = '';
   $('nlMsg').textContent = '';
+  if (orord) uSet(); else { drawWho(); uSync(); }
+  $('uMsg').textContent = 'Texten kopieras när du väljer ett nätverk. Klistra in den om fältet är tomt.';
   drawOrter(); drawChips(); drawIssues(); stats(); draw();
 };
+// Sidor: varje <section class="page"> har egen adress, t.ex. #platser
+const sidor = [...document.querySelectorAll('.page')];
+const titel = () => {
+  const p = sidor.find(x => !x.hidden);
+  document.title = p.id === 'hem' ? 'Nötkompassen' : `${p.querySelector('h1').textContent} | Nötkompassen`;
+};
+const meny = open => {
+  $('nav').classList.toggle('open', open);
+  $('menu').setAttribute('aria-expanded', open);
+};
+const visaSida = start => {
+  const id = location.hash.slice(1), p = sidor.find(x => x.id === id) || sidor[0];
+  sidor.forEach(x => { x.hidden = x !== p; });
+  document.querySelectorAll('nav a').forEach(a => a.getAttribute('href') === '#' + p.id
+    ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  meny(false); titel(); scrollTo(0, 0);
+  if (start !== true) { const h = p.querySelector('h1'); h.tabIndex = -1; h.focus({ preventScroll: true }); }
+};
+addEventListener('hashchange', visaSida);
+$('menu').addEventListener('click', () => meny(!$('nav').classList.contains('open')));
+addEventListener('keydown', e => { if (e.key === 'Escape') meny(false); });
+
 $('lang').dataset.raw = '';
-$('lang').addEventListener('click', () => setLang(lang === 'en' ? 'sv' : 'en'));
+$('lang').addEventListener('click', () => { setLang(lang === 'en' ? 'sv' : 'en'); titel(); });
 setLang(lang);
+visaSida(true);
 }

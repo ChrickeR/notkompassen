@@ -4,275 +4,249 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nötkompassen</title>
-<meta name="claude:search" content="En svensk guide för den som är allergisk mot jordnötter och nötter: sökbar lista över restauranger, kaféer och hotell med nötfria rutiner, fakta om jordnötsallergi och vad man gör vid en svår reaktion, restips med fraser på flera språk, en tidslinje över forskningen om jordnötsallergi, tips på appar och webbsidor och ett veckobrev. Modern gul och vit sida med en illustrerad överstruken jordnöt, filter som följer med och färgade nivåetiketter. Svenska och engelska med språkknapp i menyn.">
+<meta name="claude:search" content="En svensk guide för den som är allergisk mot jordnötter och nötter, med startsida och egna sidor: sökbar lista över restauranger, kaféer och hotell, Nötuppropet med färdiga inlägg att ändra och dela i sociala medier, fakta om allergin och akuta steg, forskning, restips med fraser, appar och veckobrev. Lugn, luftig design i varmt vitt med en renderad jordnöt. Svenska och engelska.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
- --bg:light-dark(#ffffff,#120e09);
- --alt:light-dark(#faf6ef,#18130c);
- --ink:light-dark(#1c1408,#f5ecdf);
- --soft:light-dark(#6e6253,#b9ab98);
- --sun:light-dark(#f6b938,#f6b938);
- --sunink:#1c1408;
- --line:light-dark(#ece4d6,#2c241a);
- --red:light-dark(#d92d20,#ff6b5e);
- --card:light-dark(#ffffff,#1c160e);
- --glass:light-dark(rgb(255 255 255/.78),rgb(18 14 9/.78));
- --shadow:light-dark(0 1px 2px rgb(28 20 8/.06),0 1px 2px rgb(0 0 0/.4));
- --lift:light-dark(0 12px 32px -12px rgb(28 20 8/.22),0 12px 32px -12px rgb(0 0 0/.7));
- --g:light-dark(#e3f6ea,#123522);--gi:light-dark(#11713a,#7ee2a3);
- --y:light-dark(#fff1cc,#3a2b0c);--yi:light-dark(#8a5a00,#ffd273);
- --n:light-dark(#efebe5,#2a241c);--ni:light-dark(#5a5045,#d3c6b3);
- --r:20px}
+ --bg:light-dark(#ffffff,#141210);--alt:light-dark(#f5f3ef,#1f1c18);--card:light-dark(#ffffff,#1f1c18);
+ --ink:light-dark(#1f1a14,#f6f1e8);--soft:light-dark(#5d554a,#bdb3a4);--line:light-dark(#e3ded5,#37322b);
+ --sun:#f2b844;--tint:light-dark(#fbecc9,#3a2d14);
+ --red:light-dark(#c22a1c,#ff8b7c);--rose:light-dark(#fde9e4,#3b1d18);
+ --gr:light-dark(#dff3e6,#17382a);--gri:light-dark(#0e6138,#8fe3b4);
+ --r:28px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{line-height:1.06;margin:0 0 .45em;font-weight:800;letter-spacing:-.025em}
-h1{font-size:clamp(38px,5.6vw,60px)}
-h2{font-size:clamp(30px,3.8vw,44px)}
-h3{font-size:19px;line-height:1.25;letter-spacing:-.01em}
-p{margin:0 0 1em;max-width:68ch}
-a{color:inherit;text-underline-offset:3px}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:450 17px/1.55 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;min-height:100vh}
+main{flex:1}
+.page{scroll-margin-top:300px}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.03em;text-wrap:balance}
+h1{font-size:clamp(42px,6vw,76px);line-height:.98;margin-bottom:.34em}
+h2{font-size:clamp(28px,3vw,38px);line-height:1.06}
+h3{font-size:22px;line-height:1.18;letter-spacing:-.018em;margin-bottom:.45em}
+h1:focus{outline:0}
+p{margin:0 0 1em;max-width:64ch;text-wrap:pretty}
+a{color:inherit;text-underline-offset:4px}
 img,svg{max-width:100%}
-.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
-.in{max-width:1200px;margin:0 auto}
-.lead{font-size:18.5px;color:var(--soft);max-width:62ch}
-.small{font-size:14px;color:var(--soft)}
-input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:11px 14px;min-height:48px;width:100%;transition:border-color .15s,box-shadow .15s}
-input:hover,select:hover,textarea:hover{border-color:var(--soft)}
-input:focus-visible,select:focus-visible,textarea:focus-visible{outline:0;border-color:var(--ink);box-shadow:0 0 0 4px rgb(246 185 56/.45)}
-button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
-button,.btn{font:inherit;font-weight:700;font-size:16px;border:0;border-radius:999px;padding:12px 22px;min-height:48px;background:var(--ink);color:var(--bg);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;transition:transform .15s,opacity .15s}
-button:hover,.btn:hover{transform:translateY(-1px)}
-button:disabled{opacity:.5;transform:none}
+.in{max-width:1240px;margin:0 auto;width:100%}
+.band{padding:clamp(40px,6vw,88px) max(4vw,18px)}
+.band.flat{padding-top:0}
+.lead{font-size:clamp(19px,1.7vw,22px);line-height:1.45;color:var(--soft);max-width:52ch}
+.small{font-size:15px;color:var(--soft)}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--alt);border:1.5px solid transparent;border-radius:18px;padding:12px 18px;min-height:54px;width:100%;transition:border-color .15s,background .15s}
+input:hover,select:hover,textarea:hover{border-color:var(--line)}
+::placeholder{color:var(--soft);opacity:1}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+button,.btn{font:inherit;font-weight:600;border:0;border-radius:999px;padding:12px 24px;min-height:50px;background:var(--ink);color:var(--bg);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;flex:none;transition:background .2s,transform .2s}
+button:active,.btn:active{transform:scale(.97)}
+button:disabled{opacity:.5}
+@media(hover:hover){button:hover,.btn:hover{background:var(--sun);color:#1f1a14}}
 
-/* meny */
-header{position:sticky;top:0;z-index:10;background:var(--glass);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--line)}
-header .in{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);max-width:none}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em;text-decoration:none;flex:none}
-nav{display:flex;gap:2px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
-nav a{flex:none;text-decoration:none;font-weight:600;font-size:14.5px;color:var(--soft);padding:10px 9px;border-radius:999px;transition:background .15s,color .15s}
-nav a:hover{background:var(--alt);color:var(--ink)}
-header .btn{min-height:42px;padding:9px 18px;font-size:15px;background:var(--sun);color:var(--sunink)}
-@media(max-width:640px){header .btn{display:none}}
+/* sidhuvud */
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+header .in{display:flex;align-items:center;gap:8px;padding:12px max(4vw,18px);max-width:none}
+.logo{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:21px;letter-spacing:-.03em;text-decoration:none;flex:none}
+header nav{display:flex;margin:0 auto}
+header nav a{text-decoration:none;font-size:16px;font-weight:500;padding:10px 14px;border-radius:999px;white-space:nowrap}
+header nav a:hover{background:var(--alt)}
+header nav a[aria-current]{background:var(--alt);font-weight:600}
+header button{min-height:44px;padding:8px 18px;font-size:16px;background:var(--alt);color:var(--ink)}
+#menu{display:none}
+@media(max-width:1000px){#lang{margin-left:auto}#menu{display:inline-flex;background:var(--ink);color:var(--bg)}
+ header nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);padding:8px max(4vw,18px) 28px;flex-direction:column;box-shadow:0 30px 40px -20px rgb(0 0 0/.25)}
+ header nav.open{display:flex}
+ header nav a{font-size:27px;letter-spacing:-.025em;padding:13px 0;border-radius:0;border-bottom:1px solid var(--line)}
+ header nav a[aria-current],header nav a:hover{background:none}}
+@media(max-width:400px){header .logo{font-size:18px;gap:7px}header button{padding:8px 13px}}
 
-/* hero */
-.hero{background:var(--sun);color:var(--sunink);position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;inset:auto -10% -60% 40%;height:120%;background:radial-gradient(closest-side,rgb(255 255 255/.45),transparent);pointer-events:none}
-.hero .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,64px);align-items:center;position:relative;z-index:1}
-.kicker{display:inline-flex;align-items:center;gap:8px;background:rgb(255 255 255/.55);border-radius:999px;padding:6px 14px 6px 8px;font-weight:600;font-size:14px;margin-bottom:18px}
-.kicker i{width:8px;height:8px;border-radius:50%;background:#1f9d55;box-shadow:0 0 0 4px rgb(31 157 85/.2)}
-.hero p{font-size:19px;max-width:46ch;opacity:.85}
-.search{display:flex;gap:6px;margin-top:26px;max-width:560px;background:#fff;border-radius:999px;padding:6px;box-shadow:0 18px 40px -18px rgb(28 20 8/.45)}
-.search input{border:0;background:transparent;color:#1c1408;border-radius:999px;padding-left:18px;box-shadow:none}
-.search input:focus-visible{box-shadow:none}
-.search:focus-within{box-shadow:0 0 0 4px rgb(28 20 8/.25),0 18px 40px -18px rgb(28 20 8/.45)}
-.search button{background:#1c1408;color:#fff}
-.stats{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:30px}
-.stats div{display:flex;flex-direction:column}
-.stats b{font-size:34px;line-height:1;letter-spacing:-.03em}
-.stats span{font-size:14px;font-weight:600;opacity:.7}
-.art{width:100%;height:auto;display:block;filter:drop-shadow(0 24px 30px rgb(28 20 8/.18))}
-@media(max-width:760px){.hero .in{grid-template-columns:1fr}.art{max-width:320px;margin:0 auto;order:-1}}
+/* startsida */
+.hero{padding:6px max(1.2vw,8px) 0}
+.hero .in{max-width:1500px;background:radial-gradient(120% 140% at 82% 30%,light-dark(#f7d38a,#5a4116) 0%,var(--tint) 46%,light-dark(#fdf6e6,#241c10) 100%);border-radius:36px;padding:clamp(28px,5vw,84px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:center;min-height:min(74vh,680px)}
+.hero p{font-size:clamp(19px,1.6vw,22px);line-height:1.42;max-width:34ch}
+.hero img{width:112%;max-width:none;height:auto;filter:drop-shadow(0 44px 34px rgb(94 58 12/.34));margin:-4% 0 0 -4%}
+.search{display:flex;gap:6px;margin-top:30px;max-width:500px;background:var(--bg);border-radius:999px;padding:6px;box-shadow:0 18px 40px -24px rgb(94 58 12/.6)}
+.search input{background:transparent;border:0;outline:0;padding-left:20px}
+.search:focus-within{outline:3px solid var(--ink);outline-offset:3px}
+.hero .stats{font-size:16px;margin:20px 0 0;max-width:44ch}
+@media(max-width:800px){.hero .in{grid-template-columns:1fr;border-radius:28px;min-height:0;padding:36px 22px 22px}.hero img{width:86%;margin:0 auto}}
+.hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px;margin-bottom:24px}
+.hd h1{margin:0}
+.more{font-weight:600}
+.bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:760px){.bento{grid-template-columns:1fr}}
+.tile{position:relative;background:var(--alt);border-radius:var(--r);padding:clamp(24px,3vw,40px);text-decoration:none;min-height:300px;display:flex;flex-direction:column;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.tile:hover{transform:translateY(-4px)}
+.tile p{margin:10px 0 0;color:var(--soft);max-width:38ch}
+.tile b{font-size:clamp(58px,7vw,96px);line-height:.9;letter-spacing:-.06em;font-weight:600;margin-bottom:auto;padding-bottom:28px}
+.akut{background:var(--rose)}.akut b{order:3;margin:auto 0 0;padding:28px 0 0;color:var(--red)}
+.upp1{background:var(--tint)}
+.tile q{quotes:none;display:block;background:var(--bg);border-radius:20px 20px 20px 4px;padding:18px 20px;margin-top:auto;font-size:18px;line-height:1.38;max-width:30em}
+.tile q::before,.tile q::after{content:none}
+.upp1 p{margin-bottom:24px}
 
 /* platser */
-.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:22px 0 28px}
-.lv{border-radius:16px;padding:16px 18px;background:var(--alt);border:1px solid var(--line)}
-.lv p{margin:8px 0 0;font-size:15px;color:var(--soft)}
-.pill{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:4px 12px 4px 10px;font-size:13.5px;font-weight:700;width:max-content}
-.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
-.p3{background:var(--g);color:var(--gi)}.p2{background:var(--y);color:var(--yi)}.p1{background:var(--n);color:var(--ni)}
-.bar{position:sticky;top:63px;z-index:5;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);margin-inline:-12px;padding:12px;border-radius:18px}
-.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
-.chips{display:flex;gap:8px;margin-top:10px;overflow-x:auto;scrollbar-width:none}
-.chip{flex:none;background:var(--alt);color:var(--ink);font-weight:600;font-size:15px;min-height:42px;padding:8px 16px;border:1px solid var(--line)}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.tog{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;min-height:48px;cursor:pointer;padding:0 4px}
-.tog input{appearance:none;width:44px;height:26px;min-height:0;padding:0;border-radius:999px;border:0;background:var(--line);position:relative;flex:none;cursor:pointer;transition:background .2s}
-.tog input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0/.3);transition:transform .2s}
-.tog input:checked{background:#1f9d55}.tog input:checked::after{transform:translateX(18px)}
-.count{font-weight:700;margin:20px 0 14px;color:var(--soft);font-size:15px}
-#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s,border-color .2s}
-.card:hover{transform:translateY(-3px);box-shadow:var(--lift);border-color:transparent}
-.card .top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13.5px;color:var(--soft);font-weight:600}
-.card h3{margin:4px 0 0}
-.card p{margin:0;font-size:15.5px;color:var(--soft)}
-.src{font-size:13.5px;color:var(--soft);margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
-.src a{color:var(--ink);font-weight:600}
-.old{color:var(--red);font-weight:700}
-.visitor{border-style:dashed;border-width:1.5px}
-.more{display:flex;justify-content:center;margin-top:24px}
-.more button{background:var(--alt);color:var(--ink);border:1px solid var(--line)}
-.empty{grid-column:1/-1;padding:40px;border:1.5px dashed var(--line);border-radius:var(--r);text-align:center}
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 32px;margin:28px 0 34px}
+.lv p{margin:9px 0 0;font-size:16px;color:var(--soft)}
+@media(max-width:700px){.levels{grid-template-columns:1fr;gap:18px}}
+.pill{display:inline-block;border-radius:999px;padding:4px 13px;font-size:15px;font-weight:600;width:max-content}
+.p3{background:var(--gr);color:var(--gri)}.p2{background:var(--tint)}.p1{background:var(--line)}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.chips{display:flex;gap:6px;margin-top:12px;overflow-x:auto;scrollbar-width:none;padding:4px}
+.chip{background:transparent;color:var(--ink);font-weight:500;min-height:44px;padding:8px 18px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tog{display:flex;align-items:center;gap:12px;font-weight:500;min-height:54px;cursor:pointer}
+.tog input{appearance:none;width:50px;height:30px;min-height:0;padding:0;border-radius:999px;border:0;background:var(--line);position:relative;flex:none;cursor:pointer}
+.tog input::after{content:"";position:absolute;top:4px;left:4px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s}
+.tog input:checked{background:light-dark(#1f1a14,#f2b844)}.tog input:checked::after{transform:translateX(20px)}
+.count{font-weight:600;margin:26px 0 14px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:14px}
+.card{background:var(--alt);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:7px;min-height:290px}
+.card .top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15.5px;color:var(--soft)}
+.card h3{font-size:27px;line-height:1.06;letter-spacing:-.03em;margin:auto 0 0;padding-top:28px;overflow-wrap:break-word}
+.card p{margin:4px 0 0;font-size:16.5px;line-height:1.46}
+.src{font-size:15px;color:var(--soft);margin-top:12px}
+.src a{color:var(--ink)}
+.visitor{background:transparent;box-shadow:inset 0 0 0 2px var(--line)}
+.morebtn{display:flex;justify-content:center;margin-top:24px}
+.empty{grid-column:1/-1;padding:48px 24px;background:var(--alt);border-radius:var(--r);text-align:center}
 
-/* sektioner */
-.pale{background:var(--alt)}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(20px,3vw,40px);margin-top:28px}
-.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--shadow)}
-ul.clean{margin:0;padding-left:1.1em}
-ul.clean li{margin:.35em 0}
-.steps{list-style:none;padding:0;margin:0;display:grid;gap:10px;counter-reset:s}
-.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
-.steps li::before{content:counter(s);width:40px;height:40px;border-radius:12px;background:var(--red);color:#fff;font-weight:800;font-size:18px;display:grid;place-items:center}
-.emerg{background:var(--red);color:#fff;border-radius:var(--r);padding:24px 28px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-top:20px}
-.emerg b{font-size:56px;line-height:1;letter-spacing:-.04em}
-.emerg span{max-width:56ch;font-weight:500}
-.hidden{display:flex;flex-wrap:wrap;gap:8px}
-.hidden span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:600;font-size:15px}
-.phr{display:grid;gap:10px}
-.ph{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start}
-.ph[hidden]{display:none}
-.ph b{display:block;font-size:13.5px;color:var(--soft)}
-.ph p{margin:2px 0 0;font-size:15.5px}
-.ph button{min-height:40px;padding:8px 14px;font-size:14px;background:var(--alt);color:var(--ink);border:1px solid var(--line)}
-.check{list-style:none;padding:0;margin:0;display:grid;gap:8px}
-.check label{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;transition:border-color .15s}
-.check label:hover{border-color:var(--soft)}
-.check input{width:22px;height:22px;min-height:0;flex:none;accent-color:#1f9d55}
-.check input:checked+span{text-decoration:line-through;color:var(--soft)}
+/* formulär */
+#tipsa .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0 clamp(24px,5vw,80px)}
+#tipsa h1,#tipsa .lead{grid-column:1}#tipsa form{grid-column:2;grid-row:1/4;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start}
+#tipsa textarea,#tipsa .row,#tLvl{grid-column:1/-1}#tipsa textarea{min-height:140px}
+#tipsa .row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-weight:500}
+@media(max-width:860px){#tipsa .in{display:block}#tipsa form{margin-top:24px}}
 
-/* veckobrev */
-.nl{background:#1c1408;color:#f5ecdf}
-.nl .card2{background:rgb(255 255 255/.05);border:1px solid rgb(255 255 255/.1);border-radius:24px;padding:clamp(20px,3vw,32px)}
-.nl .lead{color:inherit;opacity:.75}
-.nl .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
-@media(max-width:760px){.nl .in{grid-template-columns:1fr}}
-.nl form{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;background:rgb(255 255 255/.08);border-radius:999px;padding:6px;max-width:480px}
-.nl input{flex:1 1 200px;width:auto;background:transparent;border:0;color:#fff;padding-left:16px}
-.nl input::placeholder{color:rgb(255 255 255/.55)}
-.nl input:focus-visible{box-shadow:none}
-.nl button{background:var(--sun);color:var(--sunink)}
-@media(max-width:480px){.nl form{border-radius:22px}.nl button{flex:1 1 100%;border-radius:16px}}
-#nlMsg{flex-basis:100%;padding:4px 14px}
-.issue{border-top:1px solid rgb(255 255 255/.12);padding:16px 0}
-.issue:first-child{border-top:0;padding-top:0}
-.issue time{font-size:13.5px;opacity:.6;font-weight:600}
-.issue h3{margin:4px 0}
-.issue p{margin:0;opacity:.75;font-size:15.5px}
-.ok{font-weight:700;color:var(--sun)}
+/* nötuppropet */
+#uppropet .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px clamp(28px,5vw,88px);align-items:start}
+@media(max-width:860px){#uppropet .in{grid-template-columns:1fr}}
+.upp .big,.big{font-size:clamp(20px,1.8vw,24px);line-height:1.42;color:var(--soft);max-width:30em}
+.who{display:grid;gap:8px;margin:30px 0 20px;max-width:380px}
+.who button{justify-content:flex-start;background:var(--alt);color:var(--ink);border-radius:20px;min-height:60px;padding:14px 22px;font-size:18px}
+.who button[aria-pressed=true]{background:var(--sun);color:#1f1a14}
+.tipline{color:var(--soft)}
+.post{background:var(--tint);border-radius:var(--r);padding:clamp(14px,1.6vw,22px)}
+.post label{display:block;font-weight:600;padding:6px 8px 14px}
+.post textarea{background:var(--bg);border-radius:20px;padding:22px;height:450px;line-height:1.5;resize:vertical;display:block}
+.cnt{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px;padding:4px 8px}
+.cnt button{background:none;color:var(--ink);padding:8px 0;min-height:44px;font-size:15px;font-weight:500;text-decoration:underline;text-underline-offset:4px}
+.share{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:6px 0 12px}
+.share button{grid-column:1/-1;min-height:58px;font-size:18px}
+.share .btn{background:var(--bg);color:var(--ink);padding-inline:10px}
+@media(max-width:480px){.share{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#uMsg{font-size:15px;margin:0;padding:0 8px 4px}
 
-/* lägg till */
-.tip .in{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,4vw,48px);box-shadow:var(--shadow)}
-.tip form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin-top:18px}
-.tip textarea{grid-column:1/-1;min-height:104px}
-.tip .row{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-#tipMsg{color:var(--soft);font-weight:600}
-
-
-/* uppropet */
-.upp{background:var(--sun);color:var(--sunink)}
-.upp .big{font-size:clamp(22px,2.6vw,30px);line-height:1.3;font-weight:700;letter-spacing:-.02em;max-width:32em}
-.upp p{font-size:18px}
-.ask{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin:28px 0}
-.ask div{background:#fff;border-radius:var(--r);padding:24px}
-.ask p{margin:0;font-size:16px}
-.upp .btn{background:#1c1408;color:#fff}
-#lang{min-height:42px;padding:8px 14px;font-size:15px;background:transparent;color:var(--ink);border:1.5px solid var(--line)}
-@media(max-width:760px){header .in{flex-wrap:wrap;gap:4px 12px}#lang{margin-left:auto}nav{order:3;flex-basis:100%;margin:0 -14px}.bar{position:static}}
+/* allergi */
+.emerg{background:var(--rose);border-radius:var(--r);padding:clamp(24px,4vw,56px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px clamp(24px,5vw,72px);margin:36px 0 14px;align-items:center}
+@media(max-width:800px){.emerg{grid-template-columns:1fr}}
+.emerg h3{font-size:26px;margin:0}
+.emerg>div>b{display:block;font-size:clamp(104px,14vw,184px);font-weight:600;line-height:.9;letter-spacing:-.07em;margin:12px 0 18px -.04em;color:var(--red)}
+.emerg p{margin:0}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s;display:grid;gap:8px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;background:var(--bg);border-radius:20px;padding:18px 20px;line-height:1.4}
+.steps li::before{content:counter(s);font-size:26px;font-weight:600;line-height:1;color:var(--red)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:clamp(32px,4vw,64px);margin-top:48px}
+ul.clean{margin:0;padding-left:1.1em}ul.clean li{margin:.4em 0}
+.hidden{display:flex;flex-wrap:wrap;gap:6px}
+.hidden span{background:var(--alt);border-radius:999px;padding:6px 14px;font-size:16px}
+.box{background:var(--alt);border-radius:var(--r);padding:28px}
+.box p:last-child{margin:0}
 
 /* forskning */
-.tl{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:0}
-.tl li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:20px;padding:20px 0;border-top:1px solid var(--line)}
-.tl li>b{font-size:28px;letter-spacing:-.03em;line-height:1.1}
-.tl h3{margin:0 0 6px}
-.tl p{margin:0 0 8px;color:var(--soft)}
-.tl a{font-size:14px;font-weight:600}
-@media(max-width:520px){.tl li{grid-template-columns:1fr;gap:4px}}
-.box a{font-size:14px;font-weight:600}
+.tl{list-style:none;padding:0;margin:40px 0 0;display:block}
+.tl li{display:grid;grid-template-columns:minmax(0,.5fr) minmax(0,1fr);gap:8px clamp(20px,4vw,64px);padding:30px 0;border-top:1px solid var(--line)}
+.tl li>b{font-size:clamp(44px,5vw,68px);font-weight:600;letter-spacing:-.055em;line-height:.9}
+.tl h3{font-size:26px}
+.tl p{color:var(--soft)}
+@media(max-width:640px){.tl li{grid-template-columns:1fr;gap:14px}}
+
+/* resor */
+.ph{background:var(--alt);border-radius:20px;padding:18px 20px;margin-bottom:8px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:start}
+.ph b{font-weight:600}
+.ph p{margin:2px 0 0;font-size:16.5px;color:var(--soft)}
+.ph button{min-height:44px;padding:8px 16px;font-size:15.5px;background:var(--bg);color:var(--ink)}
+.check{list-style:none;padding:0;margin:0}
+.check label{display:flex;gap:14px;align-items:center;border-bottom:1px solid var(--line);padding:15px 0;cursor:pointer}
+.check input{width:24px;height:24px;min-height:0;flex:none;accent-color:#d6951a}
+.check input:checked+span{text-decoration:line-through;color:var(--soft)}
 
 /* appar */
-.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px;margin-top:14px}
-.app{display:flex;flex-wrap:wrap;align-content:flex-start;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;text-decoration:none;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s}
-.app:hover{transform:translateY(-3px);box-shadow:var(--lift)}
-.app h3{flex-basis:100%;margin:8px 0 0}
-.app p{flex-basis:100%;margin:0;font-size:15px;color:var(--soft)}
-.st{font-size:12.5px;font-weight:700;background:var(--alt);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
-.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:10px;margin-top:14px}
-.links a{display:flex;flex-direction:column;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;text-decoration:none;transition:border-color .15s}
-.links a:hover{border-color:var(--ink)}
-.links span{font-size:15px;color:var(--soft)}
-footer{background:var(--alt);border-top:1px solid var(--line)}
-footer .in{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between}
-footer p{margin:0;font-size:15px;color:var(--soft)}
-footer b{color:var(--ink)}
+.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:14px;margin-top:14px}
+.app{display:flex;flex-wrap:wrap;align-content:flex-start;gap:6px;background:var(--alt);border-radius:var(--r);padding:26px;text-decoration:none;transition:background .2s}
+.app:hover{background:var(--tint)}
+.app h3{flex-basis:100%;margin:22px 0 0;font-size:26px}
+.app p{flex-basis:100%;margin:0;font-size:16.5px;color:var(--soft)}
+.st{font-size:14px;font-weight:500;background:var(--bg);border-radius:999px;padding:4px 12px}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:0 40px}
+.links a{display:block;border-top:1px solid var(--line);padding:18px 0 22px;text-decoration:none}
+.links a:hover b{text-decoration:underline}
+.links b{display:block;font-size:20px;font-weight:600;letter-spacing:-.02em}
+.links span{color:var(--soft)}
+
+/* veckobrev */
+#nyhetsbrev .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px clamp(28px,5vw,88px);align-items:start}
+@media(max-width:860px){#nyhetsbrev .in{grid-template-columns:1fr}}
+#nlForm{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+#nlForm input{flex:1 1 220px;width:auto;border-radius:999px;padding-left:22px}
+#nlMsg{flex-basis:100%;font-weight:500}
+.card2{background:var(--alt);border-radius:var(--r);padding:28px}
+.issue{border-top:1px solid var(--line);padding:18px 0}
+.issue time{font-size:15px;color:var(--soft)}
+.issue h3{margin:3px 0 4px}.issue p{margin:0;color:var(--soft)}
+
+footer{background:var(--alt);padding:clamp(36px,5vw,64px) max(4vw,18px)}
+footer .in{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:28px 40px}
+footer p{margin:14px 0 0;color:var(--soft);max-width:36ch}
+footer nav{display:flex;flex-direction:column;align-items:flex-start}
+footer nav a{padding:8px 0;text-decoration:none}footer nav a:hover{text-decoration:underline}
+footer .small{grid-column:1/-1;max-width:none}
+@media(max-width:640px){footer .in{grid-template-columns:1fr 1fr}footer .in>div{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 
 <header><div class="in">
- <a class="logo" href="#top" aria-label="Nötkompassen, till början">
-  <svg width="30" height="30" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="44" fill="#fff" stroke="#d62b22" stroke-width="9"/><path d="M0-26C14-26 18-15 15-7 12-2 12 2 15 7 18 15 14 26 0 26-14 26-18 15-15 7-12 2-12-2-15-7-18-15-14-26 0-26Z" fill="#c98a2b" transform="rotate(35)"/><path d="M-31-31 31 31" stroke="#d62b22" stroke-width="9"/></svg>
-  Nötkompassen
- </a>
- <nav class="scroll" aria-label="Avsnitt">
-  <a href="#platser">Platser</a><a href="#uppropet">Uppropet</a><a href="#allergi">Om allergin</a><a href="#forskning">Forskning</a><a href="#resor">Restips</a><a href="#appar">Appar</a><a href="#nyhetsbrev">Veckobrev</a>
+ <a class="logo" href="#hem" aria-label="Nötkompassen, till startsidan"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="var(--sun)"/><path d="M20 6 25 20 20 34 15 20Z" fill="#1f1a14"/><path d="M20 6 25 20H15Z" fill="#fff"/></svg><span>Nötkompassen</span></a>
+ <nav id="nav" aria-label="Huvudmeny">
+  <a href="#platser">Platser</a><a href="#uppropet">Nötuppropet</a><a href="#allergi">Om allergin</a><a href="#forskning">Forskning</a><a href="#resor">Restips</a><a href="#appar">Appar</a>
  </nav>
  <button type="button" id="lang" lang="en">English</button>
- <a class="btn" href="#tipsa">Lägg till ställe</a>
+ <button type="button" id="menu" aria-expanded="false" aria-controls="nav">Meny</button>
 </div></header>
 
-<section class="hero band" id="top"><div class="in">
- <div>
-  <span class="kicker"><i></i>Bara uppgifter från 2025 och framåt</span>
-  <h1>Ät, bo och res tryggt med nötallergi</h1>
-  <p>Restauranger, kaféer och hotell i Sverige som tar jordnöts- och nötallergi på allvar. Med tydliga nivåer, så att du vet vad du kan förvänta dig innan du går dit.</p>
-  <form class="search" id="heroSearch" role="search">
-   <input id="q" type="search" placeholder="Sök stad eller ställe, t.ex. Göteborg" aria-label="Sök stad eller ställe">
-   <button type="submit">Sök</button>
-  </form>
-  <div class="stats"><div><b id="sAntal">0</b><span>ställen</span></div><div><b id="sOrter">0</b><span>orter</span></div><div><b id="sFria">0</b><span>helt nötfria</span></div></div>
- </div>
- <svg class="art" viewBox="0 0 440 400" role="img" aria-label="En jordnöt överstruken av en röd ring, med en resväska och en kartnål bakom">
-  <defs>
-   <clipPath id="nut"><path id="nutp" d="M0-118C58-118 80-74 66-37 56-12 56 12 66 37 80 74 58 118 0 118-58 118-80 74-66 37-56 12-56-12-66-37-80-74-58-118 0-118Z"/></clipPath>
-   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3d1"/><stop offset="1" stop-color="#ffe09a"/></linearGradient>
-  </defs>
-  <circle cx="230" cy="200" r="178" fill="url(#sky)" opacity=".7"/>
-  <!-- suitcase -->
-  <g transform="translate(40 210)">
-   <ellipse cx="70" cy="150" rx="78" ry="10" fill="#000" opacity=".12"/>
-   <rect x="40" y="-16" width="60" height="30" rx="12" fill="none" stroke="#5b3a1a" stroke-width="10"/>
-   <rect x="0" y="0" width="140" height="146" rx="18" fill="#2f6fb3"/>
-   <rect x="96" y="0" width="44" height="146" rx="18" fill="#245a93"/>
-   <rect x="28" y="0" width="12" height="146" fill="#1b4677"/><rect x="100" y="0" width="12" height="146" fill="#1b4677"/>
-   <rect x="0" y="0" width="140" height="10" rx="5" fill="#5f9be0" opacity=".7"/>
-   <rect x="52" y="50" width="38" height="46" rx="5" fill="#fff"/><path d="M60 64h22M60 74h22M60 84h14" stroke="#2f6fb3" stroke-width="4"/>
-  </g>
-  <!-- pin -->
-  <g transform="translate(360 70)">
-   <ellipse cx="0" cy="118" rx="26" ry="6" fill="#000" opacity=".12"/>
-   <path d="M0 115C-8 90-44 62-44 26A44 44 0 0 1 44 26C44 62 8 90 0 115Z" fill="#d62b22"/>
-   <path d="M0 115C2 90 30 62 30 26 30 0 16-14 0-18 24-16 44 2 44 26 44 62 8 90 0 115Z" fill="#a81d16"/>
-   <circle cx="0" cy="26" r="16" fill="#fff"/>
-  </g>
-  <!-- peanut -->
-  <g transform="translate(238 196) rotate(32)">
-   <ellipse cx="18" cy="16" rx="78" ry="122" fill="#000" opacity=".12" transform="rotate(-32)"/>
-   <use href="#nutp" fill="#d9a04c"/>
-   <g clip-path="url(#nut)">
-    <path d="M30-130C80-100 80 100 30 130H120V-130Z" fill="#b8802f"/>
-    <path d="M-40-110C-50-60-50-20-36 0" stroke="#f2c77a" stroke-width="10" fill="none" stroke-linecap="round"/>
-    <g fill="#a56d22" opacity=".55">
-     <circle cx="-20" cy="-80" r="5"/><circle cx="14" cy="-92" r="5"/><circle cx="-6" cy="-58" r="5"/><circle cx="26" cy="-62" r="5"/><circle cx="-30" cy="-40" r="4"/>
-     <circle cx="-22" cy="60" r="5"/><circle cx="12" cy="48" r="5"/><circle cx="-4" cy="84" r="5"/><circle cx="28" cy="78" r="5"/><circle cx="-34" cy="96" r="4"/>
-    </g>
-    <path d="M-60 0H60" stroke="#a56d22" stroke-width="5" opacity=".5"/>
-   </g>
-  </g>
-  <!-- no sign -->
-  <circle cx="238" cy="196" r="150" fill="none" stroke="#d62b22" stroke-width="26"/>
-  <path d="M132 90 344 302" stroke="#d62b22" stroke-width="26" stroke-linecap="round"/>
-  <path d="M120 120A150 150 0 0 1 200 52" stroke="#ff8a80" stroke-width="7" fill="none" stroke-linecap="round" opacity=".8"/>
- </svg>
-</div></section>
+<main>
+<section class="page" id="hem">
+ <div class="hero"><div class="in">
+  <div>
+   <h1>Ät, bo och res tryggt med nötallergi</h1>
+   <p>Hitta restauranger, kaféer och hotell i Sverige som tar jordnöts- och nötallergi på allvar.</p>
+   <form class="search" id="heroSearch" role="search">
+    <input id="hq" type="search" placeholder="Sök ort eller ställe" aria-label="Sök ort eller ställe">
+    <button type="submit">Sök</button>
+   </form>
+   <p class="stats"><b id="sAntal">0</b> <span>ställen</span>, <b id="sFria">0</b> <span>helt nötfria</span>. <span>Bara uppgifter från 2025 och framåt.</span></p>
+  </div>
+  <img src="jordnot.webp" width="749" height="644" alt="En jordnöt i sitt skal">
+ </div></div>
 
-<section class="band" id="platser"><div class="in">
- <h2>Hitta ett ställe</h2>
+ <div class="band"><div class="in">
+  <div class="hd"><h2>Ur listan</h2><a class="more" href="#platser">Visa alla ställen</a></div>
+  <div class="list" id="top3"></div>
+ </div></div>
+
+ <div class="band flat"><div class="in bento">
+  <a class="tile akut" href="#allergi"><h2>Vid svår reaktion</h2><p>Ta adrenalinpennan, ring 112 och ligg ned. Läs alla stegen innan du behöver dem.</p><b>112</b></a>
+  <a class="tile upp1" href="#uppropet"><h2>Nötuppropet</h2><p>Färdiga inlägg att dela, så att fler frågar innan de öppnar nötpåsen.</p><q>En skål jordnötter är ett snacks för dig. För någon annan är den en anledning att gå hem.</q></a>
+  <a class="tile" href="#forskning"><b>8 av 10</b><h2>Små barn vande sig vid jordnöt</h2><p>En svensk studie från 2026 är ett av flera steg framåt i forskningen.</p></a>
+  <a class="tile" href="#resor"><b>5 språk</b><h2>Allergin på språket</h2><p>Färdiga fraser att visa på restaurangen, och en packlista att bocka av.</p></a>
+ </div></div>
+</section>
+
+<section class="page band" id="platser" hidden><div class="in">
+ <div class="hd"><h1>Hitta ett ställe</h1><a class="btn" href="#tipsa">Lägg till ställe</a></div>
  <p class="lead">Ställena kommer från verksamheternas egna webbsidor och tips från besökare. Vi visar bara uppgifter från 2025 och senare, och varje kort säger vad källan sa och när. Ring ändå alltid innan du går.</p>
  <div class="levels">
   <div class="lv"><span class="pill p3">Nötfritt</span><p>Källan säger att inga nötter används. Fråga ändå särskilt om jordnötter, mandel och spår.</p></div>
@@ -281,6 +255,7 @@ footer b{color:var(--ink)}
  </div>
  <div class="bar">
  <div class="filters">
+  <input id="q" type="search" placeholder="Sök ort eller ställe" aria-label="Sök ort eller ställe">
   <select id="stad" aria-label="Stad"><option value="">Alla orter</option></select>
   <select id="niva" aria-label="Nivå">
    <option value="">Alla nivåer</option>
@@ -292,13 +267,13 @@ footer b{color:var(--ink)}
  <div class="chips" id="typer" role="group" aria-label="Typ av ställe"></div>
  </div>
  <p class="count" id="count" aria-live="polite"></p>
- <div id="list"></div>
- <div class="more"><button type="button" id="more" hidden>Visa fler</button></div>
+ <div class="list" id="list"></div>
+ <div class="morebtn"><button type="button" id="more" hidden>Visa fler</button></div>
  <p class="small" style="margin-top:18px">Äldre listor, som Nötallergikernas vänners Nötlistan från 2013–2017, är inte med eftersom uppgifterna är för gamla för att lita på.</p>
 </div></section>
 
-<section class="band pale tip" id="tipsa"><div class="in">
- <h2>Lägg till ett ställe</h2>
+<section class="page band" id="tipsa" hidden><div class="in">
+ <h1>Lägg till ett ställe</h1>
  <p class="lead">Har du ätit, bott eller varit någonstans som var bra på nötallergi? Lägg in det här. Det syns direkt i listan, märkt som tips från besökare.</p>
  <form id="tipForm">
   <input id="tName" required maxlength="80" placeholder="Ställets namn" aria-label="Ställets namn">
@@ -315,21 +290,38 @@ footer b{color:var(--ink)}
  </form>
 </div></section>
 
-<section class="band upp" id="uppropet"><div class="in">
- <h2>Nötuppropet</h2>
- <p class="big">En skål jordnötter på bardisken är en liten sak för de flesta. För någon annan avgör den om kvällen blir av.</p>
- <p>Den som lever med nötallergi frågar, dubbelkollar och tackar nej, ofta utan att någon märker det. Vi andra kan göra det enklare med ganska små medel.</p>
- <div class="ask">
-  <div><h3>Du som serverar</h3><p>Byt nötskålen mot något annat. Skriv ut nötter i menyn. Säg hellre ”jag vet inte, jag kollar” än ”det går nog bra”.</p></div>
-  <div><h3>Du som reser eller går på bio</h3><p>Spara nötpåsen till senare när någon ber om det. Det är en kort stund för dig och en trygg resa för någon annan.</p></div>
-  <div><h3>Du som bjuder hem</h3><p>Fråga om allergier i inbjudan och spara förpackningarna. Att få läsa innehållet själv är ofta den bästa välkomstpresenten.</p></div>
+<section class="page band" id="uppropet" hidden><div class="in">
+ <div class="upl">
+  <h1>Nötuppropet</h1>
+  <p class="big">Ett inlägg kan få någon att ställa undan nötskålen. Välj en text, gör den till din egen och dela.</p>
+  <div class="who" id="who" role="group" aria-label="Välj vem du är" data-raw></div>
+  <p class="tipline">Ändra så att det stämmer för dig. Ett eget exempel gör texten starkare.</p>
  </div>
- <a class="btn" href="#tipsa">Tipsa om ett ställe som gör rätt</a>
+ <div class="post">
+  <label for="uTxt">Ditt inlägg</label>
+  <textarea id="uTxt" spellcheck="true"></textarea>
+  <div class="cnt"><span id="uCnt"></span><button type="button" id="uReset">Återställ texten</button></div>
+  <div class="share">
+   <button type="button" id="uCopy">Kopiera texten</button>
+   <a class="btn" id="sLi" target="_blank" rel="noopener">LinkedIn</a>
+   <a class="btn" id="sFb" target="_blank" rel="noopener" href="https://www.facebook.com/">Facebook</a>
+   <a class="btn" id="sIg" target="_blank" rel="noopener" href="https://www.instagram.com/">Instagram</a>
+   <a class="btn" id="sX" target="_blank" rel="noopener">X</a>
+  </div>
+  <p id="uMsg" role="status">Texten kopieras när du väljer ett nätverk. Klistra in den om fältet är tomt.</p>
+ </div>
 </div></section>
 
-<section class="band" id="allergi"><div class="in">
- <h2>Om jordnöts- och nötallergi</h2>
+<section class="page band" id="allergi" hidden><div class="in">
+ <h1>Om jordnöts- och nötallergi</h1>
  <p class="lead">Jordnöt är egentligen en baljväxt, släkt med ärtor och bönor. Nötter som mandel, hasselnöt och cashew växer på träd. Många som är allergiska mot den ena reagerar också på någon av de andra, men inte alla. Din läkare kan avgöra vad just du behöver undvika.</p>
+ <div class="emerg"><div><h3>Vid svår reaktion</h3><b>112</b><p>Gäller i Sverige och i hela EU. Åk alltid till sjukhus efter att adrenalin har getts, även om det känns bättre.</p></div><ol class="steps">
+    <li><div><b>Ta adrenalinpennan</b> i lårets utsida, även genom kläderna.</div></li>
+    <li><div><b>Ring 112</b> och säg att det är anafylaxi.</div></li>
+    <li><div><b>Ligg ned med benen högt.</b> Sitt upp om det är svårt att andas. Res dig inte hastigt.</div></li>
+    <li><div><b>Ta en andra dos</b> efter 5–15 minuter om det inte blir bättre, om din plan säger så.</div></li>
+   </ol></div>
+ <p class="small" style="margin-top:12px">Följ alltid din egen behandlingsplan. Sidan ersätter inte råd från läkare eller 1177.</p>
  <div class="cols">
   <div>
    <h3>Vanliga symtom</h3>
@@ -342,20 +334,6 @@ footer b{color:var(--ink)}
    </ul>
    <p class="small" style="margin-top:12px">Reaktionen kommer oftast inom minuter till en timme. Symtom från flera organ samtidigt, eller påverkad andning eller cirkulation, kan vara anafylaxi.</p>
   </div>
-  <div>
-   <h3>Vid svår reaktion</h3>
-   <ol class="steps">
-    <li><div><b>Ta adrenalinpennan</b> i lårets utsida, även genom kläderna.</div></li>
-    <li><div><b>Ring 112</b> och säg att det är anafylaxi.</div></li>
-    <li><div><b>Ligg ned med benen högt.</b> Sitt upp om det är svårt att andas. Res dig inte hastigt.</div></li>
-    <li><div><b>Ta en andra dos</b> efter 5–15 minuter om det inte blir bättre, om din plan säger så.</div></li>
-   </ol>
-  </div>
- </div>
- <div class="emerg"><b>112</b><span>Gäller i Sverige och i hela EU. Åk alltid till sjukhus efter att adrenalin har getts, även om det känns bättre.</span></div>
- <p class="small" style="margin-top:12px">Följ alltid din egen behandlingsplan. Sidan ersätter inte råd från läkare eller 1177.</p>
-
- <div class="cols">
   <div>
    <h3>Där nötter gömmer sig</h3>
    <div class="hidden">
@@ -371,8 +349,8 @@ footer b{color:var(--ink)}
  </div>
 </div></section>
 
-<section class="band pale" id="forskning"><div class="in">
- <h2>Forskningen går framåt</h2>
+<section class="page band" id="forskning" hidden><div class="in">
+ <h1>Forskningen går framåt</h1>
  <p class="lead">Länge var rådet att undvika jordnötter och bära adrenalinpenna. Nu går det att förebygga allergin hos många små barn, och det finns behandling som höjer tröskeln för en reaktion. Adrenalinpennan behövs fortfarande.</p>
  <ol class="tl">
   <li><b>2015</b><div><h3>Tidig jordnöt skyddar</h3><p>LEAP-studien gav jordnötter regelbundet till spädbarn med hög risk från 4–11 månaders ålder. Vid fem år hade de ungefär 80 procent lägre risk för jordnötsallergi än barn som undvek jordnötter.</p><a href="https://pubmed.ncbi.nlm.nih.gov/?term=Du+Toit+LEAP+peanut+2015" rel="noopener">LEAP, New England Journal of Medicine</a></div></li>
@@ -391,8 +369,8 @@ footer b{color:var(--ink)}
  <p class="small" style="margin-top:18px">Sammanfattningen bygger på publicerade studier. Siffrorna är avrundade och gäller grupperna som studerades, inte varje enskild person.</p>
 </div></section>
 
-<section class="band" id="resor"><div class="in">
- <h2>Restips</h2>
+<section class="page band" id="resor" hidden><div class="in">
+ <h1>Restips</h1>
  <p class="lead">En resa går att planera så att allergin tar mindre plats. Bocka av listan inför avresa; den sparas i din webbläsare.</p>
  <div class="cols">
   <div>
@@ -412,8 +390,8 @@ footer b{color:var(--ink)}
  </div>
 </div></section>
 
-<section class="band pale" id="appar"><div class="in">
- <h2>Appar och webbsidor</h2>
+<section class="page band" id="appar" hidden><div class="in">
+ <h1>Appar och webbsidor</h1>
  <p class="lead">Verktyg som gör vardagen och resan lite enklare. Ingen app kan garantera att något är fritt från nötter, så läs alltid förpackningen och fråga personalen.</p>
  <h3 style="margin-top:28px">Appar</h3>
  <div class="apps">
@@ -435,9 +413,9 @@ footer b{color:var(--ink)}
  </div>
 </div></section>
 
-<section class="band nl" id="nyhetsbrev"><div class="in">
+<section class="page band" id="nyhetsbrev" hidden><div class="in">
  <div>
-  <h2>Veckobrevet</h2>
+  <h1>Veckobrevet</h1>
   <p class="lead">Varje torsdag: nya granskade ställen, ett recept utan nötter och ett tips från någon som lever med allergin. Kort och gratis.</p>
   <form id="nlForm">
    <input id="nlMail" type="email" required placeholder="din@epost.se" aria-label="E-postadress" autocomplete="email">
@@ -451,13 +429,18 @@ footer b{color:var(--ink)}
  </div>
 </div></section>
 
-<footer class="band"><div class="in">
- <p><b>Nötkompassen</b><br>En guide för dig som är allergisk mot jordnötter och nötter.</p>
- <p>Uppgifterna kommer från ställena själva och kan ändras.<br>Fråga alltid på plats innan du äter.</p>
+</main>
+
+<footer><div class="in">
+ <div><a class="logo" href="#hem"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="var(--sun)"/><path d="M20 6 25 20 20 34 15 20Z" fill="#1f1a14"/><path d="M20 6 25 20H15Z" fill="#fff"/></svg><span>Nötkompassen</span></a><p>En guide för dig som är allergisk mot jordnötter och nötter.</p></div>
+ <nav aria-label="Sidfot"><a href="#platser">Platser</a><a href="#tipsa">Lägg till ställe</a><a href="#uppropet">Nötuppropet</a><a href="#nyhetsbrev">Veckobrev</a></nav>
+ <nav aria-label="Sidfot"><a href="#allergi">Om allergin</a><a href="#forskning">Forskning</a><a href="#resor">Restips</a><a href="#appar">Appar och webbsidor</a></nav>
+ <p class="small">Uppgifterna kommer från ställena själva och kan ändras. Fråga alltid på plats innan du äter.</p>
 </div></footer>
 
 <script src="data.js"></script>
 <script src="en.js"></script>
+<script src="upprop.js"></script>
 <script src="app.js"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
