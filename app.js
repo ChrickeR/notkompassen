@@ -65,7 +65,7 @@ const tr = () => {
 };
 
 // Lista och filter
-const typer = ['Alla', 'Restaurang', 'Kafé & bageri', 'Hotell', 'Nöje & kultur'];
+const typer = ['Alla', 'Restaurang', 'Kafé & bageri', 'Hotell', 'Nöje & kultur', 'Butik'];
 let typ = 'Alla';
 const alla = () => $('bes').checked ? [...platser, ...besok] : platser;
 const SIDA = 24;
@@ -96,7 +96,7 @@ const kalla = p => {
     return `${L('Tips från besökare', 'Visitor’s tip')} ${p.ar}, ${L('inte kontrollerat', 'not verified')}${u ? ` · <a href="${esc(u)}" rel="noopener">webbplats</a>` : ''}`;
   }
   const [namn, url] = K[p.k];
-  return `${L('Uppgift från', 'Information from')} ${esc(L(p.nar, p.nar.replace('dec', 'Dec')))} · <a href="${esc(url)}" rel="noopener">${esc(namn)}</a>`;
+  return `${L('Uppgift från', 'Information from')} ${esc(L(p.nar, p.nar.replace('dec', 'Dec').replace('aug', 'Aug')))} · <a href="${esc(url)}" rel="noopener">${esc(namn)}</a>`;
 };
 
 const kort = p => `
@@ -138,6 +138,8 @@ addEventListener('claude:export', e => e.detail.setRows('#list', alla().map(p =>
 
 // Besökarnas tips
 let db = null;
+const tipLage = () => { $('tipMsg').textContent = window.claude ? L('Logga in för att lägga till ställen.', 'Sign in to add places.')
+  : L('Det går inte att lämna tips på den här adressen ännu.', 'Tips can’t be submitted at this address yet.'); };
 const clean = (v, max) => String(v ?? '').trim().slice(0, max);
 const fromDoc = d => {
   const x = d.data();
@@ -146,7 +148,11 @@ const fromDoc = d => {
 };
 (async () => {
   try { db = await window.claude?.use?.('db'); } catch { db = null; }
-  if (!db) { $('tipMsg').textContent = L('Logga in för att lägga till ställen.', 'Sign in to add places.'); return; }
+  if (!db) {
+    // Utanför Claude finns ingen databas, så formuläret stängs i stället för att be om en inloggning som inte finns
+    if (!window.claude) $('tipForm').querySelectorAll('input,select,textarea,button').forEach(x => { x.disabled = true; });
+    tipLage(); return;
+  }
   db.collection('tips').onSnapshot(snap => {
     besok = snap.docs.map(fromDoc).filter(p => p.n && p.stad);
     drawOrter(); stats(); draw();
@@ -243,7 +249,7 @@ const setLang = l => {
   $('lang').lang = L('en', 'sv');
   document.querySelector('[data-l="Svenska"]').hidden = l === 'sv';
   document.querySelector('[data-l="Engelska"]').hidden = l === 'en';
-  if (!db || $('tipMsg').textContent) $('tipMsg').textContent = '';
+  if (db) $('tipMsg').textContent = ''; else tipLage();
   $('nlMsg').textContent = '';
   if (orord) uSet(); else { drawWho(); uSync(); }
   $('uMsg').textContent = 'Texten kopieras när du väljer ett nätverk. Klistra in den om fältet är tomt.';
