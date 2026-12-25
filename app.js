@@ -6,9 +6,9 @@ const platser = window.PLATSER.map(r => Object.fromEntries(T.map((k, i) => [k, r
 let besok = [];
 
 const issues = [
-  {d:'2026-12-17', h:'Julbordet: så frågar du rätt', t:'Sju frågor att ställa innan du bokar julbord, och varför du alltid ska fråga om knäcken.'},
-  {d:'2026-12-10', h:'Lussebullar utan mandelmassa', t:'Vårt recept med vaniljfyllning, och hur du hittar nötfria semlor inför februari.'},
-  {d:'2026-12-03', h:'Skidresa med adrenalinpenna', t:'Hur du håller pennan varm i backen och vad du ska fråga fjällhotellet.'},
+  {d:'2026-12', h:'Lussebullar utan mandelmassa', t:'Vårt recept med vaniljfyllning, och hur du hittar nötfria semlor inför februari.'},
+  {d:'2026-11', h:'Julbordet: så frågar du rätt', t:'Sju frågor att ställa innan du bokar julbord, och varför du alltid ska fråga om knäcken.'},
+  {d:'2026-10', h:'Skidresa med adrenalinpenna', t:'Hur du håller pennan varm i backen och vad du ska fråga fjällhotellet.'},
 ];
 
 const checks = [
@@ -219,8 +219,8 @@ $('phrases').addEventListener('click', async e => {
   setTimeout(() => { b.textContent = 'Kopiera'; tr(); }, 1800);
 });
 
-// Veckobrev
-const fmt = d => { const [y,m,da] = d.split('-').map(Number); return new Date(y, m-1, da).toLocaleDateString(L('sv-SE', 'en-GB'), {weekday:'long', day:'numeric', month:'long', year:'numeric'}); };
+// Månadsbrev
+const fmt = d => { const [y, m] = d.split('-').map(Number), s = new Date(y, m-1, 1).toLocaleDateString(L('sv-SE', 'en-GB'), {month:'long', year:'numeric'}); return s[0].toUpperCase() + s.slice(1); };
 const drawIssues = () => { $('issues').innerHTML = issues.map(i => `<div class="issue"><time datetime="${i.d}">${fmt(i.d)}</time><h3>${esc(i.h)}</h3><p>${esc(i.t)}</p></div>`).join('')
   + '<p class="small" style="color:inherit;opacity:.7;margin-top:10px">Exempel på hur breven ser ut.</p>'; };
 $('nlForm').addEventListener('submit', e => {
