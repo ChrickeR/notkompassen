@@ -1,8 +1,8 @@
 {
 // Ställena ligger i data.js. Besökarnas tips kommer som mejl och läggs in där efter kontroll.
-const K = window.KALLOR, T = ['typ','stad','n','niva','t','nar','k'];
+const K = window.KALLOR, T = ['typ','stad','n','niva','t','nar','k','land'];
 const platser = window.PLATSER.map(r => Object.fromEntries(T.map((k, i) => [k, r[i]])))
-  .map(p => ({ ...p, ar: +(String(p.nar).match(/\d{4}/) || [0])[0] }));
+  .map(p => ({ ...p, land: p.land || 'Sverige', ar: +(String(p.nar).match(/\d{4}/) || [0])[0] }));
 
 const checks = [
   'Två adrenalinpennor, kontrollera bäst före-datum',
@@ -64,8 +64,10 @@ let visa = SIDA;
 
 const drawOrter = () => {
   const v = $('stad').value;
-  $('stad').innerHTML = '<option value="">Alla orter</option>' + [...new Set(platser.map(p => p.stad))]
-    .sort((a, b) => a.localeCompare(b, 'sv')).map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+  const sort = l => [...new Set(l)].sort((a, b) => a.localeCompare(b, 'sv'));
+  const val = (v, t) => `<option value="${esc(v)}">${esc(t)}</option>`;
+  $('stad').innerHTML = val('', 'Alla länder och orter') + ['Sverige', 'Norge', 'Danmark', 'Island'].map(l => `<optgroup label="${esc(L(l, EN[l]))}">`
+    + val('@' + l, L('Alla i ', 'All in ') + L(l, EN[l])) + sort(platser.filter(p => p.land === l).map(p => p.stad)).map(s => val(s, s)).join('') + '</optgroup>').join('');
   $('stad').value = v;
 };
 const drawChips = () => {
@@ -75,19 +77,19 @@ const drawChips = () => {
 const matches = () => {
   const q = $('q').value.trim().toLowerCase(), s = $('stad').value, n = +$('niva').value || 0;
   return platser.filter(p =>
-    (!q || [p.n, p.stad, p.typ, p.t, EN[p.stad], EN[p.typ], EN[p.t]].join(' ').toLowerCase().includes(q)) &&
-    (!s || p.stad === s) && (typ === 'Alla' || p.typ === typ) && p.niva >= n
+    (!q || [p.n, p.stad, p.land, p.typ, p.t, EN[p.stad], EN[p.land], EN[p.typ], EN[p.t]].join(' ').toLowerCase().includes(q)) &&
+    (!s || p.stad === s || s === '@' + p.land) && (typ === 'Alla' || p.typ === typ) && p.niva >= n
   ).sort((a, b) => b.niva - a.niva || (b.ar || 0) - (a.ar || 0) || a.stad.localeCompare(b.stad, 'sv'));
 };
 
 const kalla = p => {
-  const [namn, url] = K[p.k];
-  return `${L('Uppgift från', 'Information from')} ${esc(L(p.nar, p.nar.replace('dec', 'Dec').replace('aug', 'Aug')))} · <a href="${esc(url)}" rel="noopener">${esc(namn)}</a>`;
+  const [namn, url, gast] = K[p.k];
+  return `${gast ? `${L('Gästen är allergisk mot', 'The guest is allergic to')} ${esc(L(gast, EN[gast]))}.<br>` : ''}${L('Uppgift från', 'Information from')} ${esc(L(p.nar, p.nar.replace('dec', 'Dec').replace('aug', 'Aug').replace('jan', 'Jan')))} · <a href="${esc(url)}" rel="noopener">${esc(namn)}</a>`;
 };
 
 const kort = p => `
     <article class="card">
-      <div class="top"><span class="pill ${niv[p.niva][0]}">${niv[p.niva][1]}</span><span>${esc(p.stad)}</span></div>
+      <div class="top"><span class="pill ${niv[p.niva][0]}">${niv[p.niva][1]}</span><span>${esc(L(p.stad, EN[p.stad] || p.stad) + (p.land === 'Sverige' ? '' : ', ' + L(p.land, EN[p.land])))}</span></div>
       <h3 data-raw>${esc(p.n)}</h3>
       <span class="small">${esc(p.typ)}</span>
       <p>${esc(p.t)}</p>
@@ -117,7 +119,7 @@ $('heroSearch').addEventListener('submit', e => {
   drawChips(); draw(); location.hash = 'platser';
 });
 addEventListener('claude:export', e => e.detail.setRows('#list', platser.map(p => ({
-  Namn: p.n, Typ: p.typ, Ort: p.stad, 'Nivå': niv[p.niva][1], Beskrivning: p.t, 'Uppgift från': p.nar,
+  Namn: p.n, Typ: p.typ, Ort: p.stad, Land: p.land, 'Nivå': niv[p.niva][1], Beskrivning: p.t, 'Uppgift från': p.nar,
   'Källa': K[p.k][0], 'Länk': K[p.k][1],
 }))));
 
