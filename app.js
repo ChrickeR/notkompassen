@@ -1,9 +1,8 @@
 {
-// Ställena ligger i data.js; besökarnas tips hämtas från databasen (samlingen "tips").
+// Ställena ligger i data.js. Besökarnas tips kommer som mejl och läggs in där efter kontroll.
 const K = window.KALLOR, T = ['typ','stad','n','niva','t','nar','k'];
 const platser = window.PLATSER.map(r => Object.fromEntries(T.map((k, i) => [k, r[i]])))
   .map(p => ({ ...p, ar: +(String(p.nar).match(/\d{4}/) || [0])[0] }));
-let besok = [];
 
 const checks = [
   'Två adrenalinpennor, kontrollera bäst före-datum',
@@ -26,7 +25,6 @@ const phrases = [
 ];
 
 const niv = {3:['p3','Nötfritt'], 2:['p2','Nötfri meny'], 1:['p1','Hjälpsamma']};
-const nu = new Date().getFullYear();
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $ = id => document.getElementById(id);
 const store = {
@@ -61,13 +59,12 @@ const tr = () => {
 // Lista och filter
 const typer = ['Alla', 'Restaurang', 'Kafé & bageri', 'Hotell', 'Nöje & kultur', 'Butik'];
 let typ = 'Alla';
-const alla = () => $('bes').checked ? [...platser, ...besok] : platser;
 const SIDA = 24;
 let visa = SIDA;
 
 const drawOrter = () => {
   const v = $('stad').value;
-  $('stad').innerHTML = '<option value="">Alla orter</option>' + [...new Set(alla().map(p => p.stad))]
+  $('stad').innerHTML = '<option value="">Alla orter</option>' + [...new Set(platser.map(p => p.stad))]
     .sort((a, b) => a.localeCompare(b, 'sv')).map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
   $('stad').value = v;
 };
@@ -77,28 +74,23 @@ const drawChips = () => {
 
 const matches = () => {
   const q = $('q').value.trim().toLowerCase(), s = $('stad').value, n = +$('niva').value || 0;
-  return alla().filter(p =>
+  return platser.filter(p =>
     (!q || [p.n, p.stad, p.typ, p.t, EN[p.stad], EN[p.typ], EN[p.t]].join(' ').toLowerCase().includes(q)) &&
     (!s || p.stad === s) && (typ === 'Alla' || p.typ === typ) && p.niva >= n
   ).sort((a, b) => b.niva - a.niva || (b.ar || 0) - (a.ar || 0) || a.stad.localeCompare(b.stad, 'sv'));
 };
 
-const safeUrl = u => /^https:\/\//.test(u || '') ? u : '';
 const kalla = p => {
-  if (p.besok) {
-    const u = safeUrl(p.url);
-    return `${L('Tips från besökare', 'Visitor’s tip')} ${p.ar}, ${L('inte kontrollerat', 'not verified')}${u ? ` · <a href="${esc(u)}" rel="noopener">webbplats</a>` : ''}`;
-  }
   const [namn, url] = K[p.k];
   return `${L('Uppgift från', 'Information from')} ${esc(L(p.nar, p.nar.replace('dec', 'Dec').replace('aug', 'Aug')))} · <a href="${esc(url)}" rel="noopener">${esc(namn)}</a>`;
 };
 
 const kort = p => `
-    <article class="card${p.besok ? ' visitor' : ''}">
+    <article class="card">
       <div class="top"><span class="pill ${niv[p.niva][0]}">${niv[p.niva][1]}</span><span>${esc(p.stad)}</span></div>
       <h3 data-raw>${esc(p.n)}</h3>
       <span class="small">${esc(p.typ)}</span>
-      <p${p.besok ? ' data-raw' : ''}>${esc(p.t)}</p>
+      <p>${esc(p.t)}</p>
       <div class="src">${kalla(p)}</div>
     </article>`;
 
@@ -117,55 +109,36 @@ $('typer').addEventListener('click', e => {
   const b = e.target.closest('[data-t]'); if (!b) return;
   typ = b.dataset.t; visa = SIDA; drawChips(); draw();
 });
-['q','stad','niva','bes'].forEach(id => $(id).addEventListener('input', () => { visa = SIDA; draw(); }));
+['q','stad','niva'].forEach(id => $(id).addEventListener('input', () => { visa = SIDA; draw(); }));
 $('more').addEventListener('click', () => { visa += SIDA; draw(); });
 $('heroSearch').addEventListener('submit', e => {
   e.preventDefault();
   $('q').value = $('hq').value; $('stad').value = ''; $('niva').value = ''; typ = 'Alla'; visa = SIDA;
   drawChips(); draw(); location.hash = 'platser';
 });
-addEventListener('claude:export', e => e.detail.setRows('#list', alla().map(p => ({
-  Namn: p.n, Typ: p.typ, Ort: p.stad, 'Nivå': niv[p.niva][1], Beskrivning: p.t, 'Uppgift från': p.nar || p.ar || '',
-  'Källa': p.besok ? 'Tips från besökare' : K[p.k][0], 'Länk': p.besok ? safeUrl(p.url) : K[p.k][1],
+addEventListener('claude:export', e => e.detail.setRows('#list', platser.map(p => ({
+  Namn: p.n, Typ: p.typ, Ort: p.stad, 'Nivå': niv[p.niva][1], Beskrivning: p.t, 'Uppgift från': p.nar,
+  'Källa': K[p.k][0], 'Länk': K[p.k][1],
 }))));
 
 
-// Besökarnas tips
-let db = null;
-const tipLage = () => { $('tipMsg').textContent = window.claude ? L('Logga in för att lägga till ställen.', 'Sign in to add places.')
-  : L('Det går inte att lämna tips på den här adressen ännu.', 'Tips can’t be submitted at this address yet.'); };
-const clean = (v, max) => String(v ?? '').trim().slice(0, max);
-const fromDoc = d => {
-  const x = d.data();
-  return { besok: true, n: clean(x.n, 80), stad: clean(x.stad, 40), typ: typer.includes(x.typ) && x.typ !== 'Alla' ? x.typ : 'Restaurang',
-    niva: [1,2,3].includes(x.niva) ? x.niva : 1, t: clean(x.t, 400), url: clean(x.url, 200), ar: +x.ar || nu };
-};
-(async () => {
-  try { db = await window.claude?.use?.('db'); } catch { db = null; }
-  if (!db) {
-    // Utanför Claude finns ingen databas, så formuläret stängs i stället för att be om en inloggning som inte finns
-    if (!window.claude) $('tipForm').querySelectorAll('input,select,textarea,button').forEach(x => { x.disabled = true; });
-    tipLage(); return;
-  }
-  db.collection('tips').onSnapshot(snap => {
-    besok = snap.docs.map(fromDoc).filter(p => p.n && p.stad);
-    drawOrter(); stats(); draw();
-  }, () => {});
-})();
-$('tipForm').addEventListener('submit', async e => {
+// Tips: formuläret blir ett färdigt mejl i besökarens eget mejlprogram, inget skickas härifrån
+const MEJL = 'notkompassen@troi.se';
+const val = id => $(id).value.trim();
+const valt = id => $(id).selectedOptions[0].value;
+const tipText = () => [
+  ['Ställe', val('tName')], ['Ort', val('tCity')], ['Typ', valt('tType')], ['Nötter', valt('tLvl')],
+  ['Gäller', valt('tNut')], ['Besökt', val('tWhen')], ['Webbadress', val('tUrl') || '-'], ['Vad de gjorde', val('tWhy')],
+].map(r => r.join(': ')).join('\r\n');
+$('tipForm').addEventListener('submit', e => {
   e.preventDefault();
-  if (!db) { $('tipMsg').textContent = L('Det går inte att spara just nu. Logga in och försök igen.', 'Saving isn’t possible right now. Sign in and try again.'); return; }
-  const doc = { n: clean($('tName').value, 80), stad: clean($('tCity').value, 40), typ: $('tType').value,
-    niva: +$('tLvl').value, t: clean($('tWhy').value, 400), url: clean($('tUrl').value, 200), ar: nu, skapad: Date.now() };
-  $('tBtn').disabled = true;
-  try {
-    await db.doc('tips/' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7)).set(doc);
-    $('tipMsg').textContent = L(`Tack! ${doc.n} ligger nu i listan.`, `Thank you! ${doc.n} is now in the list.`);
-    e.target.reset();
-  } catch {
-    $('tipMsg').textContent = L('Det gick inte att spara. Du kanske saknar behörighet att lägga till.', 'It couldn’t be saved. You may not have permission to add places.');
-  }
-  $('tBtn').disabled = false;
+  const amne = `Tips till Nötkompassen: ${val('tName')}, ${val('tCity')}`;
+  $('tipKlar').hidden = false;
+  location.href = `mailto:${MEJL}?subject=${encodeURIComponent(amne)}&body=${encodeURIComponent(tipText())}`;
+});
+$('tCopy').addEventListener('click', async () => {
+  $('tCopy').textContent = await copy(tipText()) ? 'Kopierad' : 'Det gick inte att kopiera'; tr();
+  setTimeout(() => { $('tCopy').textContent = 'Kopiera texten'; tr(); }, 1800);
 });
 
 // Checklista
@@ -220,7 +193,7 @@ $('phrases').addEventListener('click', async e => {
 });
 
 const stats = () => {
-  const a = [...platser, ...besok];
+  const a = platser;
   $('sAntal').textContent = a.length;
   $('sFria').textContent = a.filter(p => p.niva === 3).length;
 };
@@ -232,7 +205,7 @@ const setLang = l => {
   $('lang').lang = L('en', 'sv');
   document.querySelector('[data-l="Svenska"]').hidden = l === 'sv';
   document.querySelector('[data-l="Engelska"]').hidden = l === 'en';
-  if (db) $('tipMsg').textContent = ''; else tipLage();
+  $('tipKlar').hidden = true;
   if (orord) uSet(); else { drawWho(); uSync(); }
   $('uMsg').textContent = 'Texten kopieras när du väljer ett nätverk. Klistra in den om fältet är tomt.';
   drawOrter(); drawChips(); stats(); draw();
