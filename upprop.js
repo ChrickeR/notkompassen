@@ -34,7 +34,7 @@ Någon jag tycker om är allergisk mot nötter. Jag trodde att det skulle bli kr
 
 Jag har också lärt mig hur en adrenalinpenna fungerar. Det gick fortare än att brygga kaffe, och det känns fint att kunna hjälpa till.
 
-Vill du också kunna? Stegen finns här: https://notkompassen.troi.se/#akut
+Vill du också kunna? Stegen finns här: https://notkompassen.troi.se/akut/
 
 Tagga någon som alltid ser till att alla kan vara med.
 
@@ -57,6 +57,77 @@ Tagga den som borde få jobbet!
 https://notkompassen.troi.se
 
 #nötuppropet #nötallergi`],
+['Bruksanvisning', `BRUKSANVISNING: Din vän med nötallergi
+
+Grattis till din nya vän! Läs igenom detta före första festen.
+
+✅ Tål kramar, dålig humor och tredje portionen lasagne.
+✅ Fungerar utmärkt på restaurang om du orkar vänta medan vi frågar köket.
+⚠️ Får ej utsättas för nötter. Inte ens ”bara en liten”.
+🚨 Vid svullnad, heshet eller svårt att andas: ta pennan i lårets utsida, ring 112 och stanna kvar.
+
+Den sista punkten är den enda som är på allvar. Å andra sidan är den på riktigt allvar, så läs den gärna två gånger.
+
+Garanti: livslång vänskap.
+
+Stegen med pennan: https://notkompassen.troi.se/akut/
+
+#nötuppropet #nötallergi`],
+['Dejten', `”Du har så fina ögon. Vad åt du till lunch?”
+
+Så låter romantik när man är allergisk mot nötter. En kyss kan faktiskt räcka för en reaktion om den andra nyss har ätit nötter.
+
+Det är inte världens smidigaste raggningsreplik. Men den som svarar ”pasta, och jag har kollat peston” har vunnit mitt hjärta.
+
+Så om någon frågar vad du har ätit: det är inget konstigt. Det är omtanke, åt båda hållen. ❤️
+
+Tagga någon som är värd en extra tandborstning.
+
+https://notkompassen.troi.se
+
+#nötuppropet #nötallergi`],
+['Alltid i väskan', `Det här har jag alltid i väskan:
+
+🔑 Nycklar
+📱 Mobil med 12 % batteri
+🧾 Ett kvitto från 2023
+💉 Två adrenalinpennor
+
+Tre av dem kan jag klara mig utan. Den fjärde kan rädda mitt liv.
+
+Jag hoppas att den får ligga där och samla damm. Men om jag en dag inte kan ta den själv behöver någon annan kunna. Det tar två minuter att lära sig, och du behöver inte vara sjuksköterska.
+
+Vill du vara min backup? Så här gör man: https://notkompassen.troi.se/akut/
+
+#nötuppropet #nötallergi`],
+['Fredagsfikat', `Fredagsfika på jobbet, en thriller i tre akter.
+
+Akt 1: Någon ställer fram en kaka. Den ser fantastisk ut.
+Akt 2: ”Vad är det i den?” Tystnad. Någon hostar.
+Akt 3: Kollegan från ekonomi reser sig och håller upp förpackningen. Jubel. Ridå.
+
+Var kollegan från ekonomi. 👏
+
+Bakom skämtet finns något allvarligt: för mig med nötallergi avgör den där förpackningen om jag kan vara med eller inte. Att spara den kostar ingenting, och det gör hela min fredag.
+
+https://notkompassen.troi.se
+
+#nötuppropet #nötallergi`],
+['Nyårslöfte', `Årets enklaste nyårslöfte. Inget gymkort behövs.
+
+🥂 Jag frågar gästerna om allergier innan jag handlar.
+🥨 Jag låter en skål vara helt nötfri, med egen sked.
+💉 Jag lär mig hur en adrenalinpenna fungerar.
+
+Klart före tolvslaget, och till skillnad från löpningen håller det hela året.
+
+För någon runt bordet kan det betyda att man vågar slappna av, äta och skåla med alla andra. Det är ett ganska fint sätt att börja året på.
+
+Vem gör det med mig?
+
+https://notkompassen.troi.se/jul/
+
+#nötuppropet #nötallergi #nyårslöfte`],
 ['Kort version', `Det finaste man kan säga till en nötallergiker: ”Jag kollade, den är nötfri.” ❤️
 
 Tack till alla er som gör det. Ni gör hela kvällen!
@@ -120,6 +191,77 @@ Tag the person who should get the job!
 https://notkompassen.troi.se
 
 #nutallergy #foodallergy`],
+['User manual', `USER MANUAL: Your friend with a nut allergy
+
+Congratulations on your new friend! Please read before the first party.
+
+✅ Tolerates hugs, bad jokes and a third helping of lasagne.
+✅ Works very well in restaurants if you can wait while we ask the kitchen.
+⚠️ Do not expose to nuts. Not even “just a little one”.
+🚨 In case of swelling, hoarseness or trouble breathing: use the pen on the outer thigh, call the emergency number and stay.
+
+The last point is the only serious one. Then again, it is very serious, so please read it twice.
+
+Warranty: lifelong friendship.
+
+How the pen works: https://notkompassen.troi.se/#akut
+
+#nutallergy #foodallergy`],
+['The date', `“You have beautiful eyes. What did you have for lunch?”
+
+That’s romance with a nut allergy. A kiss really can be enough for a reaction if the other person has just eaten nuts.
+
+It’s not the smoothest chat-up line. But anyone who answers “pasta, and I checked the pesto” has won my heart.
+
+So if someone asks what you’ve eaten, it’s nothing strange. It’s care, in both directions. ❤️
+
+Tag someone worth an extra round of tooth brushing.
+
+https://notkompassen.troi.se
+
+#nutallergy #foodallergy`],
+['Always in my bag', `What’s always in my bag:
+
+🔑 Keys
+📱 Phone at 12% battery
+🧾 A receipt from 2023
+💉 Two adrenaline pens
+
+I could manage without three of them. The fourth can save my life.
+
+I hope the pens just lie there gathering dust. But if one day I can’t use one myself, someone else needs to know how. It takes two minutes to learn, and you don’t have to be a nurse.
+
+Want to be my backup? Here’s how: https://notkompassen.troi.se/#akut
+
+#nutallergy #foodallergy`],
+['Friday cake', `Friday cake at the office, a thriller in three acts.
+
+Act 1: Someone brings out a cake. It looks amazing.
+Act 2: “What’s in it?” Silence. Someone coughs.
+Act 3: The colleague from finance stands up, holding the packaging. Applause. Curtain.
+
+Be the colleague from finance. 👏
+
+There’s something serious behind the joke: with a nut allergy, that packaging decides whether I can join in or not. Keeping it costs nothing, and it makes my Friday.
+
+https://notkompassen.troi.se
+
+#nutallergy #foodallergy`],
+['New Year’s resolution', `The easiest New Year’s resolution of the year. No gym membership needed.
+
+🥂 I ask my guests about allergies before I shop.
+🥨 I keep one bowl completely nut-free, with its own spoon.
+💉 I learn how an adrenaline pen works.
+
+Done before midnight, and unlike the running, it lasts all year.
+
+For someone at the table it can mean being able to relax, eat and raise a glass with everyone else. That’s a rather nice way to start a year.
+
+Who’s with me?
+
+https://notkompassen.troi.se/#jul
+
+#nutallergy #foodallergy #newyearsresolution`],
 ['Short version', `The nicest thing you can say to someone with a nut allergy: “I checked, it’s nut-free.” ❤️
 
 Thank you to everyone who does. You make the whole evening!

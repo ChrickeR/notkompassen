@@ -1,0 +1,71 @@
+// Gör en egen adress av varje avsnitt (/akut/, /platser/ ...) så att sökmotorer hittar dem,
+// plus sitemap.xml och robots.txt. Körs av lagg-ut.sh. Ändra i index.html, aldrig i de färdiga mapparna.
+import fs from 'fs';
+const BAS = 'https://notkompassen.troi.se/';
+const las = f => fs.readFileSync(f, 'utf8');
+const index = las('index.html'), app = las('app.js'), w = {};
+new Function('window', las('data.js') + las('upprop.js'))(w);
+const { checks, phrases } = new Function(app.slice(app.indexOf('const checks'), app.indexOf('const niv')) + 'return { checks, phrases };')();
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+const sidor = {
+  platser: ['Nötfria restauranger, kaféer och bagerier i Norden', 'Lista över ställen i Sverige, Norge, Danmark och Island som är nötfria eller bra på nötallergi, med källa och datum för varje uppgift.'],
+  akut: ['Akut allergisk reaktion: så tar du adrenalinpennan', 'Steg för steg vid anafylaxi: EpiPen och Jext, när du ringer 112 och varför antihistamin och kortison inte räcker vid en svår reaktion.'],
+  allergi: ['Jordnötsallergi, nötallergi och vanliga korsallergier', 'Symtom, var nötter gömmer sig, hur du läser etiketter och vilka korsallergier som är vanliga: lupin, soja, cashew, pistage, valnöt och björkpollen.'],
+  forskning: ['Forskning om jordnötsallergi 2025 och 2026', 'De senaste studierna om jordnötsallergi och behandling, kort förklarade på svenska.'],
+  resor: ['Resa med nötallergi: packlista och allergikort', 'Packlista, råd för flyg och hotell och färdiga fraser om nötallergi på svenska, engelska, tyska, franska, spanska och italienska.'],
+  appar: ['Appar för dig med nötallergi', 'Appar och webbsidor som skannar varor, översätter allergikort och hjälper dig att hitta säkra ställen.'],
+  jul: ['Nötallergi i jul och nyår: det här ska du se upp med', 'Knäck, ischoklad, lussebullar, glögg och nyårsbuffén. Så undviker du nötter, mandel och jordnötter i jul.'],
+  uppropet: ['Nötuppropet: inlägg om nötallergi att dela', 'Varma, roliga och allvarliga texter om nötallergi att dela på LinkedIn, Facebook och Instagram.'],
+};
+const NIVA = { 3: 'Nötfritt', 2: 'Nötfri meny', 1: 'Hjälpsamma' };
+const lista = () => {
+  const land = {};
+  for (const p of w.PLATSER) (land[p[7] || 'Sverige'] ??= []).push(p);
+  return Object.entries(land).map(([l, ps]) => `<h2 class="sek">${l}</h2><div class="list">${ps.map(([typ, ort, namn, n, text, nar, k]) => {
+    const [kn, ku, gast] = w.KALLOR[k];
+    return `<article class="card"><div class="top"><span class="pill p${n}">${NIVA[n]}</span><span>${esc(ort)}</span></div><h3>${esc(namn)}</h3><span class="small">${typ}</span><p>${esc(text)}</p><div class="src">${gast ? `Gästen är allergisk mot ${esc(gast)}.<br>` : ''}Uppgift från ${nar} · <a href="${esc(ku)}" rel="noopener">${esc(kn)}</a></div></article>`;
+  }).join('')}</div>`).join('');
+};
+
+const sektion = id => {
+  const i = index.indexOf(`<section class="page band" id="${id}"`), j = index.indexOf('</section>', i);
+  if (i < 0) throw Error('Avsnittet saknas: ' + id);
+  return index.slice(i, j + 10).replace(' hidden>', '>');
+};
+const hem = {}; // ankare inne i ett avsnitt -> avsnittets sida
+for (const id in sidor) for (const m of sektion(id).matchAll(/ id="([^"]+)"/g)) hem[m[1]] = id;
+const lankar = s => s.replace(/href="#([a-z]+)"/g, (_, x) => x === 'hem' ? 'href="/"' : sidor[x] ? `href="/${x}/"` : hem[x] ? `href="/${hem[x]}/#${x}"` : `href="/#${x}"`)
+  .replace(/href="([a-z]+)\/"/g, 'href="/$1/"').replace(/href="(favicon\.svg|apple-touch-icon\.png)"/g, 'href="/$1"');
+
+const huvud = index.slice(0, index.indexOf('<body>')), body = index.slice(index.indexOf('<body>'), index.indexOf('<section class="page"'));
+const fot = index.slice(index.indexOf('<footer>'), index.indexOf('</footer>') + 9);
+for (const [id, [titel, text]] of Object.entries(sidor)) {
+  const url = `${BAS}${id}/`;
+  let s = sektion(id);
+  if (id === 'platser') s = `<section class="page band" id="platser"><div class="in"><h1>${titel}</h1><p class="lead">${text}</p><p><a class="btn" href="/#platser">Sök och filtrera i listan</a></p>${lista()}</div></section>`;
+  if (id === 'uppropet') s = `<section class="page band" id="uppropet"><div style="max-width:760px"><h1>Nötuppropet</h1><p class="lead">${text}</p><p><a class="btn" href="/#uppropet">Välj, ändra och dela</a></p>${w.UPPROP.sv.map(([k, t]) => `<h2 class="sek">${esc(k)}</h2><p style="white-space:pre-line">${esc(t)}</p>`).join('')}</div></section>`;
+  if (id === 'resor') s = s.replace('<ul class="check" id="checks"></ul>', `<ul class="clean">${checks.map(c => `<li>${esc(c)}</li>`).join('')}</ul>`)
+    .replace('<div class="phr" id="phrases"></div>', phrases.map(([l, t]) => `<p><b>${l}</b><br>${esc(t)}</p>`).join(''))
+    .replace(' Bocka av listan inför avresa; den sparas i din webbläsare.', '');
+  const ld = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'WebPage', name: titel, url, description: text, inLanguage: 'sv', isPartOf: { '@type': 'WebSite', name: 'Nötkompassen', url: BAS } },
+    { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Nötkompassen', item: BAS }, { '@type': 'ListItem', position: 2, name: titel, item: url }] }] };
+  const h = huvud.replace(/<title>.*?<\/title>/, () => `<title>${titel} | Nötkompassen</title>`)
+    .replace(/<meta name="claude:search"[^>]*>\n?/, '')
+    .replace(/(<meta name="description" content=")[^"]*/, (_, a) => a + text).replace(/(<meta property="og:description" content=")[^"]*/, (_, a) => a + text)
+    .replace(/(<meta property="og:title" content=")[^"]*/, (_, a) => a + titel)
+    .replace(/(<link rel="canonical" href=")[^"]*/, (_, a) => a + url).replace(/(<meta property="og:url" content=")[^"]*/, (_, a) => a + url)
+    .replace(/<script type="application\/ld\+json">.*?<\/script>/, () => `<script type="application/ld+json">${JSON.stringify(ld)}</script>`);
+  const b = body.replace(/ *<button[^>]*id="lang"[\s\S]*?<\/button>\n?/, '').replace('id="menu"', 'id="menu" style="margin-left:auto"').replace(`href="#${id}"`, `href="#${id}" aria-current="page"`);
+  fs.mkdirSync(id, { recursive: true });
+  fs.writeFileSync(`${id}/index.html`, lankar(h + b + s + '\n</main>\n' + fot) + `
+<script>const m=document.getElementById('menu'),n=document.getElementById('nav');m.onclick=()=>m.setAttribute('aria-expanded',n.classList.toggle('open'))</script>
+</body>
+</html>
+`);
+}
+const dag = new Date().toISOString().slice(0, 10);
+fs.writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', ...Object.keys(sidor).map(x => x + '/')].map(x => `<url><loc>${BAS}${x}</loc><lastmod>${dag}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+fs.writeFileSync('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${BAS}sitemap.xml\n`);
+console.log(Object.keys(sidor).length, 'sidor,', w.PLATSER.length, 'ställen');

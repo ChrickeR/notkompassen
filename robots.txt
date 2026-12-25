@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://notkompassen.troi.se/sitemap.xml

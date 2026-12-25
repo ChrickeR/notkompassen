@@ -136,6 +136,7 @@ $('tipForm').addEventListener('submit', e => {
   e.preventDefault();
   const amne = `Tips till Nötkompassen: ${val('tName')}, ${val('tCity')}`;
   $('tipKlar').hidden = false;
+  spara('Öppnade tipsmejl');
   location.href = `mailto:${MEJL}?subject=${encodeURIComponent(amne)}&body=${encodeURIComponent(tipText())}`;
 });
 $('tCopy').addEventListener('click', async () => {
@@ -216,7 +217,7 @@ const setLang = l => {
 const sidor = [...document.querySelectorAll('.page')];
 const titel = () => {
   const p = sidor.find(x => !x.hidden);
-  document.title = p.id === 'hem' ? 'Nötkompassen' : `${p.querySelector('h1').textContent} | Nötkompassen`;
+  document.title = p.id === 'hem' ? L('Nötkompassen: nötfria restauranger och kaféer i Norden', 'Nötkompassen: nut-free restaurants and cafés in the Nordics') : `${p.querySelector('h1').textContent} | Nötkompassen`;
 };
 const meny = open => {
   $('nav').classList.toggle('open', open);
@@ -231,7 +232,14 @@ const visaSida = start => {
   if (mal && mal !== p) { mal.scrollIntoView(); return; }
   if (start !== true) { const h = p.querySelector('h1'); h.tabIndex = -1; h.focus({ preventScroll: true }); }
 };
-addEventListener('hashchange', visaSida);
+// Cronitor räknar bara riktiga sidladdningar, så byten mellan #-sidor skickas härifrån
+const spara = namn => { if (typeof window.cronitor === 'function') window.cronitor('track', namn); };
+addEventListener('hashchange', () => { visaSida(); spara('Pageview'); });
+document.querySelector('footer').addEventListener('click', e => {
+  const m = e.target.closest('a')?.getAttribute('href').match(/^([a-z]+)\/$/);
+  if (m && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); location.hash = m[1]; }
+});
+['uCopy', 'sLi', 'sFb', 'sIg', 'sX'].forEach(id => $(id).addEventListener('click', () => spara('Kopierade inlägg')));
 $('menu').addEventListener('click', () => meny(!$('nav').classList.contains('open')));
 addEventListener('keydown', e => { if (e.key === 'Escape') meny(false); });
 
