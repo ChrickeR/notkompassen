@@ -5,12 +5,6 @@ const platser = window.PLATSER.map(r => Object.fromEntries(T.map((k, i) => [k, r
   .map(p => ({ ...p, ar: +(String(p.nar).match(/\d{4}/) || [0])[0] }));
 let besok = [];
 
-const issues = [
-  {d:'2026-12', h:'Lussebullar utan mandelmassa', t:'Vårt recept med vaniljfyllning, och hur du hittar nötfria semlor inför februari.'},
-  {d:'2026-11', h:'Julbordet: så frågar du rätt', t:'Sju frågor att ställa innan du bokar julbord, och varför du alltid ska fråga om knäcken.'},
-  {d:'2026-10', h:'Skidresa med adrenalinpenna', t:'Hur du håller pennan varm i backen och vad du ska fråga fjällhotellet.'},
-];
-
 const checks = [
   'Två adrenalinpennor, kontrollera bäst före-datum',
   'Skriftlig behandlingsplan och läkarintyg på engelska',
@@ -225,17 +219,6 @@ $('phrases').addEventListener('click', async e => {
   setTimeout(() => { b.textContent = 'Kopiera'; tr(); }, 1800);
 });
 
-// Månadsbrev
-const fmt = d => { const [y, m] = d.split('-').map(Number), s = new Date(y, m-1, 1).toLocaleDateString(L('sv-SE', 'en-GB'), {month:'long', year:'numeric'}); return s[0].toUpperCase() + s.slice(1); };
-const drawIssues = () => { $('issues').innerHTML = issues.map(i => `<div class="issue"><time datetime="${i.d}">${fmt(i.d)}</time><h3>${esc(i.h)}</h3><p>${esc(i.t)}</p></div>`).join('')
-  + '<p class="small" style="color:inherit;opacity:.7;margin-top:10px">Exempel på hur breven ser ut.</p>'; };
-$('nlForm').addEventListener('submit', e => {
-  e.preventDefault();
-  $('nlMsg').className = 'ok';
-  $('nlMsg').textContent = L('Tack! Utskicken är inte igång än, så adressen sparas inte ännu.', 'Thank you! The newsletter hasn’t started yet, so your address isn’t saved.');
-  e.target.reset();
-});
-
 const stats = () => {
   const a = [...platser, ...besok];
   $('sAntal').textContent = a.length;
@@ -250,10 +233,9 @@ const setLang = l => {
   document.querySelector('[data-l="Svenska"]').hidden = l === 'sv';
   document.querySelector('[data-l="Engelska"]').hidden = l === 'en';
   if (db) $('tipMsg').textContent = ''; else tipLage();
-  $('nlMsg').textContent = '';
   if (orord) uSet(); else { drawWho(); uSync(); }
   $('uMsg').textContent = 'Texten kopieras när du väljer ett nätverk. Klistra in den om fältet är tomt.';
-  drawOrter(); drawChips(); drawIssues(); stats(); draw();
+  drawOrter(); drawChips(); stats(); draw();
 };
 // Sidor: varje <section class="page"> har egen adress, t.ex. #platser
 const sidor = [...document.querySelectorAll('.page')];

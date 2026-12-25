@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nötkompassen</title>
-<meta name="claude:search" content="En svensk guide för den som är allergisk mot jordnötter och nötter, med startsida och egna sidor: sökbar lista över restauranger, kaféer och hotell, Nötuppropet med färdiga inlägg att ändra och dela i sociala medier, fakta om allergin och akuta steg, forskning, restips med fraser, appar och månadsbrev. Lugn, luftig design i varmt vitt med en renderad jordnöt. Svenska och engelska.">
+<meta name="claude:search" content="En svensk guide för den som är allergisk mot jordnötter och nötter, med startsida och egna sidor: sökbar lista över restauranger, kaféer och hotell, Nötuppropet med färdiga inlägg att ändra och dela i sociala medier, fakta om allergin och akuta steg, forskning, restips med fraser och appar. Lugn, luftig design i varmt vitt med en renderad jordnöt. Svenska och engelska.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -190,16 +190,6 @@ ul.clean{margin:0;padding-left:1.1em}ul.clean li{margin:.4em 0}
 .links b{display:block;font-size:20px;font-weight:600;letter-spacing:-.02em}
 .links span{color:var(--soft)}
 
-/* månadsbrev */
-#nyhetsbrev .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px clamp(28px,5vw,88px);align-items:start}
-@media(max-width:860px){#nyhetsbrev .in{grid-template-columns:1fr}}
-#nlForm{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
-#nlForm input{flex:1 1 220px;width:auto;border-radius:999px;padding-left:22px}
-#nlMsg{flex-basis:100%;font-weight:500}
-.card2{background:var(--alt);border-radius:var(--r);padding:28px}
-.issue{border-top:1px solid var(--line);padding:18px 0}
-.issue time{font-size:15px;color:var(--soft)}
-.issue h3{margin:3px 0 4px}.issue p{margin:0;color:var(--soft)}
 
 footer{background:var(--alt);padding:clamp(36px,5vw,64px) max(4vw,18px)}
 footer .in{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:28px 40px}
@@ -420,29 +410,13 @@ footer .small{grid-column:1/-1;max-width:none}
  </div>
 </div></section>
 
-<section class="page band" id="nyhetsbrev" hidden><div class="in">
- <div>
-  <h1>Månadsbrevet</h1>
-  <p class="lead">En gång i månaden: nya ställen, ett recept utan nötter och ett tips från någon som lever med allergin. Kort och gratis.</p>
-  <form id="nlForm">
-   <input id="nlMail" type="email" required placeholder="din@epost.se" aria-label="E-postadress" autocomplete="email">
-   <button type="submit">Prenumerera</button>
-   <span id="nlMsg" role="status"></span>
-  </form>
- </div>
- <div class="card2">
-  <h3>Så kan breven se ut</h3>
-  <div id="issues"></div>
- </div>
-</div></section>
-
 </main>
 
 <footer><div class="in">
  <div><a class="logo" href="#hem"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="var(--sun)"/><path d="M20 6 25 20 20 34 15 20Z" fill="#1f1a14"/><path d="M20 6 25 20H15Z" fill="#fff"/></svg><span>Nötkompassen</span></a><p>En guide för dig som är allergisk mot jordnötter och nötter.</p></div>
- <nav aria-label="Sidfot"><a href="#platser">Platser</a><a href="#tipsa">Lägg till ställe</a><a href="#uppropet">Nötuppropet</a><a href="#nyhetsbrev">Månadsbrev</a></nav>
+ <nav aria-label="Sidfot"><a href="#platser">Platser</a><a href="#tipsa">Lägg till ställe</a><a href="#uppropet">Nötuppropet</a></nav>
  <nav aria-label="Sidfot"><a href="#allergi">Om allergin</a><a href="#forskning">Forskning</a><a href="#resor">Restips</a><a href="#appar">Appar och webbsidor</a></nav>
- <p class="small">Uppgifterna kommer från ställena själva och kan ändras. Fråga alltid på plats innan du äter.</p>
+ <p class="small">Uppgifterna kommer från ställena själva och från gäster, och kan ändras. Fråga alltid på plats innan du äter.</p>
 </div></footer>
 
 <script src="data.js"></script>
