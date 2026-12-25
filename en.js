@@ -299,4 +299,13 @@ window.EN = {
 "Hamburgare. Hasselnötter finns bara som strössel till milkshake.":"Burgers. Hazelnuts are only used as a milkshake topping.",
 "Restaurangbåt i Nyhavn. Blandade nötter serveras som tilltugg men används inte i köket.":"Restaurant boat in Nyhavn. Mixed nuts are served as a snack but not used in the kitchen.",
 "Servitrisen gick igenom hela menyn och pekade ut vad som passade.":"The waitress went through the whole menu and pointed out what was suitable.",
+"Akut allergisk reaktion":"Severe allergic reaction",
+"Lindrig eller svår?":"Mild or severe?",
+"Gäller i Sverige och i hela EU. I Norge ringer du 113. Åk alltid till sjukhus efter att adrenalin har getts, även om det känns bättre.":"Works in Sweden and throughout the EU. In Norway, call 113. Always go to hospital after adrenaline has been given, even if you feel better.",
+"Akut: så gör du vid en svår reaktion":"Emergency: what to do in a severe reaction",
+"Akut":"Emergency",
+"Inlägg med värme och humor som är klara att dela.":"Posts with warmth and humour, ready to share.",
+"Det finaste man kan säga till en nötallergiker: ”Jag kollade, den är nötfri.”":"The nicest thing you can say to someone with a nut allergy: “I checked, it’s nut-free.”",
+"Sprid lite värme i flödet och tacka dem som ser till att alla kan vara med. Välj en text, gör den till din egen och dela.":"Spread some warmth in your feed and thank the people who make sure everyone can join in. Pick a text, make it your own and share it.",
+"Ändra så att det låter som du. Egna minnen och nötfria favoriter gör texten roligare.":"Change it so it sounds like you. Your own memories and nut-free favourites make it more fun.",
 };
