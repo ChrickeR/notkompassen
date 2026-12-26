@@ -96,6 +96,14 @@ header button{min-height:44px;padding:8px 18px;font-size:16px;background:var(--a
  .sub>div{position:static;border:0;box-shadow:none;padding:0 0 0 16px}.sub a{font-size:19px;letter-spacing:0;padding:10px 0;border:0}}
 @media(max-width:400px){header .logo{font-size:18px;gap:7px}header button{padding:8px 13px}}
 
+/* fråga stället */
+#fForm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(20px,3vw,48px);margin-top:32px;align-items:start}
+.ffalt{display:grid;gap:8px}.ffalt label:not(:first-child){margin-top:10px}#fForm label{font-weight:600}
+#fForm .fkryss{display:flex;gap:12px;align-items:center;font-weight:500;cursor:pointer}.fkryss input{width:22px;height:22px;min-height:0;flex:none;padding:0;accent-color:var(--ink)}
+.fmejl{background:var(--tint);border-radius:var(--r);padding:clamp(16px,2vw,28px)}.fmejl textarea{background:var(--bg);min-height:520px;margin:10px 0 16px;line-height:1.5}.fmejl .row{display:flex;flex-wrap:wrap;gap:10px}#fKop,#fOm{background:var(--bg);color:var(--ink)}#fOm[hidden]{display:none}
+.card .fr{margin-top:14px}
+@media(max-width:860px){#fForm{grid-template-columns:1fr}}
+
 /* startsida */
 .hero{padding:6px max(1.2vw,8px) 0}
 .hero .in{max-width:1500px;background:radial-gradient(120% 140% at 82% 30%,light-dark(#f7d38a,#5a4116) 0%,var(--tint) 46%,light-dark(#fdf6e6,#241c10) 100%);border-radius:36px;padding:clamp(28px,5vw,84px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:center;min-height:min(74vh,680px)}
@@ -277,9 +285,11 @@ footer .small{grid-column:1/-1;max-width:none}
 <header><div class="in">
  <a class="logo" href="/" aria-label="Nötkompassen, till startsidan"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="var(--sun)"/><path d="M20 6 25 20 20 34 15 20Z" fill="#1f1a14"/><path d="M20 6 25 20H15Z" fill="#fff"/></svg><span>Nötkompassen</span></a>
  <nav id="nav" aria-label="Huvudmeny">
-  <a href="/platser/">Platser</a><a href="/akut/" class="nakut">Akut</a><a href="/uppropet/">Nötuppropet</a><details class="sub" id="sub"><summary>Sprid</summary><div>
+  <a href="/platser/">Platser</a><a href="/akut/" class="nakut">Akut</a><a href="/uppropet/">Nötuppropet</a><details class="sub"><summary>Sprid</summary><div>
    <a href="/blad/" aria-current="page">Blad att skriva ut</a><a href="/anhorig/">För vänner och familj</a><a href="/myter/">Myt eller fakta?</a><a href="/#bilder">Bilder till dina inlägg</a><a href="/blad/#bdekal">Dekal till restaurangen</a><a href="/arshjul/">Nötåret</a>
-  </div></details><a href="/allergi/">Om allergin</a><a href="/forskning/">Forskning</a><a href="/resor/">Restips</a><a href="/appar/">Appar</a>
+  </div></details><a href="/allergi/">Om allergin</a><a href="/forskning/">Forskning</a><a href="/resor/">Restips</a><details class="sub"><summary>Verktyg</summary><div>
+   <a href="/fraga/">Fråga stället</a><a href="/handla/">Handla tryggt</a><a href="/appar/">Appar och webbsidor</a>
+  </div></details>
  </nav>
  <button type="button" id="menu" style="margin-left:auto" aria-expanded="false" aria-controls="nav">Meny</button>
 </div></header>
@@ -311,10 +321,10 @@ footer .small{grid-column:1/-1;max-width:none}
 </main>
 <footer><div class="in">
  <div><a class="logo" href="/"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="var(--sun)"/><path d="M20 6 25 20 20 34 15 20Z" fill="#1f1a14"/><path d="M20 6 25 20H15Z" fill="#fff"/></svg><span>Nötkompassen</span></a><p>En guide för dig som är allergisk mot jordnötter och nötter.</p><p class="mejl">Är något fel, saknas något eller vill du tipsa oss? Mejla <a href="mailto:notkompassen@troi.se" data-raw>notkompassen@troi.se</a></p></div>
- <nav aria-label="Sidfot"><a href="/platser/">Platser</a><a href="/#tipsa">Lägg till ställe</a><a href="/uppropet/">Nötuppropet</a><a href="/anhorig/">För vänner och familj</a><a href="/blad/">Blad att skriva ut</a></nav>
- <nav aria-label="Sidfot"><a href="/akut/">Akut</a><a href="/allergi/">Om allergin</a><a href="/myter/">Myt eller fakta?</a><a href="/arshjul/">Nötåret</a><a href="/forskning/">Forskning</a><a href="/resor/">Restips</a><a href="/appar/">Appar och webbsidor</a><a href="/#integritet">Integritet</a></nav>
+ <nav aria-label="Sidfot"><a href="/platser/">Platser</a><a href="/#tipsa">Lägg till ställe</a><a href="/fraga/">Fråga stället</a><a href="/uppropet/">Nötuppropet</a><a href="/anhorig/">För vänner och familj</a><a href="/blad/">Blad att skriva ut</a></nav>
+ <nav aria-label="Sidfot"><a href="/akut/">Akut</a><a href="/allergi/">Om allergin</a><a href="/handla/">Handla tryggt</a><a href="/myter/">Myt eller fakta?</a><a href="/arshjul/">Nötåret</a><a href="/forskning/">Forskning</a><a href="/resor/">Restips</a><a href="/appar/">Appar och webbsidor</a><a href="/#integritet">Integritet</a></nav>
  <p class="small">Uppgifterna kommer från ställena själva och från gäster, och kan ändras. Fråga alltid på plats innan du äter.</p>
 </div></footer>
-<script>const m=document.getElementById('menu'),n=document.getElementById('nav'),u=document.getElementById('sub');m.onclick=()=>m.setAttribute('aria-expanded',u.open=n.classList.toggle('open'));onclick=e=>{if(!e.target.closest('#nav,#menu'))u.open=false}</script>
+<script>const m=document.getElementById('menu'),n=document.getElementById('nav'),u=document.querySelectorAll('.sub');m.onclick=()=>{const o=n.classList.toggle('open');m.setAttribute('aria-expanded',o);u.forEach(s=>s.open=o)};onclick=e=>{if(!e.target.closest('#menu')&&!n.classList.contains('open'))u.forEach(s=>{if(!s.contains(e.target))s.open=false})}</script>
 </body>
 </html>

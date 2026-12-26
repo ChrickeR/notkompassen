@@ -94,6 +94,7 @@ const kort = p => `
       <span class="small">${esc(p.typ)}</span>
       <p>${esc(p.t)}</p>
       <div class="src">${kalla(p)}</div>
+      <p class="fr"><a class="more" href="#fraga" data-f="${platser.indexOf(p)}">Fråga stället</a></p>
     </article>`;
 
 const draw = () => {
@@ -142,6 +143,56 @@ $('tipForm').addEventListener('submit', e => {
 $('tCopy').addEventListener('click', async () => {
   $('tCopy').textContent = await copy(tipText()) ? 'Kopierad' : 'Det gick inte att kopiera'; tr();
   setTimeout(() => { $('tCopy').textContent = 'Kopiera texten'; tr(); }, 1800);
+});
+
+// Fråga stället: texten byggs av fälten tills besökaren ändrar i den själv
+let fSenast = '';
+const fAndrad = () => $('fTxt').value !== fSenast;
+const fText = () => {
+  const en = $('fSpr').value === 'en', x = (s, e) => en ? e : s, typ = $('fTyp').value, namn = val('fNamn'), barn = $('fVem').value === 'b';
+  const not = { b: x('jordnötter och andra nötter', 'peanuts and tree nuts'), j: x('jordnötter', 'peanuts'), n: x('nötter', 'tree nuts') }[$('fNot').value];
+  const hos = namn ? x(`hos ${namn}`, `at ${namn}`) : x('hos er', 'with you');
+  const gora = { r: x('äta', 'eat'), b: x('fika', 'have coffee and cake'), h: x('bo och äta', 'stay and eat'), o: x('komma och äta', 'come and eat') }[typ];
+  const fragor = [
+    x('Använder ni jordnötter, nötter eller mandel?', 'Do you use peanuts, tree nuts or almonds?'),
+    typ === 'b' ? x('Vilka bröd och bakverk är helt utan?', 'Which breads and cakes are completely free from them?') : x('Vilka rätter är helt utan, eller kan göras utan?', 'Which dishes are free from them, or can be made without?'),
+    x('Kan det finnas spår, till exempel från redskap, bänkar eller frityrolja?', 'Could there be traces, for example from utensils, worktops or frying oil?'),
+    typ === 'b' ? x('Hålls bakverk med och utan nötter isär, med egna tänger?', 'Are cakes with and without nuts kept apart, with separate tongs?') : x('Kan ni laga maten på en ren yta med rena redskap?', 'Can you prepare the food on a clean surface with clean utensils?'),
+    x('Vem ska vi prata med på plats?', 'Who should we talk to when we arrive?'),
+  ];
+  return [
+    x('Hej!', 'Hello,'),
+    (barn ? x(`Mitt barn är allergiskt mot ${not}, och vi vill gärna ${gora} ${hos}.`, `My child is allergic to ${not}, and we would love to ${gora} ${hos}.`)
+      : x(`Jag är allergisk mot ${not} och vill gärna ${gora} ${hos}.`, `I am allergic to ${not} and would love to ${gora} ${hos}.`)) + x(' Kan ni hjälpa till med några frågor?', ' Could you help with a few questions?'),
+    fragor.map((f, i) => `${i + 1}. ${f}`).join('\n'),
+    x('Svara gärna även om ni har nötter i huset. Då vet vi vad vi ska tänka på.', 'Please answer even if you have nuts on the premises. Then we know what to look out for.'),
+    ...($('fLov').checked ? [x('Får Nötkompassen visa ert svar, med namn och datum? Det är en guide för alla med nötallergi: https://notkompassen.troi.se', 'May Nötkompassen show your answer, with name and date? It is a guide for everyone with a nut allergy: https://notkompassen.troi.se')] : []),
+    x('Tack för hjälpen!', 'Thank you for your help!'),
+  ].join('\n\n');
+};
+const fRita = tvinga => {
+  if (tvinga === true || !fAndrad()) $('fTxt').value = fSenast = fText();
+  $('fOm').hidden = !fAndrad();
+};
+['fNamn', 'fTyp', 'fVem', 'fNot', 'fSpr', 'fLov'].forEach(id => $(id).addEventListener('input', fRita));
+$('fTxt').addEventListener('input', () => { $('fOm').hidden = !fAndrad(); });
+$('fOm').addEventListener('click', () => fRita(true));
+$('fForm').addEventListener('submit', e => {
+  e.preventDefault(); spara('Frågade ett ställe');
+  const amne = $('fSpr').value === 'en' ? 'Question about nut allergy' : 'Fråga om nötallergi';
+  location.href = `mailto:${encodeURIComponent(val('fMejl')).replace('%40', '@')}?subject=${encodeURIComponent(amne)}&body=${encodeURIComponent($('fTxt').value.replace(/\n/g, '\r\n'))}`;
+});
+$('fKop').addEventListener('click', async () => {
+  $('fKop').textContent = await copy($('fTxt').value) ? 'Kopierad' : 'Det gick inte att kopiera'; tr();
+  setTimeout(() => { $('fKop').textContent = 'Kopiera texten'; tr(); }, 1800);
+});
+// Länken på varje kort fyller i ställets namn och typ
+document.addEventListener('click', e => {
+  const p = platser[e.target.closest('[data-f]')?.dataset.f]; if (!p) return;
+  $('fNamn').value = p.n.split(',')[0]; $('fMejl').value = '';
+  $('fTyp').value = { Restaurang: 'r', 'Kafé & bageri': 'b', Hotell: 'h' }[p.typ] || 'o';
+  $('fSpr').value = p.land === 'Island' ? 'en' : lang;
+  fRita(true);
 });
 
 // Checklista
@@ -287,6 +338,7 @@ const setLang = l => {
   document.querySelector('[data-l="Svenska"]').hidden = l === 'sv';
   document.querySelector('[data-l="Engelska"]').hidden = l === 'en';
   $('tipKlar').hidden = true;
+  if (!fAndrad()) { $('fSpr').value = l; fRita(); }
   if (orord) uSet(); else { drawWho(); uSync(); bRita(); }
   $('uMsg').textContent = 'Texten kopieras när du väljer ett nätverk. Klistra in den om fältet är tomt.';
   drawOrter(); drawChips(); stats(); draw();
@@ -299,7 +351,7 @@ const titel = () => {
 };
 const meny = open => {
   $('nav').classList.toggle('open', open);
-  $('sub').open = open; // på mobilen ska alla rader synas direkt
+  document.querySelectorAll('.sub').forEach(s => { s.open = open; }); // på mobilen ska alla rader synas direkt
   $('menu').setAttribute('aria-expanded', open);
 };
 const visaSida = start => {
@@ -314,7 +366,7 @@ const visaSida = start => {
 };
 // Cronitor räknar bara riktiga sidladdningar, så byten mellan #-sidor skickas härifrån
 const spara = namn => { if (typeof window.cronitor === 'function') window.cronitor('track', namn); };
-document.addEventListener('click', e => { if (e.target.closest('#nav a')) meny(false); else if (!e.target.closest('#nav,#menu')) $('sub').open = false; });
+document.addEventListener('click', e => { if (e.target.closest('#nav a')) meny(false); else if (!e.target.closest('#menu') && !$('nav').classList.contains('open')) document.querySelectorAll('.sub').forEach(s => { if (!s.contains(e.target)) s.open = false; }); });
 addEventListener('hashchange', () => { visaSida(); spara('Pageview'); });
 document.querySelector('footer').addEventListener('click', e => {
   const m = e.target.closest('a')?.getAttribute('href').match(/^([a-z]+)\/$/);

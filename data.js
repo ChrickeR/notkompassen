@@ -37,8 +37,7 @@ window.KALLOR = {
   dkB: ['omdöme på Spokin', 'https://www.spokin.com/nut-free-copenhagen-travel-guide-2', 'jordnötter'],
   dkC: ['omdöme på Spokin', 'https://www.spokin.com/nut-free-copenhagen-travel-guide-2', 'jordnötter, cashew, pistage, valnöt och pekannöt'],
   dkD: ['omdöme på Spokin', 'https://www.spokin.com/nut-free-copenhagen-travel-guide-2', 'nötter, inte jordnötter'],
-  storaO: ['tips från en besökare, adress hos Visit Stockholm', 'https://www.visitstockholm.com/o/stora-bageriet-ostermalm/'],
-  storaV: ['tips från en besökare, adress hos Visit Stockholm', 'https://www.visitstockholm.com/o/stora-bageriet-vasastan/'],
+  stora: ['Stora Bageriets webbplats', 'https://storabageriet.com/pages/faq'],
 };
 
 window.PLATSER = [
@@ -85,8 +84,8 @@ window.PLATSER = [
   ['Restaurang','Stockholm','Kvarnen',1,'Anpassade en gruppmiddag när nötallergin var anmäld i förväg. Omdömet nämner inte jordnötter.','aug 2026','sp26'],
   ['Restaurang','Stockholm','Tokyo Ramen',1,'Kort meny, och personalen kontrollerade rätten åt en resenär med nötallergi. Omdömet nämner inte jordnötter.','aug 2026','sp26'],
   ['Kafé & bageri','Stockholm','Rosendals Trädgård',1,'Dagens lunchrätter var utan nötter när en resenär med nötallergi åt här, men många bakverk innehöll nötter.','aug 2026','sp26'],
-  ['Kafé & bageri','Stockholm','Stora Bageriet Östermalm, Sibyllegatan 2',1,'Undviker jordnötter enligt ett tips till Nötkompassen. Bageriet skriver inget om det på webben, och vi vet inte hur det är med andra nötter, mandel och spår. Fråga på plats.','dec 2026','storaO'],
-  ['Kafé & bageri','Stockholm','Stora Bageriet Vasastan, Sankt Eriksgatan 88',1,'Undviker jordnötter enligt ett tips till Nötkompassen. Bageriet skriver inget om det på webben, och vi vet inte hur det är med andra nötter, mandel och spår. Fråga på plats.','dec 2026','storaV'],
+  ['Kafé & bageri','Stockholm','Stora Bageriet Östermalm, Sibyllegatan 2',1,'Undviker jordnötter, men andra nötter finns på alla deras ställen. Fråga om spår innan du beställer.','dec 2026','stora'],
+  ['Kafé & bageri','Stockholm','Stora Bageriet Vasastan, Sankt Eriksgatan 88',1,'Undviker jordnötter, men andra nötter finns på alla deras ställen. Fråga om spår innan du beställer.','dec 2026','stora'],
   ['Kafé & bageri','Stockholm','Coffee and Bakery’s',1,'Leverans i Stockholm. Alla frallor och bröd utom valnötsbrödet anges som nötfria, men valnötter används alltså i bageriet.','dec 2026','coffee'],
   ['Restaurang','Stockholm','Brödernas',1,'Menyn på webben märker ut nötter och jordnötter för varje rätt. Nutellashaken innehåller hasselnöt, och för en del rätter anges spår av nötter.','dec 2026','brodernas'],
   ['Restaurang','Göteborg','Brödernas',1,'Menyn på webben märker ut nötter och jordnötter för varje rätt. Nutellashaken innehåller hasselnöt, och för en del rätter anges spår av nötter.','dec 2026','brodernas'],
