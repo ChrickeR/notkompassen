@@ -60,6 +60,8 @@ img,svg{max-width:100%}
 .in{max-width:1240px;margin:0 auto;width:100%}
 .band{padding:clamp(40px,6vw,88px) max(4vw,18px)}
 .band.flat{padding-top:0}
+.sprid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}.sprid a{background:var(--alt);border-radius:var(--r);padding:24px;text-decoration:none}.sprid a:hover h3{text-decoration:underline}.sprid h3{margin:0}.sprid p{margin:8px 0 0;color:var(--soft)}#sprid{scroll-margin-top:70px}
+@media(max-width:900px){.sprid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.sprid{grid-template-columns:1fr;gap:10px}.sprid a{padding:18px 20px}}
 .lead{font-size:clamp(19px,1.7vw,22px);line-height:1.45;color:var(--soft);max-width:52ch}
 .small{font-size:15px;color:var(--soft)}
 input,select,textarea{font:inherit;color:var(--ink);background:var(--alt);border:1.5px solid transparent;border-radius:18px;padding:12px 18px;min-height:54px;width:100%;transition:border-color .15s,background .15s}
@@ -76,13 +78,13 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 8
 header .in{display:flex;align-items:center;gap:8px;padding:12px max(4vw,18px);max-width:none}
 .logo{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:21px;letter-spacing:-.03em;text-decoration:none;flex:none}
 header nav{display:flex;margin:0 auto}
-header nav a{text-decoration:none;font-size:16px;font-weight:500;padding:10px 14px;border-radius:999px;white-space:nowrap}
+header nav a{text-decoration:none;font-size:16px;font-weight:500;padding:10px 12px;border-radius:999px;white-space:nowrap}
 header nav a:hover{background:var(--alt)}
 header nav a.nakut{color:var(--red)}
 header nav a[aria-current]{background:var(--alt);font-weight:600}
 header button{min-height:44px;padding:8px 18px;font-size:16px;background:var(--alt);color:var(--ink)}
 #menu{display:none}
-@media(max-width:1000px){#lang{margin-left:auto}#menu{display:inline-flex;background:var(--ink);color:var(--bg)}
+@media(max-width:1100px){#lang{margin-left:auto}#menu{display:inline-flex;background:var(--ink);color:var(--bg)}
  header nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);padding:8px max(4vw,18px) 28px;flex-direction:column;box-shadow:0 30px 40px -20px rgb(0 0 0/.25)}
  header nav.open{display:flex}
  header nav a{font-size:27px;letter-spacing:-.025em;padding:13px 0;border-radius:0;border-bottom:1px solid var(--line)}
@@ -270,7 +272,7 @@ footer .small{grid-column:1/-1;max-width:none}
 <header><div class="in">
  <a class="logo" href="#hem" aria-label="Nötkompassen, till startsidan"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="var(--sun)"/><path d="M20 6 25 20 20 34 15 20Z" fill="#1f1a14"/><path d="M20 6 25 20H15Z" fill="#fff"/></svg><span>Nötkompassen</span></a>
  <nav id="nav" aria-label="Huvudmeny">
-  <a href="#platser">Platser</a><a href="#akut" class="nakut">Akut</a><a href="#uppropet">Nötuppropet</a><a href="#allergi">Om allergin</a><a href="#forskning">Forskning</a><a href="#resor">Restips</a><a href="#appar">Appar</a>
+  <a href="#platser">Platser</a><a href="#akut" class="nakut">Akut</a><a href="#uppropet">Nötuppropet</a><a href="#sprid">Sprid</a><a href="#allergi">Om allergin</a><a href="#forskning">Forskning</a><a href="#resor">Restips</a><a href="#appar">Appar</a>
  </nav>
  <button type="button" id="lang" lang="en">English</button>
  <button type="button" id="menu" aria-expanded="false" aria-controls="nav">Meny</button>
@@ -291,7 +293,19 @@ footer .small{grid-column:1/-1;max-width:none}
   <div class="nej"><img src="jordnot.webp" width="749" height="644" alt="En jordnöt överkryssad med ett stort rött kryss"><svg viewBox="0 0 749 644" aria-hidden="true"><path pathLength="1" d="M168 92C290 214 452 400 590 556"/><path pathLength="1" d="M596 84C470 214 296 402 156 562"/></svg></div>
  </div></div>
 
- <div class="band"><div class="in">
+ <div class="band" id="sprid"><div class="in">
+  <div class="hd"><h2>Sprid kunskapen</h2></div>
+  <div class="sprid">
+   <a href="#blad"><h3>Blad att skriva ut</h3><p>Till förskolan, restaurangen, kalaset och jobbet.</p></a>
+   <a href="#anhorig"><h3>Känner du någon med nötallergi?</h3><p>Så hjälper du till, utan att det blir krångligt.</p></a>
+   <a href="#myter"><h3>Myt eller fakta?</h3><p>Åtta påståenden, med källa. Ladda ner och dela.</p></a>
+   <a href="#uppropet"><h3>Bilder till dina inlägg</h3><p>Välj en text och få en färdig bild för flöde eller story.</p></a>
+   <a href="#bdekal"><h3>Dekal till restaurangen</h3><p>”Nötallergi? Fråga oss.” Med QR-kod, fyra på ett A4.</p></a>
+   <a href="#arshjul"><h3>Nötåret</h3><p>Semlor, påsk, halloween och jul: när nötterna dyker upp.</p></a>
+  </div>
+ </div></div>
+
+ <div class="band flat"><div class="in">
   <div class="hd"><h2>Ur listan</h2><a class="more" href="#platser">Visa alla ställen</a></div>
   <div class="list" id="top3"></div>
  </div></div>
@@ -301,8 +315,6 @@ footer .small{grid-column:1/-1;max-width:none}
   <a class="tile upp1" href="#uppropet"><h2>Nötuppropet</h2><p>Inlägg med värme och humor som är klara att dela.</p><q>Det finaste man kan säga till en nötallergiker: ”Jag kollade, den är nötfri.”</q></a>
   <a class="tile" href="#forskning"><b>8 av 10</b><h2>Små barn vande sig vid jordnöt</h2><p>En svensk studie från 2026 är ett av flera steg framåt i forskningen.</p></a>
   <a class="tile" href="#resor"><b>5 språk</b><h2>Allergin på språket</h2><p>Färdiga fraser att visa på restaurangen, och en packlista att bocka av.</p></a>
-  <a class="tile" href="#blad"><b>A4</b><h2>Blad att skriva ut</h2><p>Till förskolan, restaurangen, kalaset och jobbet.</p></a>
-  <a class="tile upp1" href="#anhorig"><h2>Känner du någon med nötallergi?</h2><p>Så hjälper du till, utan att det blir krångligt.</p><q>”Jag vet inte, men jag tar reda på det.”</q></a>
  </div></div>
 </section>
 
@@ -613,9 +625,9 @@ footer .small{grid-column:1/-1;max-width:none}
 </div></footer>
 
 <script src="data.js?v=1b755ea7"></script>
-<script src="en.js?v=38f3af6a"></script>
+<script src="en.js?v=0f6c7c54"></script>
 <script src="upprop.js?v=20ea8ef9"></script>
-<script src="app.js?v=6705078b"></script>
+<script src="app.js?v=529b08aa"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

@@ -59,6 +59,8 @@ img,svg{max-width:100%}
 .in{max-width:1240px;margin:0 auto;width:100%}
 .band{padding:clamp(40px,6vw,88px) max(4vw,18px)}
 .band.flat{padding-top:0}
+.sprid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}.sprid a{background:var(--alt);border-radius:var(--r);padding:24px;text-decoration:none}.sprid a:hover h3{text-decoration:underline}.sprid h3{margin:0}.sprid p{margin:8px 0 0;color:var(--soft)}#sprid{scroll-margin-top:70px}
+@media(max-width:900px){.sprid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.sprid{grid-template-columns:1fr;gap:10px}.sprid a{padding:18px 20px}}
 .lead{font-size:clamp(19px,1.7vw,22px);line-height:1.45;color:var(--soft);max-width:52ch}
 .small{font-size:15px;color:var(--soft)}
 input,select,textarea{font:inherit;color:var(--ink);background:var(--alt);border:1.5px solid transparent;border-radius:18px;padding:12px 18px;min-height:54px;width:100%;transition:border-color .15s,background .15s}
@@ -75,13 +77,13 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 8
 header .in{display:flex;align-items:center;gap:8px;padding:12px max(4vw,18px);max-width:none}
 .logo{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:21px;letter-spacing:-.03em;text-decoration:none;flex:none}
 header nav{display:flex;margin:0 auto}
-header nav a{text-decoration:none;font-size:16px;font-weight:500;padding:10px 14px;border-radius:999px;white-space:nowrap}
+header nav a{text-decoration:none;font-size:16px;font-weight:500;padding:10px 12px;border-radius:999px;white-space:nowrap}
 header nav a:hover{background:var(--alt)}
 header nav a.nakut{color:var(--red)}
 header nav a[aria-current]{background:var(--alt);font-weight:600}
 header button{min-height:44px;padding:8px 18px;font-size:16px;background:var(--alt);color:var(--ink)}
 #menu{display:none}
-@media(max-width:1000px){#lang{margin-left:auto}#menu{display:inline-flex;background:var(--ink);color:var(--bg)}
+@media(max-width:1100px){#lang{margin-left:auto}#menu{display:inline-flex;background:var(--ink);color:var(--bg)}
  header nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);padding:8px max(4vw,18px) 28px;flex-direction:column;box-shadow:0 30px 40px -20px rgb(0 0 0/.25)}
  header nav.open{display:flex}
  header nav a{font-size:27px;letter-spacing:-.025em;padding:13px 0;border-radius:0;border-bottom:1px solid var(--line)}
@@ -269,7 +271,7 @@ footer .small{grid-column:1/-1;max-width:none}
 <header><div class="in">
  <a class="logo" href="/" aria-label="Nötkompassen, till startsidan"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="var(--sun)"/><path d="M20 6 25 20 20 34 15 20Z" fill="#1f1a14"/><path d="M20 6 25 20H15Z" fill="#fff"/></svg><span>Nötkompassen</span></a>
  <nav id="nav" aria-label="Huvudmeny">
-  <a href="/platser/">Platser</a><a href="/akut/" class="nakut">Akut</a><a href="/uppropet/">Nötuppropet</a><a href="/allergi/">Om allergin</a><a href="/forskning/" aria-current="page">Forskning</a><a href="/resor/">Restips</a><a href="/appar/">Appar</a>
+  <a href="/platser/">Platser</a><a href="/akut/" class="nakut">Akut</a><a href="/uppropet/">Nötuppropet</a><a href="/#sprid">Sprid</a><a href="/allergi/">Om allergin</a><a href="/forskning/" aria-current="page">Forskning</a><a href="/resor/">Restips</a><a href="/appar/">Appar</a>
  </nav>
  <button type="button" id="menu" style="margin-left:auto" aria-expanded="false" aria-controls="nav">Meny</button>
 </div></header>

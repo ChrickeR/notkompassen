@@ -313,6 +313,7 @@ const visaSida = start => {
 };
 // Cronitor räknar bara riktiga sidladdningar, så byten mellan #-sidor skickas härifrån
 const spara = namn => { if (typeof window.cronitor === 'function') window.cronitor('track', namn); };
+$('nav').addEventListener('click', () => meny(false));
 addEventListener('hashchange', () => { visaSida(); spara('Pageview'); });
 document.querySelector('footer').addEventListener('click', e => {
   const m = e.target.closest('a')?.getAttribute('href').match(/^([a-z]+)\/$/);
