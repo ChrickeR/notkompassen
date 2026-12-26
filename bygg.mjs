@@ -18,7 +18,7 @@ const sidor = {
   jul: ['Nötallergi i jul och nyår: det här ska du se upp med', 'Knäck, ischoklad, lussebullar, glögg och nyårsbuffén. Så undviker du nötter, mandel och jordnötter i jul.'],
   uppropet: ['Nötuppropet: inlägg om nötallergi att dela', 'Varma, roliga och allvarliga texter om nötallergi att dela på LinkedIn, Facebook och Instagram.'],
   anhorig: ['Känner du någon med nötallergi? Så hjälper du till', 'Till vänner, familj och kollegor: vad du kan fråga, säga och göra, och hur du hjälper till vid en allergisk reaktion.'],
-  myter: ['Nötallergi: myt eller fakta?', 'Räcker det att plocka bort nötterna? Är lukten farlig? Åtta vanliga myter om nötallergi och vad källorna säger.'],
+  myter: ['Nötallergi: myt eller fakta?', 'Räcker det att plocka bort nötterna? Hjälper handsprit? Åtta vanliga myter om nötallergi och vad källorna säger.'],
   blad: ['Nötallergi: blad att skriva ut till förskola, restaurang och jobb', 'Gratis A4-blad om nötallergi för förskola och skola, restaurang, kalas, barnvakt och jobbet, samt en dekal med QR-kod.'],
   arshjul: ['Nötåret: nötfällor månad för månad', 'Semlor, påskägg, studentbuffé, glass, skolstart, halloween och jul. Det här kan du som har nötallergi se upp med under året.'],
 };
