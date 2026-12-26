@@ -39,6 +39,70 @@ Vill du också kunna? Stegen finns här: https://notkompassen.troi.se/akut/
 Tagga någon som alltid ser till att alla kan vara med.
 
 #nötuppropet #nötallergi`],
+['Skålen på bordet', `En skål jordnötter kan bli en tidig kväll för någon annan.
+
+Själva skålen gör inget väsen av sig. Men alla tar en näve, och sedan tar händerna i glas, stolar och dörrhandtag. Då går den som är allergisk hem, ofta utan att säga varför.
+
+Det fina är hur lite som behövs:
+
+🍿 Bion: popcorn är redan filmens bästa vän.
+🍸 Baren: ställ fram oliver, chips eller saltkringlor.
+🙏 Bussen eller tåget: om någon ber dig stänga påsen är det inte kinkighet. Det är en stor fråga i få ord.
+🏥 Väntrummet: låt automaten vara fri från jordnötter, särskilt på vårdcentraler och sjukhus.
+
+Ingen saknar jordnötterna. Men någon får stanna hela kvällen.
+
+Tack för visad hänsyn! ❤️
+
+https://notkompassen.troi.se
+
+#nötuppropet #nötallergi`],
+['Bion och baren', `Rollista för en lyckad biokväll:
+
+🍿 Popcorn, i huvudrollen
+🥤 Läsk, i en bärande biroll
+🍬 Lösgodis utan nötter, som komisk sidekick
+🥜 Jordnötter, bortklippta i redigeringen
+
+I en biosalong sitter vi tätt, i mörker, i två timmar. För den som är allergisk är det svårt att följa handlingen när grannen har en påse jordnötter.
+
+Samma sak i baren. Byt skålen mot oliver, chips eller saltkringlor, så kan fler stanna på en till.
+
+Tack till alla biografer och barer som redan har tänkt på det. Känner du till någon? Tipsa i kommentarerna!
+
+https://notkompassen.troi.se
+
+#nötuppropet #nötallergi`],
+['Stäng påsen', `”Ursäkta, skulle du kunna stänga påsen?”
+
+Det är en kort mening. Jag har ofta övat på den i tio minuter innan jag vågar säga den.
+
+Jag vill inte vara till besvär. Jag är allergisk mot jordnötter, vi sitter nära varandra och jag kan inte bara kliva av.
+
+De flesta svarar: ”Självklart!” Några tvättar händerna också. Ni anar inte hur glad jag blir. Resten av resan kan jag titta ut genom fönstret i stället för på din påse.
+
+Så till dig som stängde påsen: tack för visad hänsyn. Du gjorde min dag. ❤️
+
+https://notkompassen.troi.se
+
+#nötuppropet #nötallergi`],
+['Väntrummet', `Saker man kan vänta sig i ett väntrum:
+
+📰 En tidning från 2019
+🪴 En växt som har sett bättre dagar
+🥜 En automat med jordnötter?
+
+Den sista går lätt att byta ut. På en vårdcentral eller ett sjukhus sitter ju ofta de som är allergiska, och ibland är det därför de är där.
+
+Så här kommer en vänlig önskan till er som fyller på automaterna: välj något utan jordnötter och nötter. Frukt, kex och chips utan nötter gör också jobbet.
+
+Jobbar du på ett ställe med väntrum? Ställ frågan på nästa möte. Det kan vara dagens enklaste beslut.
+
+Tack för visad hänsyn!
+
+https://notkompassen.troi.se
+
+#nötuppropet #nötallergi`],
 ['Med glimten i ögat', `LEDIG TJÄNST: Snacksansvarig
 
 Vi söker dig som vill göra nästa fest till en succé för alla, även för oss med nötallergi.
@@ -173,6 +237,70 @@ Want to learn too? The steps are here: https://notkompassen.troi.se/#akut
 Tag someone who always makes sure everyone can join in.
 
 #nutallergy #foodallergy`],
+['The bowl on the table', `A bowl of peanuts can mean an early night for someone else.
+
+The bowl itself makes no fuss. But everyone takes a handful, and then those hands touch glasses, chairs and door handles. So the person with the allergy goes home, often without saying why.
+
+The lovely part is how little it takes:
+
+🍿 The cinema: popcorn is already a film’s best friend.
+🍸 The bar: put out olives, crisps or pretzels.
+🙏 The bus or train: if someone asks you to close the bag, they’re not being fussy. It’s a big question in few words.
+🏥 The waiting room: keep the vending machine free from peanuts, especially in clinics and hospitals.
+
+Nobody misses the peanuts. But someone gets to stay all evening.
+
+Thank you for being considerate! ❤️
+
+https://notkompassen.troi.se
+
+#nutallergy #foodallergy`],
+['Cinema and bar', `Cast list for a great night at the cinema:
+
+🍿 Popcorn, in the leading role
+🥤 A soft drink, in strong support
+🍬 Nut-free sweets, as the comic sidekick
+🥜 Peanuts, left on the cutting room floor
+
+In a cinema we sit close together, in the dark, for two hours. With a peanut allergy it’s hard to follow the plot when your neighbour has a bag of them.
+
+Same thing in the bar. Swap the bowl for olives, crisps or pretzels, and more of us can stay for another.
+
+Thank you to every cinema and bar that already thought of it. Know one? Put it in the comments!
+
+https://notkompassen.troi.se
+
+#nutallergy #foodallergy`],
+['Close the bag', `“Excuse me, could you close the bag?”
+
+It’s a short sentence. I’ve often rehearsed it for ten minutes before I dare say it.
+
+I don’t want to be a bother. I’m allergic to peanuts, we’re sitting close together and I can’t just get off.
+
+Most people say: “Of course!” Some wash their hands too. You have no idea how happy that makes me. I get to spend the rest of the trip looking out of the window instead of at your bag.
+
+So to you who closed the bag: thank you for being considerate. You made my day. ❤️
+
+https://notkompassen.troi.se
+
+#nutallergy #foodallergy`],
+['The waiting room', `Things to expect in a waiting room:
+
+📰 A magazine from 2019
+🪴 A plant that has seen better days
+🥜 A vending machine with peanuts?
+
+The last one is easy to swap. People with allergies often sit in clinics and hospitals, and sometimes the allergy is why they’re there.
+
+So here’s a friendly wish to everyone who fills the machines: choose something without peanuts and nuts. Fruit, and nut-free biscuits and crisps, do the job too.
+
+Do you work somewhere with a waiting room? Bring it up at the next meeting. It may be the easiest decision of the day.
+
+Thank you for being considerate!
+
+https://notkompassen.troi.se
+
+#nutallergy #foodallergy`],
 ['With a wink', `JOB OPENING: Head of Snacks
 
 We’re looking for someone to make the next party a hit for everyone, including those of us with a nut allergy.
@@ -271,6 +399,6 @@ https://notkompassen.troi.se
 ]};
 // Text på bilden till varje inlägg, i samma ordning som inläggen ovan.
 window.BILD = {
-sv: ['Jag har läst fler innehållsförteckningar än romaner.', '”Kan jag äta den här?” Bästa svaret är ja.', 'Min nya talang: snacks som alla kan äta.', 'Ledig tjänst: Snacksansvarig', 'Bruksanvisning till din vän med nötallergi: fråga, kolla, krama.', '”Du har så fina ögon. Vad åt du till lunch?”', 'Nycklar. Mobil. Två adrenalinpennor.', 'Fredagsfika: en thriller i tre akter.', 'Årets enklaste nyårslöfte: Jag frågar innan jag bjuder.', '”Jag kollade, den är nötfri.”'],
-en: ['I’ve read more ingredient lists than novels.', '“Can I eat this one?” The best answer is yes.', 'My new talent: snacks everyone can eat.', 'Job opening: Head of Snacks', 'User manual for your friend with a nut allergy: ask, check, hug.', '“You have beautiful eyes. What did you have for lunch?”', 'Keys. Phone. Two adrenaline pens.', 'Friday cake: a thriller in three acts.', 'The easiest New Year’s resolution: I ask before I serve.', '“I checked, it’s nut-free.”'],
+sv: ['Jag har läst fler innehållsförteckningar än romaner.', '”Kan jag äta den här?” Bästa svaret är ja.', 'Min nya talang: snacks som alla kan äta.', 'En skål jordnötter kan bli en tidig kväll för någon annan.', 'Popcorn i huvudrollen. Jordnötterna är bortklippta.', '”Ursäkta, skulle du kunna stänga påsen?” Tack för att du gjorde det.', 'Väntrum är till för alla. Fyll automaten med något utan jordnötter.', 'Ledig tjänst: Snacksansvarig', 'Bruksanvisning till din vän med nötallergi: fråga, kolla, krama.', '”Du har så fina ögon. Vad åt du till lunch?”', 'Nycklar. Mobil. Två adrenalinpennor.', 'Fredagsfika: en thriller i tre akter.', 'Årets enklaste nyårslöfte: Jag frågar innan jag bjuder.', '”Jag kollade, den är nötfri.”'],
+en: ['I’ve read more ingredient lists than novels.', '“Can I eat this one?” The best answer is yes.', 'My new talent: snacks everyone can eat.', 'A bowl of peanuts can mean an early night for someone else.', 'Popcorn in the leading role. Peanuts left on the cutting room floor.', '“Excuse me, could you close the bag?” Thank you for doing it.', 'Waiting rooms are for everyone. Fill the machine with something peanut-free.', 'Job opening: Head of Snacks', 'User manual for your friend with a nut allergy: ask, check, hug.', '“You have beautiful eyes. What did you have for lunch?”', 'Keys. Phone. Two adrenaline pens.', 'Friday cake: a thriller in three acts.', 'The easiest New Year’s resolution: I ask before I serve.', '“I checked, it’s nut-free.”'],
 };
