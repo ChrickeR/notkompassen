@@ -80,14 +80,20 @@ header nav{display:flex;margin:0 auto}
 header nav a{text-decoration:none;font-size:16px;font-weight:500;padding:10px 12px;border-radius:999px;white-space:nowrap}
 header nav a:hover{background:var(--alt)}
 header nav a.nakut{color:var(--red)}
+.sub{position:relative}.sub summary{list-style:none;cursor:pointer;font-size:16px;font-weight:500;padding:10px 12px;border-radius:999px;white-space:nowrap}.sub summary::-webkit-details-marker{display:none}
+.sub summary::after{content:"";display:inline-block;width:7px;height:7px;margin:0 2px 3px 8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}.sub summary:hover,.sub[open] summary{background:var(--alt)}
+.sub>div{position:absolute;top:calc(100% + 8px);left:0;display:flex;flex-direction:column;min-width:260px;padding:10px;background:var(--bg);border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 48px -20px rgb(0 0 0/.35)}
+#bilder{scroll-margin-top:110px}body:has(#nav.open) #julpop{display:none!important}
 header nav a[aria-current]{background:var(--alt);font-weight:600}
 header button{min-height:44px;padding:8px 18px;font-size:16px;background:var(--alt);color:var(--ink)}
 #menu{display:none}
 @media(max-width:1100px){#lang{margin-left:auto}#menu{display:inline-flex;background:var(--ink);color:var(--bg)}
  header nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);padding:8px max(4vw,18px) 28px;flex-direction:column;box-shadow:0 30px 40px -20px rgb(0 0 0/.25)}
- header nav.open{display:flex}
+ header nav.open{display:flex;max-height:calc(100dvh - 74px);overflow-y:auto}
  header nav a{font-size:27px;letter-spacing:-.025em;padding:13px 0;border-radius:0;border-bottom:1px solid var(--line)}
- header nav a[aria-current],header nav a:hover{background:none}}
+ header nav a[aria-current],header nav a:hover{background:none}
+ .sub{border-bottom:1px solid var(--line);padding-bottom:12px}.sub summary,.sub summary:hover,.sub[open] summary{font-size:27px;letter-spacing:-.025em;padding:13px 0;background:none}
+ .sub>div{position:static;border:0;box-shadow:none;padding:0 0 0 16px}.sub a{font-size:19px;letter-spacing:0;padding:10px 0;border:0}}
 @media(max-width:400px){header .logo{font-size:18px;gap:7px}header button{padding:8px 13px}}
 
 /* startsida */
@@ -271,7 +277,9 @@ footer .small{grid-column:1/-1;max-width:none}
 <header><div class="in">
  <a class="logo" href="/" aria-label="Nötkompassen, till startsidan"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="var(--sun)"/><path d="M20 6 25 20 20 34 15 20Z" fill="#1f1a14"/><path d="M20 6 25 20H15Z" fill="#fff"/></svg><span>Nötkompassen</span></a>
  <nav id="nav" aria-label="Huvudmeny">
-  <a href="/platser/">Platser</a><a href="/akut/" class="nakut">Akut</a><a href="/uppropet/">Nötuppropet</a><a href="/#sprid">Sprid</a><a href="/allergi/">Om allergin</a><a href="/forskning/">Forskning</a><a href="/resor/">Restips</a><a href="/appar/">Appar</a>
+  <a href="/platser/">Platser</a><a href="/akut/" class="nakut">Akut</a><a href="/uppropet/">Nötuppropet</a><details class="sub" id="sub"><summary>Sprid</summary><div>
+   <a href="/blad/">Blad att skriva ut</a><a href="/anhorig/">För vänner och familj</a><a href="/myter/" aria-current="page">Myt eller fakta?</a><a href="/#bilder">Bilder till dina inlägg</a><a href="/blad/#bdekal">Dekal till restaurangen</a><a href="/arshjul/">Nötåret</a>
+  </div></details><a href="/allergi/">Om allergin</a><a href="/forskning/">Forskning</a><a href="/resor/">Restips</a><a href="/appar/">Appar</a>
  </nav>
  <button type="button" id="menu" style="margin-left:auto" aria-expanded="false" aria-controls="nav">Meny</button>
 </div></header>
@@ -290,6 +298,6 @@ footer .small{grid-column:1/-1;max-width:none}
  <nav aria-label="Sidfot"><a href="/akut/">Akut</a><a href="/allergi/">Om allergin</a><a href="/myter/">Myt eller fakta?</a><a href="/arshjul/">Nötåret</a><a href="/forskning/">Forskning</a><a href="/resor/">Restips</a><a href="/appar/">Appar och webbsidor</a><a href="/#integritet">Integritet</a></nav>
  <p class="small">Uppgifterna kommer från ställena själva och från gäster, och kan ändras. Fråga alltid på plats innan du äter.</p>
 </div></footer>
-<script>const m=document.getElementById('menu'),n=document.getElementById('nav');m.onclick=()=>m.setAttribute('aria-expanded',n.classList.toggle('open'))</script>
+<script>const m=document.getElementById('menu'),n=document.getElementById('nav'),u=document.getElementById('sub');m.onclick=()=>m.setAttribute('aria-expanded',u.open=n.classList.toggle('open'));onclick=e=>{if(!e.target.closest('#nav,#menu'))u.open=false}</script>
 </body>
 </html>

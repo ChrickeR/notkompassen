@@ -81,14 +81,20 @@ header nav{display:flex;margin:0 auto}
 header nav a{text-decoration:none;font-size:16px;font-weight:500;padding:10px 12px;border-radius:999px;white-space:nowrap}
 header nav a:hover{background:var(--alt)}
 header nav a.nakut{color:var(--red)}
+.sub{position:relative}.sub summary{list-style:none;cursor:pointer;font-size:16px;font-weight:500;padding:10px 12px;border-radius:999px;white-space:nowrap}.sub summary::-webkit-details-marker{display:none}
+.sub summary::after{content:"";display:inline-block;width:7px;height:7px;margin:0 2px 3px 8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}.sub summary:hover,.sub[open] summary{background:var(--alt)}
+.sub>div{position:absolute;top:calc(100% + 8px);left:0;display:flex;flex-direction:column;min-width:260px;padding:10px;background:var(--bg);border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 48px -20px rgb(0 0 0/.35)}
+#bilder{scroll-margin-top:110px}body:has(#nav.open) #julpop{display:none!important}
 header nav a[aria-current]{background:var(--alt);font-weight:600}
 header button{min-height:44px;padding:8px 18px;font-size:16px;background:var(--alt);color:var(--ink)}
 #menu{display:none}
 @media(max-width:1100px){#lang{margin-left:auto}#menu{display:inline-flex;background:var(--ink);color:var(--bg)}
  header nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);padding:8px max(4vw,18px) 28px;flex-direction:column;box-shadow:0 30px 40px -20px rgb(0 0 0/.25)}
- header nav.open{display:flex}
+ header nav.open{display:flex;max-height:calc(100dvh - 74px);overflow-y:auto}
  header nav a{font-size:27px;letter-spacing:-.025em;padding:13px 0;border-radius:0;border-bottom:1px solid var(--line)}
- header nav a[aria-current],header nav a:hover{background:none}}
+ header nav a[aria-current],header nav a:hover{background:none}
+ .sub{border-bottom:1px solid var(--line);padding-bottom:12px}.sub summary,.sub summary:hover,.sub[open] summary{font-size:27px;letter-spacing:-.025em;padding:13px 0;background:none}
+ .sub>div{position:static;border:0;box-shadow:none;padding:0 0 0 16px}.sub a{font-size:19px;letter-spacing:0;padding:10px 0;border:0}}
 @media(max-width:400px){header .logo{font-size:18px;gap:7px}header button{padding:8px 13px}}
 
 /* startsida */
@@ -272,7 +278,9 @@ footer .small{grid-column:1/-1;max-width:none}
 <header><div class="in">
  <a class="logo" href="#hem" aria-label="Nötkompassen, till startsidan"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="var(--sun)"/><path d="M20 6 25 20 20 34 15 20Z" fill="#1f1a14"/><path d="M20 6 25 20H15Z" fill="#fff"/></svg><span>Nötkompassen</span></a>
  <nav id="nav" aria-label="Huvudmeny">
-  <a href="#platser">Platser</a><a href="#akut" class="nakut">Akut</a><a href="#uppropet">Nötuppropet</a><a href="#sprid">Sprid</a><a href="#allergi">Om allergin</a><a href="#forskning">Forskning</a><a href="#resor">Restips</a><a href="#appar">Appar</a>
+  <a href="#platser">Platser</a><a href="#akut" class="nakut">Akut</a><a href="#uppropet">Nötuppropet</a><details class="sub" id="sub"><summary>Sprid</summary><div>
+   <a href="#blad">Blad att skriva ut</a><a href="#anhorig">För vänner och familj</a><a href="#myter">Myt eller fakta?</a><a href="#bilder">Bilder till dina inlägg</a><a href="#bdekal">Dekal till restaurangen</a><a href="#arshjul">Nötåret</a>
+  </div></details><a href="#allergi">Om allergin</a><a href="#forskning">Forskning</a><a href="#resor">Restips</a><a href="#appar">Appar</a>
  </nav>
  <button type="button" id="lang" lang="en">English</button>
  <button type="button" id="menu" aria-expanded="false" aria-controls="nav">Meny</button>
@@ -299,7 +307,7 @@ footer .small{grid-column:1/-1;max-width:none}
    <a href="#blad"><h3>Blad att skriva ut</h3><p>Till förskolan, restaurangen, kalaset och jobbet.</p></a>
    <a href="#anhorig"><h3>Känner du någon med nötallergi?</h3><p>Så hjälper du till, utan att det blir krångligt.</p></a>
    <a href="#myter"><h3>Myt eller fakta?</h3><p>Åtta påståenden, med källa. Ladda ner och dela.</p></a>
-   <a href="#uppropet"><h3>Bilder till dina inlägg</h3><p>Välj en text och få en färdig bild för flöde eller story.</p></a>
+   <a href="#bilder"><h3>Bilder till dina inlägg</h3><p>Välj en text och få en färdig bild för flöde eller story.</p></a>
    <a href="#bdekal"><h3>Dekal till restaurangen</h3><p>”Nötallergi? Fråga oss.” Med QR-kod, fyra på ett A4.</p></a>
    <a href="#arshjul"><h3>Nötåret</h3><p>Semlor, påsk, halloween och jul: när nötterna dyker upp.</p></a>
   </div>
@@ -393,7 +401,7 @@ footer .small{grid-column:1/-1;max-width:none}
  </div>
 </div>
 <div class="in bild js">
- <div><h2>En bild till inlägget</h2>
+ <div><h2 id="bilder">En bild till inlägget</h2>
   <p class="big">Instagram vill ha en bild. Skriv en kort mening, välj format och ladda ner.</p>
   <label for="bTxt">Text på bilden</label>
   <textarea id="bTxt" maxlength="140" rows="3"></textarea>
@@ -627,7 +635,7 @@ footer .small{grid-column:1/-1;max-width:none}
 <script src="data.js?v=1b755ea7"></script>
 <script src="en.js?v=0f6c7c54"></script>
 <script src="upprop.js?v=20ea8ef9"></script>
-<script src="app.js?v=529b08aa"></script>
+<script src="app.js?v=e7e33d73"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

@@ -299,6 +299,7 @@ const titel = () => {
 };
 const meny = open => {
   $('nav').classList.toggle('open', open);
+  $('sub').open = open; // på mobilen ska alla rader synas direkt
   $('menu').setAttribute('aria-expanded', open);
 };
 const visaSida = start => {
@@ -313,7 +314,7 @@ const visaSida = start => {
 };
 // Cronitor räknar bara riktiga sidladdningar, så byten mellan #-sidor skickas härifrån
 const spara = namn => { if (typeof window.cronitor === 'function') window.cronitor('track', namn); };
-$('nav').addEventListener('click', () => meny(false));
+document.addEventListener('click', e => { if (e.target.closest('#nav a')) meny(false); else if (!e.target.closest('#nav,#menu')) $('sub').open = false; });
 addEventListener('hashchange', () => { visaSida(); spara('Pageview'); });
 document.querySelector('footer').addEventListener('click', e => {
   const m = e.target.closest('a')?.getAttribute('href').match(/^([a-z]+)\/$/);

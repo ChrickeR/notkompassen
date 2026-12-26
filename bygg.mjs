@@ -39,7 +39,7 @@ const sektion = id => {
 };
 const hem = {}; // ankare inne i ett avsnitt -> avsnittets sida
 for (const id in sidor) for (const m of sektion(id).matchAll(/ id="([^"]+)"/g)) hem[m[1]] = id;
-const lankar = s => s.replace(/href="#([a-z]+)"/g, (_, x) => x === 'hem' ? 'href="/"' : sidor[x] ? `href="/${x}/"` : hem[x] ? `href="/${hem[x]}/#${x}"` : `href="/#${x}"`)
+const lankar = s => s.replace(/href="#([a-z]+)"/g, (_, x) => x === 'hem' ? 'href="/"' : x === 'bilder' ? 'href="/#bilder"' : sidor[x] ? `href="/${x}/"` : hem[x] ? `href="/${hem[x]}/#${x}"` : `href="/#${x}"`)
   .replace(/href="([a-z]+)\/"/g, 'href="/$1/"').replace(/href="(favicon\.svg|apple-touch-icon\.png)"/g, 'href="/$1"');
 
 const huvud = index.slice(0, index.indexOf('<body>')), body = index.slice(index.indexOf('<body>'), index.indexOf('<section class="page"'));
@@ -69,7 +69,7 @@ for (const [id, [titel, text]] of Object.entries(sidor)) {
   const b = body.replace(/ *<button[^>]*id="lang"[\s\S]*?<\/button>\n?/, '').replace('id="menu"', 'id="menu" style="margin-left:auto"').replace(`href="#${id}"`, `href="#${id}" aria-current="page"`);
   fs.mkdirSync(id, { recursive: true });
   fs.writeFileSync(`${id}/index.html`, lankar(h + b + s + '\n</main>\n' + fot) + `
-<script>const m=document.getElementById('menu'),n=document.getElementById('nav');m.onclick=()=>m.setAttribute('aria-expanded',n.classList.toggle('open'))</script>
+<script>const m=document.getElementById('menu'),n=document.getElementById('nav'),u=document.getElementById('sub');m.onclick=()=>m.setAttribute('aria-expanded',u.open=n.classList.toggle('open'));onclick=e=>{if(!e.target.closest('#nav,#menu'))u.open=false}</script>
 </body>
 </html>
 `);
