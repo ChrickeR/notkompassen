@@ -20,7 +20,7 @@ const sidor = {
   anhorig: ['Känner du någon med nötallergi? Så hjälper du till', 'Till vänner, familj och kollegor: vad du kan fråga, säga och göra, och hur du hjälper till vid en allergisk reaktion.'],
   myter: ['Nötallergi: myt eller fakta?', 'Räcker det att plocka bort nötterna? Hjälper handsprit? Åtta vanliga myter om nötallergi och vad källorna säger.'],
   blad: ['Nötallergi: blad att skriva ut till förskola, restaurang och jobb', 'Gratis A4-blad om nötallergi för förskola och skola, restaurang, kalas, barnvakt och jobbet, samt en dekal med QR-kod.'],
-  arshjul: ['Nötåret: nötfällor månad för månad', 'Semlor, påskägg, studentbuffé, glass, skolstart, halloween och jul. Det här kan du som har nötallergi se upp med under året.'],
+  arshjul: ['Nötåret: nötfällor månad för månad', 'Semlor, alla hjärtans dag, påskägg, studentbuffé, glass, skolstart, halloween och jul. Det här kan du som har nötallergi se upp med under året.'],
 };
 const NIVA = { 3: 'Nötfritt', 2: 'Nötfri meny', 1: 'Hjälpsamma' };
 const lista = () => {

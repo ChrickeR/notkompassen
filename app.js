@@ -333,6 +333,7 @@ const paskdag = y => { // Påskdagen enligt den gregorianska kalendern
 };
 const fran = (d, n) => new Date(+d + n * DAG);
 const sasonger = y => [
+  ['hjartan', new Date(y, 1, 10), new Date(y, 1, 14, 23), 'Inga nötpussar, tack', 'En puss kan räcka för en reaktion om den andra nyss har ätit nötter. Kolla chokladasken också.', '#hjartan'], // före semlan, så att den vinner när de krockar
   ['semla', fran(paskdag(y), -61), fran(paskdag(y), -47), 'Se upp med semlan', 'Semlor fylls oftast med mandelmassa. Fråga om det finns en utan mandel.', '#arshjul'],
   ['pask', fran(paskdag(y), -14), fran(paskdag(y), 1), 'Kika i påskägget', 'Praliner, nougat och marsipan ligger ofta blandat. Läs på varje bit innan någon smakar.', '#pask'],
   ['student', new Date(y, 4, 20), new Date(y, 5, 15, 23), 'Dags för mottagning', 'Buffé, tårta och många kockar. Be värden spara förpackningarna.', '#student'],
