@@ -1,5 +1,6 @@
 // Ställen med uppgifter från 2025 eller senare. Kontrollerat december 2026.
-// Varje rad: [typ, ort, namn, nivå, vad källan säger (vår sammanfattning), när uppgiften gäller, källa, land om det inte är Sverige]
+// Varje rad: [typ, ort, namn, nivå, vad källan säger (vår sammanfattning), när uppgiften gäller, källa, land om det inte är Sverige,
+// besökartips: [förnamn, vad tipset gäller, dag det lades in]]. Skriv aldrig ut efternamn eller mejladress.
 // Källor med ett tredje värde är omdömen: värdet är vad gästen var allergisk mot.
 // Nivå 3 = nötfritt, 2 = nötfri meny eller nötfri mat på begäran, 1 = hjälpsamma men nötter förekommer.
 // "dec 2026" betyder ställets egen aktuella webbsida, läst i december 2026.
@@ -37,10 +38,18 @@ window.KALLOR = {
   dkB: ['omdöme på Spokin', 'https://www.spokin.com/nut-free-copenhagen-travel-guide-2', 'jordnötter'],
   dkC: ['omdöme på Spokin', 'https://www.spokin.com/nut-free-copenhagen-travel-guide-2', 'jordnötter, cashew, pistage, valnöt och pekannöt'],
   dkD: ['omdöme på Spokin', 'https://www.spokin.com/nut-free-copenhagen-travel-guide-2', 'nötter, inte jordnötter'],
+  espe: ['Espegards på ljugarn.se', 'https://ljugarn.se/ata/espegards-cafe-och-bageri/'], // inte espegards.se: den sidan länkar till kasinon
+  herm: ['Hermanos meny', 'https://hermanostacokiosk.gastrogate.com/meny-stigbergets-bar-2/'],
+  mila: ['Milanos meny', 'https://foodye.se/milano-lindesberg'],
+  c37: ['Café 37:an på Visit Lindesberg', 'https://www.visitlindesberg.se/ata--handla/ata/cafeer-och-konditorier/cafe-37an'],
   stora: ['Stora Bageriets webbplats', 'https://storabageriet.com/pages/faq'],
 };
 
 window.PLATSER = [
+  ['Kafé & bageri','Ljugarn, Gotland','Espegards',2,'Bagaren är själv nötallergisk, enligt gästen. Säg till om din allergi och fråga vad som är nötfritt just den dagen.','sommaren 2026','espe','Sverige',['Rebecka','jordnötter och andra nötter','2026-12-27']],
+  ['Restaurang','Göteborg','Hermanos Tacokiosk, Stigbergets Bar',2,'Salsa matcha görs på rostade pumpafrön i stället för jordnötter, så att jordnötter inte ska finnas i köket. Det berättade personalen, och det gäller även kiosken i Majorna. Menyn nämnde inga andra nötter.','dec 2026','herm','Sverige',['Lina','jordnötter','2026-12-27']],
+  ['Restaurang','Lindesberg','Milano pizzeria',1,'Menyn märker ut nötter och jordnötter för en del rätter, och de lämnas bort om man ber om det. Personalen är förstående. Jordnötter och pinjenötter finns i köket, så fråga om ren bänk och rena redskap.','dec 2026','mila','Sverige',['Kristina','jordnötter och andra nötter','2026-12-27']],
+  ['Kafé & bageri','Lindesberg','Café 37:an',1,'Menyn märker ut nötter och jordnötter för en del av fikat. Frågar du finns det andra bakverk och nygjorda mackor. Mandel, hasselnöt och andra baknötter finns i lokalen.','sep 2026','c37','Sverige',['Kristina','jordnötter och andra nötter','2026-12-27']],
   ['Kafé & bageri','Södertälje','Nyvaket Café & Bageri',2,'Helt nötfritt enligt en gäst med nötallergi, citerad på kaféets webbplats. Kaféet skriver inget eget om nötter, så fråga.','dec 2026','nyvaket'],
   ['Kafé & bageri','Göteborg','Dahls Bageri',1,'Flera tårtor är helt nötfria, till exempel jordgubbstårtan. Andra innehåller nötter, och bageriet hanterar allergener.','dec 2026','dahls'],
   ['Kafé & bageri','Göteborg','Social Trade',1,'Bakar till fester och möten, och kan göra nötfritt på beställning. Fråga om spår.','dec 2026','social'],

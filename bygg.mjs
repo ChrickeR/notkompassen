@@ -24,14 +24,14 @@ Tack för hjälpen!`;
 const sidor = {
   platser: ['Nötfria restauranger, kaféer och bagerier i Norden', 'Lista över ställen i Sverige, Norge, Danmark och Island som är nötfria eller bra på nötallergi, med källa och datum för varje uppgift.'],
   akut: ['Akut allergisk reaktion: så tar du adrenalinpennan', 'Steg för steg vid anafylaxi: EpiPen och Jext, när du ringer 112 och varför antihistamin och kortison inte räcker vid en svår reaktion.'],
-  allergi: ['Jordnötsallergi, nötallergi och vanliga korsallergier', 'Symtom, var nötter gömmer sig, hur du läser etiketter och vilka korsallergier som är vanliga: lupin, soja, cashew, pistage, valnöt och björkpollen. Plus typer av jordnötsallergi, hur många som har den och hur träning kan påverka.'],
+  allergi: ['Jordnötsallergi, nötallergi och vanliga korsallergier', 'Symtom, var nötter gömmer sig, hur du läser etiketter och vilka korsallergier som är vanliga: lupin, soja, cashew, pistage, valnöt och björkpollen. Plus luftburen allergi, typer av jordnötsallergi, hur många som har den och hur träning kan påverka.'],
   forskning: ['Forskning om jordnötsallergi 2025 och 2026', 'De senaste studierna om jordnötsallergi och behandling, kort förklarade på svenska.'],
   resor: ['Resa med nötallergi: packlista och allergikort', 'Packlista, råd för flyg och hotell och färdiga fraser om nötallergi på svenska, engelska, tyska, franska, spanska och italienska.'],
   appar: ['Appar för dig med nötallergi', 'Appar och webbsidor som skannar varor, översätter allergikort och hjälper dig att hitta säkra ställen.'],
   jul: ['Nötallergi i jul och nyår: det här ska du se upp med', 'Knäck, ischoklad, lussebullar, glögg och nyårsbuffén. Så undviker du nötter, mandel och jordnötter i jul.'],
   uppropet: ['Nötuppropet: inlägg om nötallergi att dela', 'Varma, roliga och allvarliga texter om nötallergi att dela på LinkedIn, Facebook och Instagram.'],
   anhorig: ['Känner du någon med nötallergi? Så hjälper du till', 'Till vänner, familj och kollegor: vad du kan fråga, säga och göra, och hur du hjälper till vid en allergisk reaktion.'],
-  myter: ['Nötallergi: myt eller fakta?', 'Räcker det att plocka bort nötterna? Hjälper handsprit? Nio vanliga myter om nötallergi och vad källorna säger.'],
+  myter: ['Nötallergi: myt eller fakta?', 'Räcker det att plocka bort nötterna? Hjälper handsprit? Finns luftburen allergi? Tio vanliga myter om nötallergi och vad källorna säger.'],
   blad: ['Nötallergi: blad att skriva ut till förskola, restaurang och jobb', 'Gratis A4-blad om nötallergi för förskola och skola, restaurang, kalas, barnvakt och jobbet, samt en dekal med QR-kod.'],
   fraga: ['Mejl till restaurang eller bageri om nötallergi', 'Ett färdigt mejl att skicka till restaurangen, bageriet eller hotellet om du är allergisk mot jordnötter eller nötter.'],
   handla: ['Kan innehålla spår av nötter: vad märkningen betyder', 'Vad ”kan innehålla spår av” betyder, var du ser återkallade varor och vad du gör om du misstänker att något är felmärkt.'],
@@ -42,9 +42,9 @@ const NIVA = { 3: 'Nötfritt', 2: 'Nötfri meny', 1: 'Hjälpsamma' };
 const lista = () => {
   const land = {};
   for (const p of w.PLATSER) (land[p[7] || 'Sverige'] ??= []).push(p);
-  return Object.entries(land).map(([l, ps]) => `<h2 class="sek">${l}</h2><div class="list">${ps.map(([typ, ort, namn, n, text, nar, k]) => {
+  return Object.entries(land).map(([l, ps]) => `<h2 class="sek">${l}</h2><div class="list">${ps.map(([typ, ort, namn, n, text, nar, k, , tips]) => {
     const [kn, ku, gast] = w.KALLOR[k];
-    return `<article class="card"><div class="top"><span class="pill p${n}">${NIVA[n]}</span><span>${esc(ort)}</span></div><h3>${esc(namn)}</h3><span class="small">${typ}</span><p>${esc(text)}</p><div class="src">${gast ? `Gästen är allergisk mot ${esc(gast)}.<br>` : ''}Uppgift från ${nar} · <a href="${esc(ku)}" rel="noopener">${esc(kn)}</a></div></article>`;
+    return `<article class="card"><div class="top"><span class="pill p${n}">${NIVA[n]}</span><span>${esc(ort)}</span></div><h3>${esc(namn)}</h3><span class="small">${typ}</span><p>${esc(text)}</p><div class="src">${tips ? `Tipset gäller ${esc(tips[1])}.<br>Tips från ${esc(tips[0])}, besök ${nar}` : `${gast ? `Gästen är allergisk mot ${esc(gast)}.<br>` : ''}Uppgift från ${nar}`} · <a href="${esc(ku)}" rel="noopener">${esc(kn)}</a></div></article>`;
   }).join('')}</div>`).join('');
 };
 
