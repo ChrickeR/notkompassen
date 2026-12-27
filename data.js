@@ -38,7 +38,7 @@ window.KALLOR = {
   dkB: ['omdöme på Spokin', 'https://www.spokin.com/nut-free-copenhagen-travel-guide-2', 'jordnötter'],
   dkC: ['omdöme på Spokin', 'https://www.spokin.com/nut-free-copenhagen-travel-guide-2', 'jordnötter, cashew, pistage, valnöt och pekannöt'],
   dkD: ['omdöme på Spokin', 'https://www.spokin.com/nut-free-copenhagen-travel-guide-2', 'nötter, inte jordnötter'],
-  espe: ['Espegards på ljugarn.se', 'https://ljugarn.se/ata/espegards-cafe-och-bageri/'], // inte espegards.se: den sidan länkar till kasinon
+  espe: ['Espegards på ljugarn.se', 'https://ljugarn.se/ata/espegards-cafe-och-bageri/'],
   herm: ['Hermanos meny', 'https://hermanostacokiosk.gastrogate.com/meny-stigbergets-bar-2/'],
   mila: ['Milanos meny', 'https://foodye.se/milano-lindesberg'],
   c37: ['Café 37:an på Visit Lindesberg', 'https://www.visitlindesberg.se/ata--handla/ata/cafeer-och-konditorier/cafe-37an'],
