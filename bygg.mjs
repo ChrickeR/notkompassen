@@ -4,7 +4,7 @@ import fs from 'fs';
 const BAS = 'https://notkompassen.troi.se/';
 const las = f => fs.readFileSync(f, 'utf8');
 const index = las('index.html'), app = las('app.js'), w = {};
-new Function('window', las('data.js') + las('upprop.js'))(w);
+new Function('window', las('data.js') + las('upprop.js') + las('lexikon.js'))(w);
 const { checks, phrases } = new Function(app.slice(app.indexOf('const checks'), app.indexOf('const niv')) + 'return { checks, phrases };')();
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -24,17 +24,18 @@ Tack för hjälpen!`;
 const sidor = {
   platser: ['Nötfria restauranger, kaféer och bagerier i Norden', 'Lista över ställen i Sverige, Norge, Danmark och Island som är nötfria eller bra på nötallergi, med källa och datum för varje uppgift.'],
   akut: ['Akut allergisk reaktion: så tar du adrenalinpennan', 'Steg för steg vid anafylaxi: EpiPen och Jext, när du ringer 112 och varför antihistamin och kortison inte räcker vid en svår reaktion.'],
-  allergi: ['Jordnötsallergi, nötallergi och vanliga korsallergier', 'Symtom, var nötter gömmer sig, hur du läser etiketter och vilka korsallergier som är vanliga: lupin, soja, cashew, pistage, valnöt och björkpollen.'],
+  allergi: ['Jordnötsallergi, nötallergi och vanliga korsallergier', 'Symtom, var nötter gömmer sig, hur du läser etiketter och vilka korsallergier som är vanliga: lupin, soja, cashew, pistage, valnöt och björkpollen. Plus typer av jordnötsallergi, hur många som har den och hur träning kan påverka.'],
   forskning: ['Forskning om jordnötsallergi 2025 och 2026', 'De senaste studierna om jordnötsallergi och behandling, kort förklarade på svenska.'],
   resor: ['Resa med nötallergi: packlista och allergikort', 'Packlista, råd för flyg och hotell och färdiga fraser om nötallergi på svenska, engelska, tyska, franska, spanska och italienska.'],
   appar: ['Appar för dig med nötallergi', 'Appar och webbsidor som skannar varor, översätter allergikort och hjälper dig att hitta säkra ställen.'],
   jul: ['Nötallergi i jul och nyår: det här ska du se upp med', 'Knäck, ischoklad, lussebullar, glögg och nyårsbuffén. Så undviker du nötter, mandel och jordnötter i jul.'],
   uppropet: ['Nötuppropet: inlägg om nötallergi att dela', 'Varma, roliga och allvarliga texter om nötallergi att dela på LinkedIn, Facebook och Instagram.'],
   anhorig: ['Känner du någon med nötallergi? Så hjälper du till', 'Till vänner, familj och kollegor: vad du kan fråga, säga och göra, och hur du hjälper till vid en allergisk reaktion.'],
-  myter: ['Nötallergi: myt eller fakta?', 'Räcker det att plocka bort nötterna? Hjälper handsprit? Åtta vanliga myter om nötallergi och vad källorna säger.'],
+  myter: ['Nötallergi: myt eller fakta?', 'Räcker det att plocka bort nötterna? Hjälper handsprit? Nio vanliga myter om nötallergi och vad källorna säger.'],
   blad: ['Nötallergi: blad att skriva ut till förskola, restaurang och jobb', 'Gratis A4-blad om nötallergi för förskola och skola, restaurang, kalas, barnvakt och jobbet, samt en dekal med QR-kod.'],
   fraga: ['Mejl till restaurang eller bageri om nötallergi', 'Ett färdigt mejl att skicka till restaurangen, bageriet eller hotellet om du är allergisk mot jordnötter eller nötter.'],
   handla: ['Kan innehålla spår av nötter: vad märkningen betyder', 'Vad ”kan innehålla spår av” betyder, var du ser återkallade varor och vad du gör om du misstänker att något är felmärkt.'],
+  lexikon: ['Nötlexikon: arakidolja, Queenslandnöt och andra namn på nötter', 'Vad heter jordnöt, mandel och andra nötter på svenska, norska, danska, finska, engelska och fler språk? Sök på namnet och se vad det är.'],
   arshjul: ['Nötåret: nötfällor månad för månad', 'Semlor, alla hjärtans dag, påskägg, studentbuffé, glass, skolstart, halloween och jul. Det här kan du som har nötallergi se upp med under året.'],
 };
 const NIVA = { 3: 'Nötfritt', 2: 'Nötfri meny', 1: 'Hjälpsamma' };
@@ -71,6 +72,8 @@ for (const [id, [titel, text]] of Object.entries(sidor)) {
   if (id === 'blad') s = s.replace(/<article class="ark([^"]*)" id="(\w+)" hidden>/g, '<article class="ark$1" id="$2">')
     .replace(/<p><button type="button" class="skrivut"[\s\S]*?<\/p>\s*<p class="small">[\s\S]*?<\/p>/, '<p><a class="btn" href="/#blad">Välj ett blad och skriv ut</a></p>');
   if (id === 'fraga') s = s.replace(/<form id="fForm">[\s\S]*?<\/form>/, () => `<p><a class="btn" href="/#fraga">Fyll i och skicka</a></p><h2 class="sek">Exempel</h2><p style="white-space:pre-line;max-width:62ch">${esc(exempel)}</p>`);
+  // Lexikonet fungerar även här: listan finns i sidan, och lexikon.js sköter sökningen
+  if (id === 'lexikon') s = s.replace('id="lxLista" data-raw>', () => 'id="lxLista">' + w.LEX.alla(false, true)).replace('id="lxKallor" data-raw>', () => 'id="lxKallor">' + w.LEX.kallista(false));
   // Det som kräver app.js (klassen js) finns bara i själva appen
   s = s.replace(/<(p|span|button|div) [^>]*class="(?:[^"]* )?js"[\s\S]*?<\/\1>/g, '');
   const ld = { '@context': 'https://schema.org', '@graph': [
@@ -85,7 +88,7 @@ for (const [id, [titel, text]] of Object.entries(sidor)) {
   const b = body.replace(/ *<button[^>]*id="lang"[\s\S]*?<\/button>\n?/, '').replace('id="menu"', 'id="menu" style="margin-left:auto"').replace(`href="#${id}"`, `href="#${id}" aria-current="page"`);
   fs.mkdirSync(id, { recursive: true });
   fs.writeFileSync(`${id}/index.html`, lankar(h + b + s + '\n</main>\n' + fot) + `
-<script>const m=document.getElementById('menu'),n=document.getElementById('nav'),u=document.querySelectorAll('.sub');m.onclick=()=>{const o=n.classList.toggle('open');m.setAttribute('aria-expanded',o);u.forEach(s=>s.open=o)};onclick=e=>{if(!e.target.closest('#menu')&&!n.classList.contains('open'))u.forEach(s=>{if(!s.contains(e.target))s.open=false})}</script>
+<script>const m=document.getElementById('menu'),n=document.getElementById('nav'),u=document.querySelectorAll('.sub');m.onclick=()=>{const o=n.classList.toggle('open');m.setAttribute('aria-expanded',o);u.forEach(s=>s.open=o)};onclick=e=>{if(!e.target.closest('#menu')&&!n.classList.contains('open'))u.forEach(s=>{if(!s.contains(e.target))s.open=false})}</script>${id === 'lexikon' ? `\n<script src="/${index.match(/lexikon\.js[^"]*/)[0]}"></script><script>LEX.start(() => false, true)</script>` : ''}
 </body>
 </html>
 `);

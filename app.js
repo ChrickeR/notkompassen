@@ -341,8 +341,10 @@ const setLang = l => {
   if (!fAndrad()) { $('fSpr').value = l; fRita(); }
   if (orord) uSet(); else { drawWho(); uSync(); bRita(); }
   $('uMsg').textContent = 'Texten kopieras när du väljer ett nätverk. Klistra in den om fältet är tomt.';
-  drawOrter(); drawChips(); stats(); draw();
+  drawOrter(); drawChips(); stats(); draw(); ritaLex();
 };
+// Nötlexikonet (lexikon.js) har egna texter på båda språken
+const ritaLex = window.LEX.start(() => lang === 'en', false);
 // Sidor: varje <section class="page"> har egen adress, t.ex. #platser
 const sidor = [...document.querySelectorAll('.page')];
 const titel = () => {

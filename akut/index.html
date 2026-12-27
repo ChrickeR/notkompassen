@@ -96,6 +96,20 @@ header button{min-height:44px;padding:8px 18px;font-size:16px;background:var(--a
  .sub>div{position:static;border:0;box-shadow:none;padding:0 0 0 16px}.sub a{font-size:19px;letter-spacing:0;padding:10px 0;border:0}}
 @media(max-width:400px){header .logo{font-size:18px;gap:7px}header button{padding:8px 13px}}
 
+/* nötlexikon */
+#lxForm{margin:28px 0 0;max-width:720px}#lxForm label{display:block;font-weight:600;margin-bottom:8px}.lxfalt{display:flex;gap:8px}#lxq{min-height:62px;font-size:19px;border-radius:22px}#lxRensa{min-height:62px}
+.lxund{color:var(--ink);font-weight:600}.lxhj{margin:0 0 -12px;color:var(--soft)}#lxAntal{margin:14px 0}#lxAntal:empty{display:none}#lxAntal:empty+.lxhj{margin-top:16px}#lxLista>.list{margin-top:28px}#lxLista .lead{margin:0 0 -4px}
+.card.lx{min-height:0;scroll-margin-top:100px}.card.lx h3{margin:0;padding-top:16px;hyphens:auto}.card.lx .lxl{margin:0;color:var(--soft)}.lx .lxt{background:var(--tint);border-radius:14px;padding:8px 14px}
+.lx dl{margin:10px 0 0;font-size:16px}.lx dl>div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;border-top:1px solid var(--line);padding:6px 0}.lx dt{color:var(--soft)}.lx dd{margin:0;font-weight:600;overflow-wrap:break-word}
+.lx summary{cursor:pointer;font-weight:600;font-size:16px;padding:10px 0;border-top:1px solid var(--line)}.card.lx .src{margin-top:auto;padding-top:14px}.lx .src a{overflow-wrap:break-word}
+.lxinfo{margin-top:clamp(40px,5vw,64px)}.lxinfo h2{margin-bottom:14px}.empty p{margin:0 auto;font-size:19px}
+.hopprad{display:flex;flex-wrap:wrap;gap:4px 24px;margin:18px 0 0;font-weight:600;max-width:none}.hopprad a{padding:6px 0}.tal h3{font-size:clamp(38px,4vw,52px);letter-spacing:-.045em;line-height:1}.tile.bred{grid-column:1/-1;min-height:0}.tile.bred p{max-width:60ch}#jordnoten{scroll-margin-top:20px}
+
+/* träning och allergi */
+#traning{scroll-margin-top:20px}.fors h3{margin-top:18px;font-size:26px}.fors b{margin-top:4px}.fors>div{flex-basis:min(100%,300px)}
+.tranrad{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;margin-top:28px;align-items:start}.viktigt{background:var(--tint)}#traning ul.clean{margin:12px 0}
+@media(max-width:860px){.tranrad{grid-template-columns:1fr}}
+
 /* fråga stället */
 #fForm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(20px,3vw,48px);margin-top:32px;align-items:start}
 .ffalt{display:grid;gap:8px}.ffalt label:not(:first-child){margin-top:10px}#fForm label{font-weight:600}
@@ -288,7 +302,7 @@ footer .small{grid-column:1/-1;max-width:none}
   <a href="/platser/">Platser</a><a href="/akut/" aria-current="page" class="nakut">Akut</a><a href="/uppropet/">Nötuppropet</a><details class="sub"><summary>Sprid</summary><div>
    <a href="/blad/">Blad att skriva ut</a><a href="/anhorig/">För vänner och familj</a><a href="/myter/">Myt eller fakta?</a><a href="/#bilder">Bilder till dina inlägg</a><a href="/blad/#bdekal">Dekal till restaurangen</a><a href="/arshjul/">Nötåret</a>
   </div></details><a href="/allergi/">Om allergin</a><a href="/forskning/">Forskning</a><a href="/resor/">Restips</a><details class="sub"><summary>Verktyg</summary><div>
-   <a href="/fraga/">Fråga stället</a><a href="/handla/">Handla tryggt</a><a href="/appar/">Appar och webbsidor</a>
+   <a href="/fraga/">Fråga stället</a><a href="/handla/">Handla tryggt</a><a href="/lexikon/">Nötlexikon</a><a href="/appar/">Appar och webbsidor</a>
   </div></details>
  </nav>
  <button type="button" id="menu" style="margin-left:auto" aria-expanded="false" aria-controls="nav">Meny</button>
@@ -326,8 +340,9 @@ footer .small{grid-column:1/-1;max-width:none}
 <footer><div class="in">
  <div><a class="logo" href="/"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="var(--sun)"/><path d="M20 6 25 20 20 34 15 20Z" fill="#1f1a14"/><path d="M20 6 25 20H15Z" fill="#fff"/></svg><span>Nötkompassen</span></a><p>En guide för dig som är allergisk mot jordnötter och nötter.</p><p class="mejl">Är något fel, saknas något eller vill du tipsa oss? Mejla <a href="mailto:notkompassen@troi.se" data-raw>notkompassen@troi.se</a></p></div>
  <nav aria-label="Sidfot"><a href="/platser/">Platser</a><a href="/#tipsa">Lägg till ställe</a><a href="/fraga/">Fråga stället</a><a href="/uppropet/">Nötuppropet</a><a href="/anhorig/">För vänner och familj</a><a href="/blad/">Blad att skriva ut</a></nav>
- <nav aria-label="Sidfot"><a href="/akut/">Akut</a><a href="/allergi/">Om allergin</a><a href="/handla/">Handla tryggt</a><a href="/myter/">Myt eller fakta?</a><a href="/arshjul/">Nötåret</a><a href="/forskning/">Forskning</a><a href="/resor/">Restips</a><a href="/appar/">Appar och webbsidor</a><a href="/#integritet">Integritet</a></nav>
+ <nav aria-label="Sidfot"><a href="/akut/">Akut</a><a href="/allergi/">Om allergin</a><a href="/handla/">Handla tryggt</a><a href="/lexikon/">Nötlexikon</a><a href="/myter/">Myt eller fakta?</a><a href="/arshjul/">Nötåret</a><a href="/forskning/">Forskning</a><a href="/resor/">Restips</a><a href="/appar/">Appar och webbsidor</a><a href="/#integritet">Integritet</a></nav>
  <p class="small">Uppgifterna kommer från ställena själva och från gäster, och kan ändras. Fråga alltid på plats innan du äter.</p>
+ <p class="small" id="friskrivning">Nötkompassen ger allmän information, inte medicinsk rådgivning, och ersätter inte vården eller din egen behandlingsplan. Innehållet kan vara ofullständigt eller ha ändrats, och du använder det på eget ansvar. Vid en svår allergisk reaktion: använd ordinerad adrenalinpenna och ring 112.</p>
 </div></footer>
 <script>const m=document.getElementById('menu'),n=document.getElementById('nav'),u=document.querySelectorAll('.sub');m.onclick=()=>{const o=n.classList.toggle('open');m.setAttribute('aria-expanded',o);u.forEach(s=>s.open=o)};onclick=e=>{if(!e.target.closest('#menu')&&!n.classList.contains('open'))u.forEach(s=>{if(!s.contains(e.target))s.open=false})}</script>
 </body>
