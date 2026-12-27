@@ -721,4 +721,5 @@ window.EN = {
 "jordnötter och andra nötter":"peanuts and tree nuts",
 "Tio saker många tror om nötallergi, och vad källorna säger.":"Ten things many people believe about nut allergy, and what the sources say.",
 "Tio påståenden, med källa. Ladda ner och dela.":"Ten claims, with sources. Download and share.",
+"Nya tips":"New tips",
 };

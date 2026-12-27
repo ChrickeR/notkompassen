@@ -1,6 +1,6 @@
 {
 // Ställena ligger i data.js. Besökarnas tips kommer som mejl och läggs in där efter kontroll.
-const K = window.KALLOR, T = ['typ','stad','n','niva','t','nar','k','land','tips'];
+const K = window.KALLOR, T = ['typ','stad','n','niva','t','nar','k','land','tips','ny'];
 const platser = window.PLATSER.map(r => Object.fromEntries(T.map((k, i) => [k, r[i]])))
   .map(p => ({ ...p, land: p.land || 'Sverige', ar: +(String(p.nar).match(/\d{4}/) || [0])[0] }));
 
@@ -90,7 +90,7 @@ const kalla = p => {
 };
 
 // Tips märks som nya i 60 dagar från dagen de lades in
-const arNy = p => p.tips && Date.now() - Date.parse(p.tips[2]) < 60 * 864e5;
+const arNy = p => Date.now() - Date.parse(p.ny || p.tips?.[2]) < 60 * 864e5;
 const kort = p => `
     <article class="card">
       <div class="top"><span class="pills"><span class="pill ${niv[p.niva][0]}">${niv[p.niva][1]}</span>${arNy(p) ? '<span class="pill ny">Nytt tips</span>' : ''}</span><span>${esc(L(p.stad, EN[p.stad] || p.stad) + (p.land === 'Sverige' ? '' : ', ' + L(p.land, EN[p.land])))}</span></div>
@@ -108,7 +108,10 @@ const draw = () => {
   $('more').textContent = `${L('Visa', 'Show')} ${Math.min(SIDA, r.length - visa)} ${L('till', 'more')}`;
   $('list').innerHTML = r.length ? r.slice(0, visa).map(kort).join('')
     : `<div class="empty"><b>Inga ställen matchar.</b><br>Känner du till något? <a href="#tipsa">Lägg till det</a></div>`;
-  $('top3').innerHTML = [...platser].sort((a, b) => b.niva - a.niva).slice(0, 3).map(kort).join('');
+  // Startsidan: nya tips, ett kort per källa. Finns inga nya visas tre ur listan.
+  const nya = platser.filter((p, i) => arNy(p) && platser.findIndex(x => x.k === p.k) === i);
+  $('topH').textContent = nya.length ? 'Nya tips' : 'Ur listan';
+  $('top3').innerHTML = [...(nya.length ? nya : platser)].sort((a, b) => b.niva - a.niva).slice(0, nya.length ? 6 : 3).map(kort).join('');
   tr();
 };
 
