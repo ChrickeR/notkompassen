@@ -29,6 +29,9 @@ if (location.hostname === 'notkompassen.troi.se') {
   window.cronitor = window.cronitor || function () { (window.cronitor.q = window.cronitor.q || []).push(arguments); };
   cronitor('config', { clientKey: 'd7a87eeb44f0d4b21fc879fe57c5d634', includeURLFragment: true });
   document.head.append(Object.assign(document.createElement('script'), { async: true, src: 'https://rum.cronitor.io/script.js' }));
+  // Felrapporter till Monitor.io (nya namnet på Cronitor). Nyckeln är publik och finns under Errors, Apps. Utan nyckel laddas inget.
+  const felnyckel = '';
+  if (felnyckel && navigator.doNotTrack !== '1') import('/monitorio.mjs').then(m => m.init({ ingestKey: felnyckel, environment: 'production', maxBreadcrumbs: 0 })).catch(() => {});
 }
 </script>
 <meta name="claude:search" content="En svensk guide för den som är allergisk mot jordnötter och nötter, med startsida och egna sidor: sökbar lista över restauranger, kaféer och hotell i Norden, Nötuppropet med färdiga inlägg att ändra och dela i sociala medier, fakta om allergin och akuta steg, forskning, restips med fraser och appar. Lugn, luftig design i varmt vitt med en renderad jordnöt. Svenska och engelska.">
@@ -730,7 +733,7 @@ footer .small{grid-column:1/-1;max-width:none}
  <h1>Integritet</h1>
  <p class="lead">Du behöver inget konto, och sajten använder inga kakor.</p>
  <div class="cols">
-  <div><h3>Besöksstatistik</h3><p>Verktyget Cronitor visar ungefär hur många som läser vad. Det tar emot sidans adress, varifrån du kom, webbläsare, språk, skärmbredd, tidszon och din IP-adress. Det skickar också med när någon kopierar ett inlägg, laddar ner en bild, skriver ut ett blad eller öppnar ett tipsmejl, men inte vad som står i det. Har du slagit på Do Not Track i webbläsaren samlas inget in.</p></div>
+  <div><h3>Besöksstatistik</h3><p>Verktyget Cronitor visar ungefär hur många som läser vad. Det tar emot sidans adress, varifrån du kom, webbläsare, språk, skärmbredd, tidszon och din IP-adress. Det skickar också med när någon kopierar ett inlägg, laddar ner en bild, skriver ut ett blad eller öppnar ett tipsmejl, men inte vad som står i det. Om något går sönder på sidan skickas ett felmeddelande, så att det kan rättas. Har du slagit på Do Not Track i webbläsaren samlas inget in.</p></div>
   <div><h3>Sparas hos dig</h3><p>Språkval, packlistan och vilka säsongsrutor du har stängt sparas bara i din egen webbläsare. Det du skriver i bladen sparas inte alls.</p></div>
   <div><h3>Tips och typsnitt</h3><p>Tips skickas från din egen mejl, så vi ser din adress och det du skriver. Typsnittet hämtas från Google, som då får din IP-adress.</p></div>
  </div>
@@ -755,7 +758,7 @@ footer .small{grid-column:1/-1;max-width:none}
 </div></footer>
 
 <script src="data.js?v=fa9543a1"></script>
-<script src="en.js?v=3c6b51b6"></script>
+<script src="en.js?v=75667a1e"></script>
 <script src="upprop.js?v=0a37fbb0"></script>
 <script src="lexikon.js?v=121587e0"></script>
 <script src="app.js?v=a118300d"></script>

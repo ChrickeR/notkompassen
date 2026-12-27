@@ -29,6 +29,9 @@ if (location.hostname === 'notkompassen.troi.se') {
   window.cronitor = window.cronitor || function () { (window.cronitor.q = window.cronitor.q || []).push(arguments); };
   cronitor('config', { clientKey: 'd7a87eeb44f0d4b21fc879fe57c5d634', includeURLFragment: true });
   document.head.append(Object.assign(document.createElement('script'), { async: true, src: 'https://rum.cronitor.io/script.js' }));
+  // Felrapporter till Monitor.io (nya namnet på Cronitor). Nyckeln är publik och finns under Errors, Apps. Utan nyckel laddas inget.
+  const felnyckel = '';
+  if (felnyckel && navigator.doNotTrack !== '1') import('/monitorio.mjs').then(m => m.init({ ingestKey: felnyckel, environment: 'production', maxBreadcrumbs: 0 })).catch(() => {});
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
