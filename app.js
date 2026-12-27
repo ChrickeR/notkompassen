@@ -342,6 +342,7 @@ const setLang = l => {
   store.set('nf-lang', l);
   $('lang').textContent = L('English', 'Svenska');
   $('lang').lang = L('en', 'sv');
+  document.querySelectorAll('[data-pdf]').forEach(a => { a.href = a.getAttribute('href').replace(/(-en)?\.pdf$/, L('.pdf', '-en.pdf')); });
   document.querySelector('[data-l="Svenska"]').hidden = l === 'sv';
   document.querySelector('[data-l="Engelska"]').hidden = l === 'en';
   $('tipKlar').hidden = true;

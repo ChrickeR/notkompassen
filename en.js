@@ -722,4 +722,9 @@ window.EN = {
 "Tio saker många tror om nötallergi, och vad källorna säger.":"Ten things many people believe about nut allergy, and what the sources say.",
 "Tio påståenden, med källa. Ladda ner och dela.":"Ten claims, with sources. Download and share.",
 "Nya tips":"New tips",
+"Ladda ner stegen som PDF":"Download the steps as a PDF",
+"Till kylskåpet, personalrummet eller fodralet med pennorna.":"For the fridge, the staff room or the case with your pens.",
+"Till pennfodralet":"For the pen case",
+"Korten till fodralet har svenska på ena sidan och engelska på den andra. Skriv ut dem i verklig storlek (100 %), klipp och vik.":"The cards for the case have Swedish on one side and English on the other. Print them at actual size (100%), cut and fold.",
+"Akutstegen som PDF, även till pennfodralet":"The emergency steps as a PDF, also for the pen case",
 };

@@ -109,6 +109,8 @@ header button{min-height:44px;padding:8px 18px;font-size:16px;background:var(--a
 .lxinfo{margin-top:clamp(40px,5vw,64px)}.lxinfo h2{margin-bottom:14px}.empty p{margin:0 auto;font-size:19px}
 .hopprad{display:flex;flex-wrap:wrap;gap:4px 24px;margin:18px 0 0;font-weight:600;max-width:none}.hopprad a{padding:6px 0}.tal h3{font-size:clamp(38px,4vw,52px);letter-spacing:-.045em;line-height:1}.tile.bred{grid-column:1/-1;min-height:0}.tile.bred p{max-width:60ch}#jordnoten,#luftburen{scroll-margin-top:110px}.pill.ny{background:var(--ink);color:var(--bg)}.card .top>span:last-child{text-align:right}.card .top .pills{display:flex;flex-wrap:wrap;gap:6px}
 
+.pdfrad{display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:space-between;align-items:center;background:var(--alt);border-radius:var(--r);padding:clamp(20px,2.4vw,30px);margin-top:14px;scroll-margin-top:110px}.pdfrad h3,.pdfrad p{margin:0}.pdfrad p{margin-top:4px;color:var(--soft)}.pdfkn{display:flex;flex-wrap:wrap;gap:8px}
+
 /* träning och allergi */
 #traning{scroll-margin-top:20px}.fors h3{margin-top:18px;font-size:26px}.fors b{margin-top:4px}.fors>div{flex-basis:min(100%,300px)}
 .tranrad{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;margin-top:28px;align-items:start}.viktigt{background:var(--tint)}#traning ul.clean{margin:12px 0}
@@ -500,6 +502,8 @@ footer .small{grid-column:1/-1;max-width:none}
     <li><div><b>Ligg ned med benen högt.</b> Sitt upp om det är svårt att andas. Res dig inte hastigt.</div></li>
     <li><div><b>Ta en andra dos</b> efter 5–15 minuter om det inte blir bättre, om din plan säger så.</div></li>
    </ol></div>
+ <div class="pdfrad" id="akutpdf"><div><h3>Ladda ner stegen som PDF</h3><p>Till kylskåpet, personalrummet eller fodralet med pennorna.</p></div><div class="pdfkn"><a class="btn" href="/pdf/akut-a4.pdf" data-pdf>A4</a><a class="btn" href="/pdf/akut-a3.pdf" data-pdf>A3</a><a class="btn" href="/pdf/akut-fodral.pdf">Till pennfodralet</a></div></div>
+ <p class="small" style="margin-top:12px">Korten till fodralet har svenska på ena sidan och engelska på den andra. Skriv ut dem i verklig storlek (100 %), klipp och vik.</p>
  <p class="small" style="margin-top:12px">Följ alltid din egen behandlingsplan. Sidan ersätter inte råd från läkare eller 1177.</p>
  <h2 class="sek" id="pennan">Så tar du adrenalinpennan</h2>
  <div class="cols tatt">
@@ -713,6 +717,7 @@ footer .small{grid-column:1/-1;max-width:none}
  <div class="who js" id="bladval" role="group" aria-label="Välj blad"><button type="button" aria-pressed="true" data-b="bforskola">Förskola och skola</button><button type="button" aria-pressed="false" data-b="brestaurang">Restaurang och kafé</button><button type="button" aria-pressed="false" data-b="bkalas">Kalas och barnvakt</button><button type="button" aria-pressed="false" data-b="bjobb">Jobbet</button><button type="button" aria-pressed="false" data-b="bdekal">Dekal med QR-kod</button></div>
  <p><button type="button" class="skrivut" onclick="print()">Skriv ut</button></p>
  <p class="small">Välj ”Spara som PDF” i utskriftsrutan om du vill mejla bladet. Det du fyller i sparas inte och skickas inte till oss.</p>
+ <p><a class="more" href="#akutpdf">Akutstegen som PDF, även till pennfodralet</a></p>
  <article class="ark" id="bforskola">
   <header class="arkhd"><h2>Barn med nötallergi</h2><p>Uppgifter om barnets hälsa. Sätt bladet där personalen ser det, inte där alla går förbi.</p></header><div class="arkfalt medfoto"><div class="foto">Foto</div><label class="falt "><span>Barnets namn</span><input type="text" autocomplete="off"></label><label class="falt "><span>Grupp eller klass</span><input type="text" autocomplete="off"></label><label class="falt "><span>Allergisk mot</span><input type="text" autocomplete="off"></label><label class="falt "><span>Här ligger pennorna</span><input type="text" autocomplete="off"></label><label class="falt "><span>Förälder, telefon</span><input type="text" autocomplete="off"></label><label class="falt "><span>Förälder, telefon</span><input type="text" autocomplete="off"></label></div><div class="arkakut"><h3>Svår reaktion: gör så här</h3><ol class="num"><li><b>Ge adrenalinpennan</b> <span>i lårets utsida, även genom kläder. Följ stegen på pennan.</span></li><li><b>Ring 112</b> <span>och säg att det är anafylaxi.</span></li><li><b>Lägg personen ned</b> <span>med benen högt. Sitt upp om det är svårt att andas. Res inte personen upp.</span></li><li><b>Stanna kvar.</b> <span>Ge en andra dos efter 5–15 minuter om det inte blir bättre och planen säger så. Starta HLR om personen slutar andas.</span></li></ol></div><div class="arkspalt"><div><h3>Så kan en reaktion se ut</h3><ul class="clean"><li>Klåda eller svullnad i mun, läppar eller hals</li><li>Utslag eller rodnad på huden</li><li>Ont i magen, illamående eller kräkning</li></ul><p class="varn">Hes röst, hosta, svårt att andas, blekhet eller yrsel är tecken på en svår reaktion.</p></div><div><h3>Varje dag</h3><ul class="clean"><li>Fråga föräldrarna före bakning, utflykter och kalas.</li><li>Läs innehållet varje gång. Recept ändras.</li><li>Tvätta händerna med tvål och vatten efter maten. Handsprit räcker inte.</li><li>Ta med pennorna när ni går ut.</li><li>Berätta för vikarier.</li></ul></div></div>
   <div class="arkfot"><svg width="26" height="26" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#f2b844"/><path d="M20 6 25 20 20 34 15 20Z" fill="#1f1a14"/><path d="M20 6 25 20H15Z" fill="#fff"/></svg><span data-raw>notkompassen.troi.se</span><span>Bygger på nationella vårdprogrammet för anafylaxi 2024, 1177 och Livsmedelsverket. Ersätter inte en personlig behandlingsplan.</span></div>
@@ -767,10 +772,10 @@ footer .small{grid-column:1/-1;max-width:none}
 </div></footer>
 
 <script src="data.js?v=38f2c724"></script>
-<script src="en.js?v=8882697f"></script>
+<script src="en.js?v=7daeccac"></script>
 <script src="upprop.js?v=0a37fbb0"></script>
 <script src="lexikon.js?v=121587e0"></script>
-<script src="app.js?v=210ed35a"></script>
+<script src="app.js?v=5f8fdacc"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
